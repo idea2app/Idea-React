@@ -26,6 +26,10 @@ it('supports documented animation, scrolling, size and responsive fullscreen sha
         container.querySelector('dialog')?.className,
         'dialog dialog-sm dialog-fullscreen dialog-instant'
     );
+
+    rerender(<Dialog size="2xl" />);
+
+    assert.equal(container.querySelector('dialog')?.className, 'dialog dialog-2xl');
 });
 
 it('opens a native modal, closes with Escape and returns focus to its trigger', () => {
@@ -193,6 +197,44 @@ it('locks body scrolling for modal dialogs and restores it after the last closes
 
     assert.equal(document.body.style.overflow, 'auto');
     document.body.style.overflow = '';
+});
+
+it('compensates scrollbar space until the last dialog closes', t => {
+    const root = document.documentElement;
+    const fixed = document.createElement('div');
+    fixed.className = 'fixed-top';
+    fixed.style.position = 'fixed';
+    fixed.style.marginRight = '4px';
+    root.style.paddingRight = '8px';
+    document.body.append(fixed);
+
+    t.mock.getter(root, 'offsetWidth', () =>
+        root.classList.contains('dialog-open') ? 1020 : 1000
+    );
+    t.mock.getter(root, 'clientWidth', () => 1000);
+    t.mock.getter(fixed, 'clientWidth', () => 1000);
+    t.mock.getter(fixed, 'offsetWidth', () =>
+        root.classList.contains('dialog-open') ? 1020 : 1000
+    );
+
+    const first = render(<Dialog open />);
+    const second = render(<Dialog open />);
+
+    assert.equal(root.style.paddingRight, '28px');
+    assert.equal(fixed.style.marginRight, '24px');
+
+    first.unmount();
+
+    assert.equal(root.style.paddingRight, '28px');
+
+    second.unmount();
+
+    assert.equal(root.style.paddingRight, '8px');
+    assert.equal(fixed.style.marginRight, '4px');
+    assert.equal(root.classList.contains('dialog-open'), false);
+
+    root.style.removeProperty('padding-right');
+    fixed.remove();
 });
 
 it('allows body scrolling explicitly and handles native command or form dismissal', () => {

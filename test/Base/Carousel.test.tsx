@@ -277,6 +277,43 @@ it('moves focus to the opposite control when stop-at-ends disables the focused b
     assert.equal(document.activeElement, next);
 });
 
+it('blurs a disabled control if the opposite control cannot receive focus', t => {
+    render(
+        <Carousel ends="stop">
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Last</CarouselSlide>
+        </Carousel>
+    );
+    const next = screen.getByRole<HTMLButtonElement>('button', { name: 'Next' });
+    const previous = screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' });
+    t.mock.method(previous, 'focus', () => undefined);
+    const blur = t.mock.method(next, 'blur');
+    next.focus();
+
+    fireEvent.click(next);
+
+    assert.equal(next.disabled, true);
+    assert.equal(blur.mock.callCount(), 1);
+});
+
+it('reverses arrow navigation in right-to-left layouts', () => {
+    const { container } = render(
+        <Carousel ends="stop" style={{ direction: 'rtl' }} fade>
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Last</CarouselSlide>
+        </Carousel>
+    );
+    const carousel = container.firstElementChild!;
+
+    fireEvent.keyDown(carousel, { key: 'ArrowLeft' });
+
+    assert.equal(screen.getByText('Last').getAttribute('aria-hidden'), 'false');
+
+    fireEvent.keyDown(carousel, { key: 'ArrowRight' });
+
+    assert.equal(screen.getByText('First').getAttribute('aria-hidden'), 'false');
+});
+
 it('preserves one slide boundary and metadata for lazy client-component references', async () => {
     const LazySlide = lazy(async () => ({ default: CarouselSlide }));
 

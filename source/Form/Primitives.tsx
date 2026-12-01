@@ -70,13 +70,6 @@ export const FormLabel = polymorphic<FormLabelProps>(
 );
 FormLabel.displayName = 'FormLabel';
 
-export const ChipInputLabel = polymorphic<ComponentPropsWithRef<'label'>>(
-    ({ as: Root = 'label', className, ...props }) => (
-        <Root {...props} className={classNames('chip-input-label', className)} />
-    )
-);
-ChipInputLabel.displayName = 'ChipInputLabel';
-
 export type FormLegendProps = ComponentPropsWithRef<'legend'> &
     Pick<FormLabelProps, 'column' | 'controlSize'>;
 

@@ -29,6 +29,67 @@ it('renders tab semantics safely during server-side rendering', () => {
     assert.match(markup, /role="tabpanel"/);
 });
 
+it('activates only opted-in, enabled tab panes on initial hash and hash changes', () => {
+    window.history.replaceState(null, '', '#hash-tabs-panel-profile');
+    const onChange = mock.fn();
+    const { unmount } = render(
+        <Tabs id="hash-tabs" onChange={onChange}>
+            <Tab eventKey="home" label="Home" hash>
+                Home panel
+            </Tab>
+            <Tab eventKey="profile" label="Profile" hash>
+                Profile panel
+            </Tab>
+            <Tab eventKey="disabled" label="Disabled" hash disabled>
+                Disabled panel
+            </Tab>
+        </Tabs>
+    );
+
+    assert.equal(
+        screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
+        'true'
+    );
+
+    window.history.replaceState(null, '', '#hash-tabs-panel-disabled');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(
+        screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
+        'true'
+    );
+
+    window.history.replaceState(null, '', '#hash-tabs-panel-home');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(screen.getByRole('tab', { name: 'Home' }).getAttribute('aria-selected'), 'true');
+
+    unmount();
+    window.history.replaceState(null, '', '#hash-tabs-panel-profile');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(onChange.mock.callCount(), 2);
+    window.history.replaceState(null, '', window.location.pathname);
+});
+
+it('matches encoded tab panel IDs in URL fragments', () => {
+    window.history.replaceState(null, '', '#encoded-panel-spaced%2520key');
+    render(
+        <Tabs id="encoded">
+            <Tab eventKey="first" label="First">
+                First
+            </Tab>
+            <Tab eventKey="spaced key" label="Second" hash>
+                Second
+            </Tab>
+        </Tabs>
+    );
+
+    assert.equal(screen.getByRole('tab', { name: 'Second' }).getAttribute('aria-selected'), 'true');
+
+    window.history.replaceState(null, '', window.location.pathname);
+});
+
 it('forwards Nav styling to the tablist without leaking props onto the wrapper', () => {
     const { container, rerender } = render(
         <Tabs id="nav-props" variant="pills" vertical fill justified cardHeader navbar>

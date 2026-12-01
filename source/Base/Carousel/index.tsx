@@ -116,6 +116,7 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
             this.root.current
                 .querySelector<HTMLButtonElement>(`[data-carousel-action="${action}"]`)
                 ?.focus();
+            if (document.activeElement === focused) focused.blur();
         }
     }
 
@@ -223,13 +224,13 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
         )
             return;
 
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            this.store.previous(true);
-        } else if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            this.store.next(true);
-        }
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+        event.preventDefault();
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+
+        if ((event.key === 'ArrowRight') !== rtl) this.store.next(true);
+        else this.store.previous(true);
     };
 
     handleClick = (event: MouseEvent<HTMLDivElement>) => {

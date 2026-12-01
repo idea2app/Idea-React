@@ -1,5 +1,6 @@
 'use client';
 
+import { lockScroll, unlockScroll } from 'bootstrap/js/src/util/scroll-lock.js';
 import classNames from 'classnames';
 import {
     Component,
@@ -14,7 +15,6 @@ import {
 
 import { AsProps, polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { Breakpoint } from '../../Layout/Grid';
-import styles from './style.module.css';
 
 const transitionMilliseconds = (value: string) =>
     (parseFloat(value) || 0) * (value.trim().endsWith('ms') ? 1 : 1000);
@@ -26,7 +26,7 @@ export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement
     keyboard?: boolean;
     backdrop?: boolean | 'static';
     open?: boolean;
-    size?: 'sm' | 'lg' | 'xl';
+    size?: 'sm' | 'lg' | 'xl' | '2xl';
     fullscreen?: boolean | Breakpoint;
     scrollable?: boolean;
     animation?: 'fade' | 'instant' | 'slide-down' | 'slide-up';
@@ -141,6 +141,10 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
     lockScroll = () => {
         const { scrollLocks } = Dialog;
+        const element = this.element.current;
+        if (!element || scrollLocks.has(this)) return;
+
+        lockScroll(element);
 
         if (!scrollLocks.size) {
             Dialog.bodyOverflow = document.body.style.overflow;
@@ -153,6 +157,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
         const { scrollLocks } = Dialog;
 
         if (!scrollLocks.delete(this)) return;
+        if (this.element.current) unlockScroll(this.element.current);
         if (!scrollLocks.size) document.body.style.overflow = Dialog.bodyOverflow;
     };
 
@@ -270,7 +275,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
                             : `${fullscreen}-down:dialog-fullscreen`),
                     dialog && scrollable && 'dialog-scrollable',
                     dialog && animation !== 'fade' && `dialog-${animation}`,
-                    backdrop === false && styles.hiddenBackdrop,
+                    backdrop === false && 'dialog-no-backdrop',
                     className
                 )}
                 data-backdrop={backdrop === false ? 'false' : undefined}

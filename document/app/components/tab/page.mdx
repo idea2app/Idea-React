@@ -205,6 +205,25 @@ Use `Tabs` with `variant="list-group"` for a list-group presentation. Add `Tab` 
     </Stack>
 </CodeExample>
 
+## Hash links
+
+Set `hash` on a `Tab` to let a URL fragment activate its panel on page load or navigation. The
+panel ID is the `Tabs` ID followed by `-panel-` and the URL-encoded `eventKey`.
+Encode the full panel ID when building the fragment; for example, an `eventKey` of `my tab` yields
+the panel ID `example-panel-my%20tab` and the URL fragment `#example-panel-my%2520tab`.
+
+<CodeExample>
+    <a href="#hash-tabs-panel-profile">Open profile</a>
+    <Tabs id="hash-tabs">
+        <Tab eventKey="home" label="Home" hash>
+            Home content
+        </Tab>
+        <Tab eventKey="profile" label="Profile" hash>
+            Profile content
+        </Tab>
+    </Tabs>
+</CodeExample>
+
 ## Accessibility
 
 Dynamic tabbed interfaces, as described in the [ARIA Authoring Practices Guide tabs pattern][2], require tab roles and additional `aria-` attributes to convey their structure and current state. `Tabs` generates these attributes and uses buttons for controls that switch content rather than navigate to another page.

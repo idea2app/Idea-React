@@ -88,13 +88,21 @@ CSS, so load both Bootstrap and the library stylesheet in the document head:
 ```html
 <link
     rel="stylesheet"
-    href="https://unpkg.com/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+    href="https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 />
 <link rel="stylesheet" href="https://unpkg.com/idea-react/dist/style.css" />
 ```
 
 Bootstrap utility names and component styles may differ between major versions; update custom
 classes and selectors along with the stylesheet.
+
+### Bootstrap 6 alpha 2
+
+- Replace chip inputs with an editable [Combobox][6] for multiple selections and custom values.
+- Grid rows use native gaps instead of negative margins and column padding. Keep `g-*`, `gx-*`, and
+  `gy-*` gutter utilities, and move any required content padding into an inner wrapper.
+- Rename color opacity utilities such as `bg-90` to `bg-opacity-90`.
+- Check the browser support requirements: Chrome and Edge 138, Firefox 147, and Safari 26 or newer.
 
 ## React-Bootstrap v2 to Idea React v3
 
@@ -149,7 +157,7 @@ Bootstrap 6 version:
 ```html
 <link
     rel="stylesheet"
-    href="https://unpkg.com/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+    href="https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 />
 <link rel="stylesheet" href="https://unpkg.com/idea-react/dist/style.css" />
 ```

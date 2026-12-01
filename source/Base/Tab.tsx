@@ -1,5 +1,6 @@
 'use client';
 
+import { getHashTarget } from 'bootstrap/js/src/util/hash-target.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -24,12 +25,18 @@ export interface TabProps extends ComponentPropsWithRef<'div'> {
     eventKey: string;
     label: ReactNode;
     disabled?: boolean;
+    hash?: boolean;
 }
 
 export const Tab = polymorphic<TabProps>(
-    ({ as: Root = 'div', eventKey: _eventKey, label: _label, disabled: _disabled, ...props }) => (
-        <Root {...props} />
-    )
+    ({
+        as: Root = 'div',
+        eventKey: _eventKey,
+        label: _label,
+        disabled: _disabled,
+        hash,
+        ...props
+    }) => <Root {...props} data-bs-hash={hash ? '' : undefined} />
 );
 Tab.displayName = 'Tab';
 
@@ -75,6 +82,52 @@ export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
     }
 
     root = createRef<HTMLDivElement>();
+    pendingHash?: string;
+
+    componentDidMount() {
+        window.addEventListener('hashchange', this.handleHash);
+        this.handleHash();
+    }
+
+    componentDidUpdate() {
+        this.scrollHashTarget();
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('hashchange', this.handleHash);
+    }
+
+    handleHash = () => {
+        const target = getHashTarget();
+        const tab = this.tabs.find(
+            ({ props }) =>
+                props.hash &&
+                !props.disabled &&
+                target?.id === this.panelId(props.eventKey) &&
+                this.root.current?.contains(target)
+        );
+        this.pendingHash = tab?.props.eventKey;
+        if (!this.pendingHash) return;
+
+        if (this.pendingHash !== this.activeKey) this.activate(this.pendingHash);
+        this.scrollHashTarget();
+    };
+
+    scrollHashTarget = () => {
+        const { pendingHash } = this;
+        const target = getHashTarget();
+        if (
+            !pendingHash ||
+            pendingHash !== this.activeKey ||
+            target?.id !== this.panelId(pendingHash) ||
+            target.hidden ||
+            !this.root.current?.contains(target)
+        )
+            return;
+
+        this.pendingHash = undefined;
+        target.scrollIntoView();
+    };
 
     @observable accessor selectedKey =
         this.componentProps.defaultActiveKey ??

@@ -23,7 +23,6 @@ const inlineElements = new Set([
     'CardText',
     'CarouselImage',
     'ChipDismiss',
-    'ChipInputLabel',
     'Chip',
     'CloseButton',
     'CollapseToggle',

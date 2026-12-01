@@ -469,6 +469,10 @@ Assign `--bs-menu-max-height` and `--bs-menu-overflow-y` custom properties to co
 
 <CodeExample>
     <Menu label="Scrollable menu" scrollable>
+        <MenuSubmenu label="Scrollable submenu">
+            <MenuItem>Nested action</MenuItem>
+            <MenuItem>Another nested action</MenuItem>
+        </MenuSubmenu>
         <MenuItem href="#scrollable-menus">Item 1</MenuItem>
         <MenuItem href="#scrollable-menus">Item 2</MenuItem>
         <MenuItem href="#scrollable-menus">Item 3</MenuItem>
@@ -496,7 +500,7 @@ You can also pass `scrollable` to make the menu scrollable. This assumes a gener
 
 ## Submenus
 
-Create nested menus with `MenuSubmenu`. Submenus support hover and click activation, keyboard navigation, and viewport-aware positioning. Submenus currently fly out to the side; the upstream small-screen stacked layout and back button are not exposed by the React wrapper.
+Create nested menus with `MenuSubmenu`. Submenus support hover and click activation, keyboard navigation, and viewport-aware positioning. Below `576px`, or inside a scrolling menu, select a submenu to show it in place of its parent. Select **Back** to return.
 
 Pass a `label` and nested menu items to `MenuSubmenu`; it renders and wires the trigger and panel.
 
@@ -515,7 +519,7 @@ Pass a `label` and nested menu items to `MenuSubmenu`; it renders and wires the 
 
 ### Nested
 
-Submenus can be nested to multiple levels. Each level opens to the side and flips direction when there’s not enough viewport space.
+Submenus can be nested to multiple levels. At `576px` and above, menus that do not scroll open each level to the side and flip when there is not enough viewport space.
 
 <CodeExample>
     <Menu label="Menu button">
@@ -553,7 +557,7 @@ Use `offset` to change the location of the menu. A number sets the distance from
 
 By default, the menu is closed when clicking inside or outside the menu. You can use the `autoClose` option to change this behavior of the menu.
 
-Regardless of the `autoClose` setting, pressing <kbd>Esc</kbd> while focus is within the menu (its toggle or items) closes the menu and returns focus to the toggle.
+Regardless of the `autoClose` setting, pressing <kbd>Esc</kbd> closes the current submenu or menu and returns focus to its trigger.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
@@ -590,15 +594,15 @@ Submenu triggers are an exception. `MenuSubmenu` adds `aria-haspopup="true"` to 
 
 ### Keyboard navigation
 
-Menus include built-in keyboard support for navigating menu items. Submenu arrow keys remain physical directions in both LTR and RTL; the wrapper does not implement upstream RTL key reversal.
+Menus include built-in keyboard support for navigating menu items. Native form controls retain their editing keys.
 
 | Key               | Action                                |
 | ----------------- | ------------------------------------- |
 | `↓` / `↑`         | Navigate to next/previous menu item   |
-| `→`               | Enter submenu                         |
-| `←`               | Exit submenu and return to parent     |
+| `→`               | Enter submenu (exit in RTL)           |
+| `←`               | Exit submenu (enter in RTL)           |
 | `Enter` / `Space` | Activate focused item or open submenu |
-| `Esc`             | Close the menu                        |
+| `Esc`             | Close the current submenu or menu     |
 | `Home` / `End`    | Jump to first/last menu item          |
 | [`Tab`][8]        | Move focus and close the menu         |
 

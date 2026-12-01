@@ -145,39 +145,6 @@ it('flips and shifts menus at viewport edges and releases geometry observers', t
         toJSON: () => ({})
     });
 
-    it('flips nested submenus away from the right viewport edge', t => {
-        const makeRect = (left: number, top: number, width: number, height: number) => ({
-            left,
-            top,
-            width,
-            height,
-            right: left + width,
-            bottom: top + height,
-            x: left,
-            y: top,
-            toJSON: () => ({})
-        });
-        t.mock.getter(window, 'innerWidth', () => 400);
-        t.mock.method(HTMLElement.prototype, 'getBoundingClientRect', function (this: HTMLElement) {
-            return this.classList.contains('menu')
-                ? makeRect(0, 0, 100, 80)
-                : makeRect(350, 100, 30, 20);
-        });
-        const { container } = render(
-            <Menu label="Parent">
-                <MenuSubmenu label="Nested">
-                    <MenuItem>Nested action</MenuItem>
-                </MenuSubmenu>
-            </Menu>
-        );
-        fireEvent.click(screen.getByRole('button', { name: 'Parent' }));
-        fireEvent.click(screen.getByRole('button', { name: 'Nested' }));
-
-        const submenu = container.querySelector<HTMLElement>('.submenu > .menu')!;
-
-        assert.equal(submenu.dataset.bsPlacement, 'left-start');
-        assert.equal(submenu.style.left, '248px');
-    });
     t.mock.getter(window, 'innerWidth', () => 400);
     t.mock.getter(window, 'innerHeight', () => 300);
     t.mock.method(HTMLElement.prototype, 'getBoundingClientRect', function (this: HTMLElement) {
@@ -202,8 +169,42 @@ it('flips and shifts menus at viewport edges and releases geometry observers', t
 
     unmount();
 
-    assert.equal(disconnect.mock.callCount(), 1);
+    assert.equal(disconnect.mock.callCount(), 2);
     assert.ok(remove.mock.calls.some(({ arguments: [name] }) => name === 'resize'));
+});
+
+it('flips nested submenus away from the right viewport edge on wide screens', t => {
+    const makeRect = (left: number, top: number, width: number, height: number) => ({
+        left,
+        top,
+        width,
+        height,
+        right: left + width,
+        bottom: top + height,
+        x: left,
+        y: top,
+        toJSON: () => ({})
+    });
+    t.mock.getter(window, 'innerWidth', () => 1000);
+    t.mock.method(HTMLElement.prototype, 'getBoundingClientRect', function (this: HTMLElement) {
+        return this.classList.contains('menu')
+            ? makeRect(0, 0, 100, 80)
+            : makeRect(950, 100, 30, 20);
+    });
+    const { container } = render(
+        <Menu label="Parent">
+            <MenuSubmenu label="Nested">
+                <MenuItem>Nested action</MenuItem>
+            </MenuSubmenu>
+        </Menu>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Parent' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Nested' }));
+
+    const submenu = container.querySelector<HTMLElement>('.submenu > .menu')!;
+
+    assert.equal(submenu.dataset.bsPlacement, 'left-start');
+    assert.equal(submenu.style.left, '848px');
 });
 
 it('supports placement, responsive placement, split toggles and translucent scrolling panels', t => {
@@ -444,4 +445,182 @@ it('opens nested submenus with click, hover, and keyboard input', async () => {
 
     fireEvent.click(trigger);
     assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+});
+
+it('stacks nested submenus on narrow screens and restores focus with Back', t => {
+    t.mock.getter(window, 'innerWidth', () => 390);
+    const { container } = render(
+        <Menu label="Actions">
+            <MenuSubmenu label="File">
+                <MenuSubmenu label="More">
+                    <MenuItem>Deep action</MenuItem>
+                </MenuSubmenu>
+            </MenuSubmenu>
+        </Menu>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const file = screen.getByRole('button', { name: 'File' });
+    const wrapper = file.closest('.submenu')!;
+
+    fireEvent.mouseEnter(wrapper);
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+
+    fireEvent.click(file);
+    const more = screen.getByRole('button', { name: 'More' });
+    const firstPanel = wrapper.querySelector<HTMLElement>('.menu')!;
+
+    assert.equal(file.getAttribute('aria-expanded'), 'true');
+    assert.equal(firstPanel.style.position, '');
+    assert.equal(document.activeElement, firstPanel.querySelector('.menu-back button'));
+
+    fireEvent.click(more);
+    const deepPanel = more.parentElement!.querySelector<HTMLElement>('.menu')!;
+    const deepBack = deepPanel.querySelector<HTMLButtonElement>('.menu-back button')!;
+
+    assert.equal(document.activeElement, deepBack);
+
+    fireEvent.click(deepBack);
+    assert.equal(more.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, more);
+
+    fireEvent.click(firstPanel.querySelector<HTMLButtonElement>('.menu-back button')!);
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, file);
+    assert.equal(container.querySelector('.menu.show')?.hasAttribute('hidden'), false);
+});
+
+it('stacks scrollable menus on wide screens and clears submenus when the menu closes', t => {
+    t.mock.getter(window, 'innerWidth', () => 1000);
+    const { container } = render(
+        <Menu label="Actions" scrollable>
+            <MenuSubmenu label="File">
+                <MenuItem>Action</MenuItem>
+            </MenuSubmenu>
+        </Menu>
+    );
+    const menu = screen.getByRole('button', { name: 'Actions' });
+    fireEvent.click(menu);
+    const file = screen.getByRole('button', { name: 'File' });
+
+    fireEvent.mouseEnter(file.parentElement!);
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+
+    fireEvent.click(file);
+    assert.ok(container.querySelector('.menu-scrollable[data-bs-menu-stacked]'));
+    assert.ok(screen.getByRole('button', { name: 'Back' }));
+
+    fireEvent.click(menu);
+    fireEvent.click(menu);
+
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+    assert.equal(container.querySelector('.submenu > .menu')?.hasAttribute('hidden'), true);
+});
+
+it('switches an open submenu between flyout and stacked layouts on resize', t => {
+    let width = 1000;
+    t.mock.getter(window, 'innerWidth', () => width);
+    const { container } = render(
+        <Menu label="Actions">
+            <MenuSubmenu label="File">
+                <MenuItem>Action</MenuItem>
+            </MenuSubmenu>
+        </Menu>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    fireEvent.click(screen.getByRole('button', { name: 'File' }));
+    const panel = container.querySelector<HTMLElement>('.submenu > .menu')!;
+
+    assert.equal(panel.style.position, 'absolute');
+    assert.equal(panel.querySelector('.menu-back'), null);
+
+    width = 390;
+    act(() => window.dispatchEvent(new Event('resize')));
+
+    assert.equal(panel.style.position, '');
+    assert.ok(panel.querySelector('.menu-back button'));
+
+    width = 1000;
+    act(() => window.dispatchEvent(new Event('resize')));
+
+    assert.equal(panel.style.position, 'absolute');
+    assert.equal(panel.querySelector('.menu-back'), null);
+});
+
+it('reverses submenu arrow keys and flyout placement in RTL without intercepting input keys', async t => {
+    t.mock.getter(window, 'innerWidth', () => 1000);
+    t.mock.method(HTMLElement.prototype, 'getBoundingClientRect', () => ({
+        left: 400,
+        top: 100,
+        width: 100,
+        height: 40,
+        right: 500,
+        bottom: 140,
+        x: 400,
+        y: 100,
+        toJSON: () => ({})
+    }));
+    render(
+        <Menu label="Actions">
+            <MenuSubmenu label="File" style={{ direction: 'rtl' }}>
+                <input aria-label="Search" />
+                <MenuItem>Action</MenuItem>
+            </MenuSubmenu>
+        </Menu>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const file = screen.getByRole('button', { name: 'File' });
+
+    await act(() => fireEvent.keyDown(file, { key: 'ArrowLeft' }));
+    assert.equal(file.getAttribute('aria-expanded'), 'true');
+    assert.equal(document.activeElement, screen.getByRole('button', { name: 'Action' }));
+    assert.equal(
+        file.parentElement?.querySelector('.menu')?.getAttribute('data-bs-placement'),
+        'left-start'
+    );
+
+    const search = screen.getByRole('textbox', { name: 'Search' });
+    search.focus();
+    assert.equal(fireEvent.keyDown(search, { key: 'ArrowRight' }), true);
+    assert.equal(file.getAttribute('aria-expanded'), 'true');
+
+    fireEvent.keyDown(screen.getByRole('button', { name: 'Action' }), { key: 'ArrowRight' });
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, file);
+
+    await act(() => fireEvent.keyDown(file, { key: 'ArrowLeft' }));
+    search.focus();
+    fireEvent.keyDown(search, { key: 'Escape' });
+
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+    assert.equal(document.activeElement, file);
+    assert.equal(
+        screen.getByRole('button', { name: 'Actions' }).getAttribute('aria-expanded'),
+        'true'
+    );
+});
+
+it('closes open sibling submenus and cleans up listeners on unmount', t => {
+    t.mock.getter(window, 'innerWidth', () => 1000);
+    const remove = t.mock.method(window, 'removeEventListener');
+    const { unmount } = render(
+        <Menu label="Actions">
+            <MenuSubmenu label="File">
+                <MenuItem>New</MenuItem>
+            </MenuSubmenu>
+            <MenuSubmenu label="Edit">
+                <MenuItem>Copy</MenuItem>
+            </MenuSubmenu>
+        </Menu>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Actions' }));
+    const file = screen.getByRole('button', { name: 'File' });
+    const edit = screen.getByRole('button', { name: 'Edit' });
+    fireEvent.click(file);
+    fireEvent.click(edit);
+
+    assert.equal(file.getAttribute('aria-expanded'), 'false');
+    assert.equal(edit.getAttribute('aria-expanded'), 'true');
+
+    unmount();
+    assert.ok(remove.mock.calls.filter(({ arguments: [name] }) => name === 'resize').length >= 3);
 });

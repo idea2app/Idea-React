@@ -33,6 +33,8 @@ Key features of the native dialog:
 - **Accessibility** — focus is trapped inside modal dialogs and returned to the trigger on close, with native `<dialog>` ARIA semantics.
 - **Animated open and close** — circumvent browser restrictions by using a `.hiding` class to keep dialogs in the top layer during close so the exit transition (including `::backdrop`) are animated properly.
 
+Modal dialogs lock page scrolling and compensate for the scrollbar space that disappears. Full-width fixed elements using `fixed-top`, `fixed-bottom`, or `is-fixed` are compensated too. The original styles are restored when the last dialog or drawer closes.
+
 The animation effect of this component is dependent on the `prefers-reduced-motion` media query.
 
 ## Example
@@ -286,14 +288,15 @@ Use `modal={false}` to create a non-modal `Dialog`.
 
 ## Optional sizes
 
-Dialogs have three optional sizes, available via the `size` prop on `Dialog`. These sizes kick in at certain breakpoints to avoid horizontal scrollbars on narrower viewports.
+Dialogs have four optional sizes, available via the `size` prop on `Dialog`. These sizes kick in at certain breakpoints to avoid horizontal scrollbars on narrower viewports.
 
-| Size        | Prop        | Dialog max-width |
-| ----------- | ----------- | ---------------- |
-| Small       | `size="sm"` | `280px`          |
-| Default     | —           | `500px`          |
-| Large       | `size="lg"` | `800px`          |
-| Extra large | `size="xl"` | `1140px`         |
+| Size              | Prop         | Dialog max-width |
+| ----------------- | ------------ | ---------------- |
+| Small             | `size="sm"`  | `280px`          |
+| Default           | —            | `500px`          |
+| Large             | `size="lg"`  | `800px`          |
+| Extra large       | `size="xl"`  | `1140px`         |
+| Extra extra large | `size="2xl"` | `1440px`         |
 
 <CodeExample source="document/component/Document/DialogDemo.tsx">
     <div className="d-flex flex-wrap gap-3">
@@ -310,6 +313,10 @@ Dialogs have three optional sizes, available via the `size` prop on `Dialog`. Th
             accessibility and focus management.
         </DialogDemo>
         <DialogDemo label="XL dialog" title="XL dialog" saveLabel="Save changes" size="xl">
+            This is a native dialog element. It uses the browser’s built-in modal behavior for
+            accessibility and focus management.
+        </DialogDemo>
+        <DialogDemo label="2XL dialog" title="2XL dialog" saveLabel="Save changes" size="2xl">
             This is a native dialog element. It uses the browser’s built-in modal behavior for
             accessibility and focus management.
         </DialogDemo>

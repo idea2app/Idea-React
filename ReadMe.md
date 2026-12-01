@@ -74,12 +74,11 @@ A **[React][1] advanced components library** based on [TypeScript][2] & [Bootstr
 8. [Floating Label](source/Form/FloatingLabel.tsx)
 9. [Form Adornment & Ghost](source/Form/Adorn.tsx)
 10. [Chip](source/Form/Chip.tsx)
-11. [Chip Input](source/Form/ChipInput.tsx)
-12. [Combobox](source/Form/Combobox.tsx)
-13. [Date Picker](source/Form/DatePicker.tsx)
-14. [OTP Input](source/Form/OTP.tsx)
-15. [Password Strength](source/Form/PasswordStrength.tsx)
-16. [Form Feedback & Text](source/Form/Feedback.tsx)
+11. [Combobox](source/Form/Combobox/)
+12. [Date Picker](source/Form/DatePicker.tsx)
+13. [OTP Input](source/Form/OTP.tsx)
+14. [Password Strength](source/Form/PasswordStrength.tsx)
+15. [Form Feedback & Text](source/Form/Feedback.tsx)
 
 ### Extension components
 
@@ -140,7 +139,7 @@ For the current alpha release, use `idea-react@next` instead of `idea-react`.
 ```html
 <link
     rel="stylesheet"
-    href="https://unpkg.com/bootstrap@6.0.0-alpha.1/dist/css/bootstrap.min.css"
+    href="https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 />
 <link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1.13.2/font/bootstrap-icons.css" />
 <link rel="stylesheet" href="https://unpkg.com/animate.css@4.1.1/animate.min.css" />

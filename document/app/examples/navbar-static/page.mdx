@@ -15,7 +15,7 @@ export const navbarItems = [
 ];
 
 <BaseLayout title="Top navbar example">
-    <NavbarDemo brand="Top navbar" title="Menu" expand="md" theme="dark" className="bg-black bg-90 mb-4">
+    <NavbarDemo brand="Top navbar" title="Menu" expand="md" theme="dark" className="bg-black bg-opacity-90 mb-4">
         <NavbarNav className="me-auto mb-2 md:mb-0">
             {navbarItems.map(({ label, active, disabled }) => (<NavItem key={label}>
                     <NavLink active={active} aria-current={active ? 'page' : undefined} disabled={disabled} aria-disabled={disabled} href={disabled ? undefined : '#'}>

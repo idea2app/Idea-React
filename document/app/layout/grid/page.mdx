@@ -48,20 +48,20 @@ Breaking it down, here's how the grid system comes together:
   set `fluid` for full width, or pass a breakpoint such as `fluid="md"` for responsive container
   sizing.
 
-- **Rows are wrappers for columns.** Each column has horizontal `padding` (called a gutter) for
-  controlling the space between them. This `padding` is then counteracted on the rows with negative
-  margins to ensure the content in your columns is visually aligned down the left side. Set
-  responsive column counts with `Row` props; use gutter utilities through `className` to change the
-  spacing of your content.
+- **Rows are wrappers for columns.** Native CSS `gap` creates the gutters between columns.
+  Rows fit inside their parent without negative gutter margins, and columns do not add gutter
+  padding. Set responsive column counts with `Row` props; use gutter utilities through `className`
+  to change the spacing.
 
 - **Columns are incredibly flexible.** There are 12 template columns available per row, allowing
   you to create different combinations of elements that span any number of columns. Set a `Col`
-  breakpoint prop (for example `xs={4}`) to span a number of columns. Widths are set in percentages
-  so you always have the same relative sizing.
+  breakpoint prop (for example `xs={4}`) to span a number of columns. Numbered widths account for
+  horizontal gaps, so spans adding up to 12 fit on one line.
 
 - **Gutters are also responsive and customizable.** Pass gutter utilities through `Row`'s
-  `className` to adjust horizontal, vertical, or all gutters at each breakpoint, including removing
-  gutters entirely.
+  `className` to adjust horizontal (`gx-*`), vertical (`gy-*`), or both (`g-*`) gutters at each
+  breakpoint. Use `g-0` to remove them. Do not substitute `gap-*`: gutter utilities also update
+  column width and offset calculations.
 
 - **Customize the grid with Props, utilities, and CSS custom properties.** Use the layout
   components for semantic markup, responsive Props for column sizes, and gutter utilities for
@@ -92,32 +92,32 @@ modifiers. Here's how the grid changes across these breakpoints:
             <th scope="col">
                 xs
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&lt;576px</span>
             </th>
             <th scope="col">
                 sm
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&ge;576px</span>
             </th>
             <th scope="col">
                 md
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&ge;768px</span>
             </th>
             <th scope="col">
                 lg
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&ge;1024px</span>
             </th>
             <th scope="col">
                 xl
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&ge;1280px</span>
             </th>
             <th scope="col">
                 2xl
                 <br />
-                <span className="fw-normal" />
+                <span className="fw-normal">&ge;1536px</span>
             </th>
         </tr>
     </thead>
@@ -166,7 +166,7 @@ modifiers. Here's how the grid changes across these breakpoints:
             <th scope="row" className="text-nowrap">
                 Gutter width
             </th>
-            <td colSpan={6}>1.5rem (.75rem on left and right)</td>
+            <td colSpan={6}>1.5rem horizontal; 0 vertical</td>
         </tr>
         <tr>
             <th scope="row" className="text-nowrap">
@@ -243,14 +243,14 @@ content.
 <div className={style.gridRow}>
     <Container className="text-center">
         <Row className="md:justify-content-center">
-            <Col lg={2}>1 of 3</Col>
+            <Col xs lg={2}>1 of 3</Col>
             <Col md="auto">Variable width content</Col>
-            <Col lg={2}>3 of 3</Col>
+            <Col xs lg={2}>3 of 3</Col>
         </Row>
         <Row>
             <Col>1 of 3</Col>
             <Col md="auto">Variable width content</Col>
-            <Col lg={2}>3 of 3</Col>
+            <Col xs lg={2}>3 of 3</Col>
         </Row>
     </Container>
 </div>
@@ -391,6 +391,25 @@ their natural width.
 
 <div className={style.gridRow}>
     <Container className="text-center">
+        <Row xs={4}>
+            {Array.from({ length: 4 }, (_, index) => <Col key={index}>Column</Col>)}
+        </Row>
+    </Container>
+</div>
+
+<div className={style.gridRow}>
+    <Container className="text-center">
+        <Row xs={4}>
+            <Col>Column</Col>
+            <Col>Column</Col>
+            <Col xs={6}>Column</Col>
+            <Col>Column</Col>
+        </Row>
+    </Container>
+</div>
+
+<div className={style.gridRow}>
+    <Container className="text-center">
         <Row xs={1} sm={2} md={4}>
             <Col>Column</Col>
             <Col>Column</Col>
@@ -404,7 +423,7 @@ their natural width.
 
 To nest your content with the default grid, add a new `Row` and set of columns within an existing
 column. Nested rows should include a set of columns that add up to 12 or fewer (it is not required
-that you use all 12 available columns).
+that you use all 12 available columns). Nested rows fit inside the parent column's content box.
 
 <div className={style.gridRow}>
     <Container className="text-center">
@@ -423,6 +442,10 @@ that you use all 12 available columns).
         </Row>
     </Container>
 </div>
+
+When migrating from older grid gutters, add any desired content padding to an inner wrapper and
+remove wrappers used only to clip gutter overflow. Container padding is unchanged. A full-width
+column break creates a vertical gap on both sides; use separate rows when only one gap is desired.
 
 ## CSS
 

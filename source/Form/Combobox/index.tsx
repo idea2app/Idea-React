@@ -13,14 +13,15 @@ import {
     ElementType,
     isValidElement,
     MouseEvent,
+    PropsWithChildren,
     ReactElement,
     ReactNode
 } from 'react';
 
-import { Menu, MenuHeader, MenuItemContent, MenuItemDescription } from '../Base/Menu';
-import { Icon } from '../Extension/Icon';
-import { AsProps, polymorphic, PolymorphicClassProps } from '../Helper/Polymorphic';
-import { FormValidationProps } from './Primitives';
+import { Menu, MenuHeader, MenuItemContent, MenuItemDescription } from '../../Base/Menu';
+import { Icon } from '../../Extension/Icon';
+import { AsProps, polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { FormValidationProps } from '../Primitives';
 
 export interface ComboboxOptionProps extends ComponentPropsWithRef<'button'> {
     value: string;
@@ -56,7 +57,7 @@ export const ComboboxOption = polymorphic<ComboboxOptionProps>(
             {icon && <Icon name={icon} className="menu-item-icon" />}
             {description ? (
                 <MenuItemContent>
-                    {children}
+                    <span>{children}</span>
                     <MenuItemDescription>{description}</MenuItemDescription>
                 </MenuItemContent>
             ) : (
@@ -82,7 +83,7 @@ export const ComboboxGroup = polymorphic<ComboboxGroupProps>(
 );
 ComboboxGroup.displayName = 'ComboboxGroup';
 
-export interface ComboboxProps
+export interface ButtonComboboxProps
     extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'defaultValue'>, FormValidationProps {
     name: string;
     value?: string | string[];
@@ -102,7 +103,7 @@ export interface ComboboxProps
 const optionText = (content: ReactNode): string =>
     Children.toArray(content)
         .map(child =>
-            isValidElement<{ children?: ReactNode }>(child)
+            isValidElement<PropsWithChildren>(child)
                 ? optionText(child.props.children)
                 : String(child)
         )
@@ -112,22 +113,22 @@ const collectOptions = (children: ReactNode): ReactElement<ComboboxOptionProps>[
     Children.toArray(children).flatMap(child =>
         isValidElement<ComboboxOptionProps>(child) && child.type === ComboboxOption
             ? [child]
-            : isValidElement<{ children?: ReactNode }>(child)
+            : isValidElement<PropsWithChildren>(child)
               ? collectOptions(child.props.children)
               : []
     );
 
 @observer
-export class Combobox<T extends ElementType | undefined = 'div'> extends Component<
-    PolymorphicClassProps<T, ComboboxProps>
+export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends Component<
+    PolymorphicClassProps<T, ButtonComboboxProps>
 > {
-    declare readonly props: PolymorphicClassProps<T, ComboboxProps>;
+    declare readonly props: PolymorphicClassProps<T, ButtonComboboxProps>;
 
-    protected get componentProps(): Readonly<ComboboxProps & AsProps> {
+    protected get componentProps(): Readonly<ButtonComboboxProps & AsProps> {
         return this.props;
     }
 
-    static displayName = 'Combobox';
+    static displayName = 'ButtonCombobox';
 
     @observable accessor query = '';
     @observable accessor current =
@@ -254,7 +255,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         );
 
     private renderChild = (child: ReactNode): ReactNode => {
-        if (!isValidElement<{ children?: ReactNode }>(child)) return child;
+        if (!isValidElement<PropsWithChildren>(child)) return child;
 
         if (child.type === ComboboxOption) {
             const option = child as ReactElement<ComboboxOptionProps>;

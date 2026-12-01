@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
 
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 
 import { Collapse, CollapseToggle } from '../../source/Base/Collapse';
 
@@ -113,4 +113,58 @@ it('does not group unrelated panels when the parent selector matches no containe
     );
     assert.equal(screen.getByText('Outside one').className, 'collapse show');
     assert.equal(screen.getByText('Outside two').className, 'collapse show');
+});
+
+it('opens an opted-in hash target and supports instant transitions', () => {
+    window.history.replaceState(null, '', '#hash-collapse');
+    const changed = mock.fn();
+    const { unmount } = render(
+        <Collapse id="hash-collapse" hash instant onOpenChange={changed}>
+            Hash panel
+        </Collapse>
+    );
+
+    assert.equal(screen.getByText('Hash panel').className, 'collapse collapse-instant show');
+    assert.equal(changed.mock.callCount(), 1);
+
+    unmount();
+    window.history.replaceState(null, '', '#other');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(changed.mock.callCount(), 1);
+    window.history.replaceState(null, '', window.location.pathname);
+});
+
+it('does not open a collapse from a hash unless it opts in', () => {
+    window.history.replaceState(null, '', '#plain-collapse');
+    render(<Collapse id="plain-collapse">Plain panel</Collapse>);
+
+    assert.equal(screen.getByText('Plain panel').className, 'collapse');
+
+    window.history.replaceState(null, '', window.location.pathname);
+});
+
+it('waits for the transition before scrolling and cancels stale hash targets', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const scroll = t.mock.method(HTMLElement.prototype, 'scrollIntoView', () => undefined);
+    window.history.replaceState(null, '', '#animated-collapse');
+    render(
+        <Collapse id="animated-collapse" style={{ transitionDuration: '0.1s' }} hash>
+            Animated panel
+        </Collapse>
+    );
+
+    assert.equal(scroll.mock.callCount(), 0);
+
+    window.history.replaceState(null, '', '#other');
+    fireEvent(window, new Event('hashchange'));
+    act(() => t.mock.timers.tick(200));
+
+    assert.equal(scroll.mock.callCount(), 0);
+
+    window.history.replaceState(null, '', '#animated-collapse');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(scroll.mock.callCount(), 1);
+    window.history.replaceState(null, '', window.location.pathname);
 });

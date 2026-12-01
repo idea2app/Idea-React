@@ -22,6 +22,7 @@ Here’s what you need to know before getting started:
 - Place [`NavLink`][1] and [`Menu`][2] children inside `NavOverflow`, and give the wrapper a unique `id`.
 - **Responds to container size**, not viewport size. The component watches the wrapper with a ResizeObserver, so it works in embedded contexts, documentation examples, and responsive containers.
 - The wrapper is what makes this reliable. Collapsing items changes the width of the nav, so the component measures the wrapper instead. Measuring the nav would feed the result back in as the input.
+- Space for the toggle and its gap is reserved only when items overflow; all items stay visible when they fit without it.
 - Overflow items are represented in a "More" menu while the originals are hidden. A nav item that hosts a menu becomes a submenu of the overflow menu.
 - Works with all nav styles: default, pills, tabs, and underline.
 - Active and disabled states are preserved in the overflow menu.

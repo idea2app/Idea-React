@@ -106,3 +106,9 @@ it('supports scrolling with or without a modal backdrop', t => {
 
     assert.equal(show.mock.callCount(), 1);
 });
+
+it('uses the shared backdrop override for modal drawers without a backdrop', () => {
+    const { container } = render(<Drawer title="No backdrop" backdrop={false} open />);
+
+    assert.ok(container.querySelector('dialog')?.classList.contains('dialog-no-backdrop'));
+});

@@ -100,6 +100,37 @@ it('reconfigures enhanced inputs when options change and releases enhanced mode'
     assert.equal(input.getAttribute('type'), 'date');
 });
 
+it('preserves the original input and listeners when enhanced mode is reconfigured', async () => {
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+    const changed = mock.fn();
+    const ref = createRef<HTMLInputElement>();
+    const { rerender } = render(
+        <DatePicker ref={ref} name="date" aria-label="Date" enhanced onChange={changed} />
+    );
+    const input = screen.getByLabelText('Date') as HTMLInputElement;
+
+    await waitFor(() => assert.ok(Plugin.getInstance(input)));
+
+    rerender(
+        <DatePicker
+            ref={ref}
+            name="date"
+            aria-label="Date"
+            displayMonthsCount={2}
+            enhanced
+            onChange={changed}
+        />
+    );
+    await waitFor(() => assert.ok(Plugin.getInstance(input)));
+
+    assert.equal(screen.getByLabelText('Date', { selector: 'input' }), input);
+    assert.equal(ref.current, input);
+
+    fireEvent.change(input, { target: { value: '2026-06-25' } });
+
+    assert.equal(changed.mock.callCount(), 1);
+});
+
 it('initializes and disposes the Bootstrap datepicker in enhanced mode', async () => {
     const { default: Datepicker } = await import('bootstrap/js/src/datepicker.js');
     const { unmount } = render(

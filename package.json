@@ -28,9 +28,10 @@
         "require": "./dist/index.js"
     },
     "dependencies": {
+        "@floating-ui/dom": "^1.8.0",
         "@shikijs/langs": "^4.6.0",
         "@shikijs/themes": "^4.6.0",
-        "bootstrap": "6.0.0-alpha.1",
+        "bootstrap": "6.0.0-alpha.2",
         "classnames": "^2.5.1",
         "html2canvas": "^1.4.1",
         "iterable-observer": "^1.1.1",

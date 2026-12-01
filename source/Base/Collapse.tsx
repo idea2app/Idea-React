@@ -1,5 +1,7 @@
 'use client';
 
+import { getHashTarget } from 'bootstrap/js/src/util/hash-target.js';
+import { executeAfterTransition } from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -21,6 +23,8 @@ const OPEN = 'idea-react:collapse-open';
 
 export interface CollapseProps extends ComponentPropsWithoutRef<'div'> {
     horizontal?: boolean;
+    instant?: boolean;
+    hash?: boolean;
     open?: boolean;
     defaultOpen?: boolean;
     parent?: string;
@@ -42,6 +46,9 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
     @observable accessor expanded = this.componentProps.defaultOpen ?? false;
 
     root = createRef<HTMLDivElement>();
+    pendingHash = false;
+    hashTransition = false;
+    cancelHashScroll?: () => void;
 
     get isOpen() {
         return this.componentProps.open ?? this.expanded;
@@ -50,20 +57,65 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
     componentDidMount() {
         this.root.current!.addEventListener(TOGGLE, this.handleToggle);
         document.addEventListener(OPEN, this.handlePeerOpen);
+        window.addEventListener('hashchange', this.handleHash);
         this.notify();
         if (this.isOpen) this.notifyOpen();
+        this.handleHash();
     }
 
     componentDidUpdate(previous: CollapseProps) {
         if (previous.open !== this.componentProps.open && this.isOpen) this.notifyOpen();
 
         this.notify();
+        if (previous.hash !== this.componentProps.hash || previous.id !== this.componentProps.id)
+            this.handleHash();
+        this.scrollHashTarget();
     }
 
     componentWillUnmount() {
         this.root.current!.removeEventListener(TOGGLE, this.handleToggle);
         document.removeEventListener(OPEN, this.handlePeerOpen);
+        window.removeEventListener('hashchange', this.handleHash);
+        this.cancelHashScroll?.();
     }
+
+    handleHash = () => {
+        this.cancelHashScroll?.();
+        this.cancelHashScroll = undefined;
+        this.pendingHash = Boolean(
+            this.componentProps.hash && getHashTarget() === this.root.current
+        );
+        if (!this.pendingHash) return;
+
+        this.hashTransition = !this.isOpen && !this.componentProps.instant;
+        this.setOpen(true);
+        this.scrollHashTarget();
+    };
+
+    scrollHashTarget = () => {
+        if (
+            !this.pendingHash ||
+            !this.root.current?.classList.contains('show') ||
+            getHashTarget() !== this.root.current
+        )
+            return;
+
+        const element = this.root.current;
+        this.pendingHash = false;
+        this.cancelHashScroll = executeAfterTransition(
+            () => {
+                this.cancelHashScroll = undefined;
+                if (
+                    element.isConnected &&
+                    element.classList.contains('show') &&
+                    getHashTarget() === element
+                )
+                    element.scrollIntoView();
+            },
+            element,
+            this.hashTransition
+        );
+    };
 
     notify = () => this.root.current!.dispatchEvent(new Event(CHANGE, { bubbles: true }));
 
@@ -109,6 +161,8 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
             parent: _parent,
             onOpenChange: _onOpenChange,
             horizontal,
+            instant,
+            hash,
             className,
             ...props
         } = this.componentProps;
@@ -119,9 +173,14 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
                 ref={this.root}
                 className={classNames(
                     'collapse',
-                    { 'collapse-horizontal': horizontal, show: this.isOpen },
+                    {
+                        'collapse-horizontal': horizontal,
+                        'collapse-instant': instant,
+                        show: this.isOpen
+                    },
                     className
                 )}
+                data-bs-hash={hash ? '' : undefined}
             />
         );
     }

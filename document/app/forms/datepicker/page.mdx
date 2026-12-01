@@ -45,7 +45,7 @@ The example applies a width utility through `className` so the input can accommo
 - Selecting a date updates the input value and closes the picker
 - The picker also closes on a click outside it, on <kbd>Escape</kbd>, or when focus moves to an element outside it
 - The picker respects Bootstrap’s color modes (`data-bs-theme`)
-- Configurable with any [Vanilla Calendar Pro option][2] via `options.vcpOptions`
+- Configurable with supported [Vanilla Calendar Pro options][2] via `options.vcpOptions`; Bootstrap owns popup positioning, focus, and lifecycle callbacks, and only the months extension is supported.
 
 ## Examples
 
@@ -385,7 +385,7 @@ Use `datepickerTheme` to set the datepicker popup’s theme independently of the
 | `selectionMode`           | string                   | `'single'`  | Selection mode: `'single'`, `'multiple'`, or `'multiple-ranged'`                                                  |
 | `placement`               | string                   | `'left'`    | Calendar position relative to input: `'left'`, `'center'`, `'right'`, `'auto'`                                    |
 | `datepickerTheme`         | string                   | `null`      | Force datepicker popup theme: `'light'`, `'dark'`, `'auto'`, or `null` to inherit from ancestor `[data-bs-theme]` |
-| `options.vcpOptions`      | object                   | `{}`        | Pass-through object for any [Vanilla Calendar Pro option][2]                                                      |
+| `options.vcpOptions`      | object                   | `{}`        | Supported [Vanilla Calendar Pro options][2]; popup positioning, focus, and lifecycle remain managed by Bootstrap. |
 
 </DocumentLayout>
 

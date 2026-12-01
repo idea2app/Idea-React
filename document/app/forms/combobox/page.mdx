@@ -1,5 +1,6 @@
 import {
     Combobox,
+    ButtonCombobox,
     ComboboxGroup,
     ComboboxOption,
     FormField,
@@ -13,25 +14,28 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 # Combobox
 
-A customizable select-like component built with markup-first HTML, powered by the [Menu][1] component for positioning and keyboard navigation.
+A searchable, editable selection field powered by the [Menu][1] component.
+
+Chip input is now part of Combobox. Use `multiple` and `allowCustom` for free-entry chips.
 
 ## Overview
 
-The combobox component provides a styled select experience using a `Combobox` with `ComboboxOption` children — rendered as a toggle button paired with a menu overlay. Unlike traditional select enhancements, the combobox is markup-first: you declare the options as React children. The JavaScript handles show/hide, selection state, form submission via a hidden input, and keyboard navigation.
+Declare `ComboboxOption` children and let Combobox handle filtering, keyboard navigation, selection, and form submission. Use `ButtonCombobox` when the field should be a button instead of an editor.
 
 - Full control over menu item content (icons, descriptions, badges, images — anything)
 - Live search/filtering
 - Check mark indicators for selected items
-- Single and multiple selection modes
+- Single and multiple selection, removable chips, and optional free entry
 - Full keyboard navigation and accessibility
-- [Form][2] submission via auto-created hidden input
+- [Form][2] submission via named hidden inputs
 
 ## Example
 
-Use `Combobox` with `ComboboxOption` children. Each selectable option needs a `value` prop.
+Use `Combobox` with `ComboboxOption` children and a visible label. Typing filters suggestions; Enter commits the highlighted option.
 
 <CodeExample>
-    <Combobox name="option" placeholder="Select an item…">
+    <FormLabel htmlFor="languageExample">Language</FormLabel>
+    <Combobox id="languageExample" name="option" placeholder="Select an item…">
         <ComboboxOption value="1">Option one</ComboboxOption>
         <ComboboxOption value="2">Option two</ComboboxOption>
         <ComboboxOption value="3">Option three</ComboboxOption>
@@ -43,7 +47,8 @@ Use `Combobox` with `ComboboxOption` children. Each selectable option needs a `v
 Set placeholder text with the `placeholder` prop. `Combobox` displays it when nothing is selected.
 
 <CodeExample>
-    <Combobox name="country" placeholder="Pick a country…">
+    <FormLabel htmlFor="comboboxExample1">Pick a country…</FormLabel>
+    <Combobox id="comboboxExample1" name="country" placeholder="Pick a country…">
         <ComboboxOption value="us">United States</ComboboxOption>
         <ComboboxOption value="uk">United Kingdom</ComboboxOption>
         <ComboboxOption value="ca">Canada</ComboboxOption>
@@ -52,10 +57,11 @@ Set placeholder text with the `placeholder` prop. `Combobox` displays it when no
 
 ### Pre-selected value
 
-Set `defaultValue` on `Combobox` to pre-select an option, or use `value` and `onChange` for controlled selection. The toggle text updates automatically on initialization.
+Set `defaultValue` to pre-select an option, or use `value` and `onChange` for controlled selection. Editing the label clears the committed single value.
 
 <CodeExample>
-    <Combobox name="role" placeholder="Choose a role…" defaultValue="editor">
+    <FormLabel htmlFor="comboboxExample2">Choose a role…</FormLabel>
+    <Combobox id="comboboxExample2" name="role" placeholder="Choose a role…" defaultValue="editor">
         <ComboboxOption value="admin">Admin</ComboboxOption>
         <ComboboxOption value="editor">Editor</ComboboxOption>
         <ComboboxOption value="viewer">Viewer</ComboboxOption>
@@ -77,6 +83,36 @@ Use the [form field][3] component to layout and wrap your combobox with a label,
     </FormField>
 </CodeExample>
 
+## Multiple selections as chips
+
+Set `multiple` to display selected options as removable chips. Each selected value is submitted separately; an empty selection submits no values.
+
+<CodeExample>
+    <FormLabel htmlFor="interests">Interests</FormLabel>
+    <Combobox id="interests" name="interests" placeholder="Add an interest" multiple>
+        <ComboboxOption value="design">Design</ComboboxOption>
+        <ComboboxOption value="art,music">Art, music</ComboboxOption>
+        <ComboboxOption value="engineering">Engineering</ComboboxOption>
+    </Combobox>
+</CodeExample>
+
+## Free-entry values
+
+Set `allowCustom` to commit text not found in the menu. Commas remain part of a value unless `separator` is explicitly set. `createOnBlur` defaults to false, `maxItems` limits selections, and duplicate strings reuse the existing option.
+
+<CodeExample>
+    <FormLabel htmlFor="tags">Tags</FormLabel>
+    <Combobox id="tags" name="tags" placeholder="Type a tag and press Enter" multiple allowCustom />
+</CodeExample>
+
+## Editor keyboard behavior
+
+- Arrow Up and Arrow Down highlight suggestions without moving focus; Enter commits, Escape closes, and Tab leaves without selecting.
+- With an empty query, Backspace or Delete focuses the last enabled chip. Press again to remove highlighted chips.
+- Arrow keys move between chips; Shift extends or shrinks a range. Home selects the first chip; Shift+End extends to the last. End or Escape returns to the editor.
+- Click a chip to highlight it, Ctrl or Cmd+click to toggle, and Shift+click to select a range. Ctrl or Cmd+A selects enabled chips when a chip is focused or the editor is empty.
+- Input-method composition takes precedence over shortcuts. Highlights do not change submitted values; each chip also has a named remove button.
+
 ## Custom content
 
 Since menu items are standard HTML, you can put anything inside them — SVG icons, images, description text, badges, or any other markup.
@@ -86,7 +122,8 @@ Since menu items are standard HTML, you can put anything inside them — SVG ico
 Set `icon` on `ComboboxOption` for a leading icon, rendered with the library’s [`Icon`][4] component.
 
 <CodeExample>
-    <Combobox name="language" placeholder="Choose a language…">
+    <FormLabel htmlFor="comboboxExample3">Choose a language…</FormLabel>
+    <Combobox id="comboboxExample3" name="language" placeholder="Choose a language…">
         <ComboboxOption value="html" icon="file-earmark-code">
             HTML
         </ComboboxOption>
@@ -104,7 +141,8 @@ Set `icon` on `ComboboxOption` for a leading icon, rendered with the library’s
 Use the `description` prop on `ComboboxOption` for secondary text. The component supplies the flex column layout.
 
 <CodeExample>
-    <Combobox name="role" placeholder="Select a role…">
+    <FormLabel htmlFor="comboboxExample4">Select a role…</FormLabel>
+    <Combobox id="comboboxExample4" name="role" placeholder="Select a role…">
         <ComboboxOption value="admin" description="Full access to all resources">
             Admin
         </ComboboxOption>
@@ -122,7 +160,13 @@ Use the `description` prop on `ComboboxOption` for secondary text. The component
 Set `checkedIcon` on each `ComboboxOption` to show a check mark indicator. It is hidden by default and becomes visible when the option is selected.
 
 <CodeExample>
-    <Combobox name="status" placeholder="Choose a status…" defaultValue="active">
+    <FormLabel htmlFor="comboboxExample5">Choose a status…</FormLabel>
+    <Combobox
+        id="comboboxExample5"
+        name="status"
+        placeholder="Choose a status…"
+        defaultValue="active"
+    >
         <ComboboxOption value="active" description="Visible to users" checkedIcon>
             Active
         </ComboboxOption>
@@ -141,7 +185,8 @@ Set `checkedIcon` on each `ComboboxOption` to show a check mark indicator. It is
 Combine all three for a rich menu item layout.
 
 <CodeExample>
-    <Combobox name="priority" placeholder="Set priority…">
+    <FormLabel htmlFor="comboboxExample6">Set priority…</FormLabel>
+    <Combobox id="comboboxExample6" name="priority" placeholder="Set priority…">
         <ComboboxOption value="low" description="No rush" icon="file-earmark-code" checkedIcon>
             Low
         </ComboboxOption>
@@ -164,31 +209,13 @@ Combine all three for a rich menu item layout.
     </Combobox>
 </CodeExample>
 
-## Search menu items
-
-Enable filtering with `search`. The component adds a search input and no-results message before the items; customize them with `searchPlaceholder` and `noResultsText`. Items are filtered by matching their `textContent` against the query.
-
-<CodeExample>
-    <Combobox name="country" placeholder="Select a country…" search>
-        <ComboboxOption value="us">United States</ComboboxOption>
-        <ComboboxOption value="uk">United Kingdom</ComboboxOption>
-        <ComboboxOption value="ca">Canada</ComboboxOption>
-        <ComboboxOption value="au">Australia</ComboboxOption>
-        <ComboboxOption value="de">Germany</ComboboxOption>
-        <ComboboxOption value="fr">France</ComboboxOption>
-        <ComboboxOption value="jp">Japan</ComboboxOption>
-        <ComboboxOption value="br">Brazil</ComboboxOption>
-        <ComboboxOption value="in">India</ComboboxOption>
-        <ComboboxOption value="mx">Mexico</ComboboxOption>
-    </Combobox>
-</CodeExample>
-
 ## Groups
 
 Use `ComboboxGroup` with a `label` to create labeled groups within the menu.
 
 <CodeExample>
-    <Combobox name="language" placeholder="Select a language…">
+    <FormLabel htmlFor="comboboxExample7">Select a language…</FormLabel>
+    <Combobox id="comboboxExample7" name="language" placeholder="Select a language…">
         <ComboboxGroup label="Frontend">
             <ComboboxOption value="html">HTML</ComboboxOption>
             <ComboboxOption value="css">CSS</ComboboxOption>
@@ -202,12 +229,92 @@ Use `ComboboxGroup` with a `label` to create labeled groups within the menu.
     </Combobox>
 </CodeExample>
 
-## Multiple select
+## Sizing
+
+Use `controlSize="sm"` or `controlSize="lg"` to change the toggle button’s size.
+
+<CodeExample>
+    <FormLabel htmlFor="comboboxExample8">Small select…</FormLabel>
+    <Combobox id="comboboxExample8" controlSize="sm" name="option" placeholder="Small select…">
+        <ComboboxOption value="1">Option one</ComboboxOption>
+        <ComboboxOption value="2">Option two</ComboboxOption>
+    </Combobox>
+
+    <FormLabel htmlFor="comboboxExample9">Default select…</FormLabel>
+    <Combobox id="comboboxExample9" name="option" placeholder="Default select…">
+        <ComboboxOption value="1">Option one</ComboboxOption>
+        <ComboboxOption value="2">Option two</ComboboxOption>
+    </Combobox>
+
+    <FormLabel htmlFor="comboboxExample10">Large select…</FormLabel>
+    <Combobox id="comboboxExample10" controlSize="lg" name="option" placeholder="Large select…">
+        <ComboboxOption value="1">Option one</ComboboxOption>
+        <ComboboxOption value="2">Option two</ComboboxOption>
+    </Combobox>
+
+</CodeExample>
+
+## Disabled
+
+Add `disabled` to the editor or individual menu items.
+
+<CodeExample>
+    <FormLabel htmlFor="comboboxExample11">Cannot interact…</FormLabel>
+    <Combobox id="comboboxExample11" disabled name="option" placeholder="Cannot interact…">
+        <ComboboxOption value="1">Option one</ComboboxOption>
+        <ComboboxOption value="2">Option two</ComboboxOption>
+    </Combobox>
+
+    <FormLabel htmlFor="comboboxExample12">Select an option…</FormLabel>
+    <Combobox id="comboboxExample12" name="option" placeholder="Select an option…" className="mt-3">
+        <ComboboxOption value="1">Available</ComboboxOption>
+        <ComboboxOption disabled value="2">
+            Unavailable
+        </ComboboxOption>
+        <ComboboxOption value="3">Available</ComboboxOption>
+    </Combobox>
+
+</CodeExample>
+
+## Button examples
+
+Use a button when users should choose without typing in the field.
+
+### Basic button
+
+<CodeExample>
+    <ButtonCombobox name="option" placeholder="Select an item…">
+        <ComboboxOption value="1">Option one</ComboboxOption>
+        <ComboboxOption value="2">Option two</ComboboxOption>
+        <ComboboxOption value="3">Option three</ComboboxOption>
+    </ButtonCombobox>
+</CodeExample>
+
+### Search menu items
+
+Enable filtering with `search`. The component adds a search input and no-results message before the items; customize them with `searchPlaceholder` and `noResultsText`. Items are filtered by matching their `textContent` against the query.
+
+<CodeExample>
+    <ButtonCombobox name="country" placeholder="Select a country…" search>
+        <ComboboxOption value="us">United States</ComboboxOption>
+        <ComboboxOption value="uk">United Kingdom</ComboboxOption>
+        <ComboboxOption value="ca">Canada</ComboboxOption>
+        <ComboboxOption value="au">Australia</ComboboxOption>
+        <ComboboxOption value="de">Germany</ComboboxOption>
+        <ComboboxOption value="fr">France</ComboboxOption>
+        <ComboboxOption value="jp">Japan</ComboboxOption>
+        <ComboboxOption value="br">Brazil</ComboboxOption>
+        <ComboboxOption value="in">India</ComboboxOption>
+        <ComboboxOption value="mx">Mexico</ComboboxOption>
+    </ButtonCombobox>
+</CodeExample>
+
+### Multiple select
 
 Set `multiple` for multi-select behavior. Selected items are toggled on click and the menu stays open. The toggle displays the count when more than one item is selected.
 
 <CodeExample>
-    <Combobox name="skills" placeholder="Select skills…" multiple>
+    <ButtonCombobox name="skills" placeholder="Select skills…" multiple>
         <ComboboxOption value="html" checkedIcon>
             HTML
         </ComboboxOption>
@@ -223,54 +330,12 @@ Set `multiple` for multi-select behavior. Selected items are toggled on click an
         <ComboboxOption value="ruby" checkedIcon>
             Ruby
         </ComboboxOption>
-    </Combobox>
-</CodeExample>
-
-## Sizing
-
-Use `controlSize="sm"` or `controlSize="lg"` to change the toggle button’s size.
-
-<CodeExample>
-    <Combobox controlSize="sm" name="option" placeholder="Small select…">
-        <ComboboxOption value="1">Option one</ComboboxOption>
-        <ComboboxOption value="2">Option two</ComboboxOption>
-    </Combobox>
-
-    <Combobox name="option" placeholder="Default select…">
-        <ComboboxOption value="1">Option one</ComboboxOption>
-        <ComboboxOption value="2">Option two</ComboboxOption>
-    </Combobox>
-
-    <Combobox controlSize="lg" name="option" placeholder="Large select…">
-        <ComboboxOption value="1">Option one</ComboboxOption>
-        <ComboboxOption value="2">Option two</ComboboxOption>
-    </Combobox>
-
-</CodeExample>
-
-## Disabled
-
-Add `disabled` to the toggle button or individual menu items.
-
-<CodeExample>
-    <Combobox disabled name="option" placeholder="Cannot interact…">
-        <ComboboxOption value="1">Option one</ComboboxOption>
-        <ComboboxOption value="2">Option two</ComboboxOption>
-    </Combobox>
-
-    <Combobox name="option" placeholder="Select an option…" className="mt-3">
-        <ComboboxOption value="1">Available</ComboboxOption>
-        <ComboboxOption disabled value="2">
-            Unavailable
-        </ComboboxOption>
-        <ComboboxOption value="3">Available</ComboboxOption>
-    </Combobox>
-
+    </ButtonCombobox>
 </CodeExample>
 
 ## Form submission
 
-For form submission, `Combobox` creates a hidden input whose `name` matches the required `name` prop and whose `value` updates whenever the selection changes.
+When `name` is provided, `Combobox` creates hidden form inputs and updates them when selection changes. The editor itself is unnamed.
 
 ```tsx
 <Combobox name="country" defaultValue="us">
@@ -279,36 +344,74 @@ For form submission, `Combobox` creates a hidden input whose `name` matches the 
 </Combobox>
 ```
 
-For multiple selection, the component creates one hidden input per selected value, all sharing the same name. Read these values with `FormData.getAll(name)`.
+For multiple selection, one field is submitted per value, preserving commas. Read them with `FormData.getAll(name)`; no fields are submitted when empty.
+
+### Use an existing input
+
+Pass `input` as a selector or hidden input element to bind an existing field. Its name, form owner, and disabled state are retained. The selected options, not the existing field's value, determine the initial selection. The provided field remains after disposal.
+
+```tsx
+<input type="hidden" id="countryValue" name="country" />
+<FormLabel htmlFor="boundCountry">Country</FormLabel>
+<Combobox id="boundCountry" input="#countryValue" defaultValue="us">
+    <ComboboxOption value="us">United States</ComboboxOption>
+    <ComboboxOption value="ca">Canada</ComboboxOption>
+</Combobox>
+```
+
+### Disabled state, reset, and updates
+
+Generated fields follow the editor's `disabled` and `form` attributes. Form reset restores the initial selection; a canceled reset leaves it unchanged. Hidden inputs do not provide native constraint validation. Applications own asynchronous option loading.
 
 ## Usage
 
-`Combobox` manages selection with `defaultValue`, or `value` and `onChange` for controlled state. Pass `search`, `searchNormalize`, `multiple`, and sizing options as props; no plugin initialization is needed.
+`Combobox` manages selection with `defaultValue`, or `value` and `onChange` for controlled state. Filtering is enabled for the editor; `search` applies to `ButtonCombobox`. No plugin initialization is needed.
+
+Native editor attributes such as `readOnly`, `autoComplete`, `inputMode`, `required`, and `aria-*` are passed directly to the input. Input callbacks such as `onFocus`, `onBlur`, and `onInput` receive the input as `currentTarget`; `onChange` reports committed selections instead of query edits. Common wrapper attributes such as `className`, `style`, `title`, and `data-*`, and wrapper events such as `onClick`, remain on the root and work with `as`.
+
+`readOnly` prevents selecting or removing values while retaining focus and form submission. The editor defaults to `autoComplete="off"`; pass `autoComplete` to override it.
 
 ### Options
 
 Pass options directly as `Combobox` props. The wrapper manages the menu and form inputs.
 
-| Name              | Type    | Default  | Description                                                          |
-| ----------------- | ------- | -------- | -------------------------------------------------------------------- |
-| `multiple`        | boolean | `false`  | Enable multi-select mode. Selections toggle and the menu stays open. |
-| `name`            | string  | Required | Name for the auto-created hidden inputs.                             |
-| `placeholder`     | string  | `''`     | [Placeholder][5] text for the toggle.                                |
-| `search`          | boolean | `false`  | Enable search input in the menu.                                     |
-| `searchNormalize` | boolean | `false`  | Normalize accented characters for search matching.                   |
+| Name              | Default | Description                                      |
+| ----------------- | ------- | ------------------------------------------------ |
+| `multiple`        | `false` | Allow multiple selections.                       |
+| `allowCustom`     | `false` | Allow free-entry values.                         |
+| `createOnBlur`    | `false` | Commit free-entry text on blur.                  |
+| `separator`       | `null`  | Explicit delimiter for typed or pasted values.   |
+| `maxItems`        | `null`  | Limit multiple selections.                       |
+| `name`            | —       | Name for generated fields.                       |
+| `input`           | `null`  | Selector or element of an existing hidden field. |
+| `placeholder`     | `''`    | [Placeholder][5] text for the editor.            |
+| `searchNormalize` | `false` | Normalize accents for search matching.           |
+
+### Methods
+
+A React class ref exposes `getValues`, `add`, `remove`, `clear`, `focus`, `show`, `hide`, `toggle`, and `update`. For chip highlights, use `getSelectedValues`, `selectChip`, `clearSelection`, and `removeSelected`. Plugin methods throw if called before initialization or after disposal.
+
+### Events
+
+`onChange` receives a string for single selection or an array for multiple selection. Bootstrap dispatches bubbling native `input` and `change` events from the stable backing field and `change.bs.combobox` from the editable field. Its `add.bs.combobox` and `remove.bs.combobox` events can be canceled; `select.bs.combobox` reports chip highlights rather than committed values. Show and hide lifecycle events follow Menu transitions.
 
 ## Accessibility
 
 The combobox component follows WAI-ARIA combobox patterns:
 
-- The toggle button has `aria-haspopup="listbox"` and `aria-expanded`.
+- Associate a visible label with the editor using `id` and `htmlFor`. The editor gets `role="combobox"`, `aria-expanded`, and a connection to the listbox.
+- Button toggles have `aria-haspopup="listbox"` and `aria-expanded`.
 - Each `ComboboxOption` receives `role="option"` and `aria-selected` automatically.
-- Full keyboard navigation: Arrow keys, Home, End, Enter, Space, Escape, and Tab.
+- Arrow keys navigate suggestions without moving focus out of the editor.
 - Disabled items have the `disabled` attribute and `aria-disabled="true"`.
 
 ## CSS custom properties
 
 The combobox uses CSS custom properties prefixed with `--bs-combobox-*` for the toggle, and inherits `--bs-menu-*` properties from the [Menu][1] component for the menu overlay. See the [upstream variable definitions][6] for the full list of available tokens.
+
+### Editable field variables
+
+Use the `--bs-combobox-control-*` variables to customize multiple-selection fields.
 
 </DocumentLayout>
 
@@ -317,4 +420,4 @@ The combobox uses CSS custom properties prefixed with `--bs-combobox-*` for the 
 [3]: ../field/
 [4]: ../../extensions/icon/
 [5]: ../../components/placeholder/
-[6]: https://github.com/twbs/bootstrap/blob/v6.0.0-alpha.1/scss/forms/_combobox.scss
+[6]: https://github.com/twbs/bootstrap/blob/v6.0.0-alpha.2/scss/forms/_combobox.scss

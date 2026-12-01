@@ -1,6 +1,6 @@
 'use client';
 
-import Datepicker, { type DatepickerConfig } from 'bootstrap/js/src/datepicker.js';
+import type { DatepickerConfig, default as Datepicker } from 'bootstrap/js/src/datepicker.js';
 import classNames from 'classnames';
 import { ComponentPropsWithoutRef, forwardRef, Ref } from 'react';
 
@@ -67,7 +67,7 @@ class DatePickerComponent extends FormPlugin<
         const { enhanced, kind = 'input' } = this.props;
         if (!enhanced && kind === 'input') return () => ({ dispose: () => undefined });
 
-        const { ReactDatepicker } = await import('./DatePickerPlugin');
+        const { default: Datepicker } = await import('bootstrap/js/src/datepicker.js');
         const {
             options,
             inline,
@@ -95,7 +95,7 @@ class DatePickerComponent extends FormPlugin<
 
         return (element: HTMLElement) => {
             const children = [...element.childNodes];
-            const instance = ReactDatepicker.getOrCreateInstance(element, config);
+            const instance = Datepicker.getOrCreateInstance(element, config);
             element.addEventListener('change.bs.datepicker', this.handleDatesChange);
 
             return {

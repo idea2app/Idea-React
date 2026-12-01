@@ -1,9 +1,8 @@
 import { Stack } from '../../../../source/Base/Stack';
-import { Chip } from '../../../../source/Form/Chip';
 import { ValidationForm } from '../../../component/Document/ValidationForm';
 import {
     Checkbox,
-    ChipInput,
+    Combobox,
     FormAdornment,
     FormAdornmentIcon,
     FormControl,
@@ -401,8 +400,8 @@ For invalid fields, ensure that the invalid feedback/error message is associated
 
 Validation styles work with the form wrappers: [`FormControl`][4], [`FormTextArea`][4], [`FormSelect`][4],
 [`Checkbox`][5], [`Radio`][6], [`FormSwitch`][7], [`FormRange`][8], [`FormFloatingLabel`][9], [`FormAdornment`][10], and
-[`ChipInput`][11]. [`Combobox`][12] also supports validation props. For input groups, place the group and its
-feedback inside [`FormField`][13].
+[`Combobox`][11] also supports validation props. For input groups, place the group and its
+feedback inside [`FormField`][12].
 
 <CodeExample>
     <Stack gap={5}>
@@ -579,16 +578,15 @@ feedback inside [`FormField`][13].
         </FormField>
         <FormField>
             <FormLabel htmlFor="validationChipInput">Tags</FormLabel>
-            <ChipInput dismissible={false}>
-                <Chip>Example</Chip>
-                <FormGhost
-                    type="text"
-                    id="validationChipInput"
-                    placeholder="Add tag..."
-                    aria-describedby="validationChipInputFeedback"
-                    validation="invalid"
-                />
-            </ChipInput>
+            <Combobox
+                id="validationChipInput"
+                placeholder="Add tag..."
+                aria-describedby="validationChipInputFeedback"
+                validation="invalid"
+                defaultValue={['Example']}
+                multiple
+                allowCustom
+            />
             <FormFeedback id="validationChipInputFeedback">
                 Please add at least one tag
             </FormFeedback>
@@ -602,7 +600,7 @@ If your form layout allows it, you can swap the `.{valid|invalid}-feedback` clas
 
 We don’t recommend using tooltips for checkboxes, radios, and switches because their placement is not reliable or consistent in most cases. You can also use a combination of feedback text and tooltips in your forms.
 
-This example functions the same as the [custom styles example][14]. Click the submit button to see the validation tooltips.
+This example functions the same as the [custom styles example][13]. Click the submit button to see the validation tooltips.
 
 <CodeExample>
     <ValidationForm noValidate data-bs-validate="" className="grid grid-cols-1 gap-5">
@@ -739,7 +737,6 @@ This example functions the same as the [custom styles example][14]. Click the su
 [8]: ../range/
 [9]: ../floating-labels/
 [10]: ../form-adorn/
-[11]: ../chips/
-[12]: ../combobox/
-[13]: ../field/
-[14]: #custom-styles
+[11]: ../combobox/
+[12]: ../field/
+[13]: #custom-styles

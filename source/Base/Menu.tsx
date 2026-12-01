@@ -11,6 +11,7 @@ import {
     HTMLAttributes,
     KeyboardEvent,
     MouseEvent,
+    PointerEvent as ReactPointerEvent,
     ReactNode
 } from 'react';
 
@@ -116,6 +117,8 @@ export interface MenuSubmenuProps extends HTMLAttributes<HTMLDivElement> {
     className?: string;
 }
 
+const CLOSE_SUBMENU = 'idea-menu-close-submenu';
+
 @observer
 export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Component<
     PolymorphicClassProps<T, MenuSubmenuProps>
@@ -129,44 +132,137 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
     }
 
     @observable accessor open = false;
+    @observable accessor stacked = false;
 
+    root = createRef<HTMLDivElement>();
     panel = createRef<HTMLDivElement>();
     trigger = createRef<HTMLButtonElement>();
     position = new FloatingPosition();
+    pointerType = 'mouse';
+    focusOnOpen = false;
+    focusOnClose = false;
+    resize?: ResizeObserver;
+
+    componentDidMount() {
+        this.root.current?.addEventListener(CLOSE_SUBMENU, this.close);
+        window.addEventListener('resize', this.syncLayout);
+        const parent = this.root.current?.parentElement?.closest<HTMLElement>('.menu');
+        if (parent) {
+            this.resize = new window.ResizeObserver(this.syncLayout);
+            this.resize.observe(parent);
+        }
+    }
 
     componentDidUpdate() {
-        const { position, panel, trigger } = this;
+        const { position, panel, trigger, stacked } = this;
 
-        if (!this.open) return position.dispose();
+        if (!this.open) {
+            position.dispose();
+            if (this.focusOnClose) {
+                this.focusOnClose = false;
+                trigger.current?.focus();
+            }
+
+            return;
+        }
         if (!panel.current || !trigger.current) return;
 
-        if (position.element !== panel.current)
+        if (stacked) position.dispose();
+        else if (position.element !== panel.current)
             position.attach(trigger.current, panel.current, {
-                placement: 'right-start',
+                placement:
+                    getComputedStyle(this.root.current!).direction === 'rtl'
+                        ? 'left-start'
+                        : 'right-start',
                 offset: 2
             });
         else position.update();
+
+        if (this.focusOnOpen) {
+            this.focusOnOpen = false;
+            this.focusFirst();
+        }
     }
 
     componentWillUnmount() {
+        this.root.current?.removeEventListener(CLOSE_SUBMENU, this.close);
+        window.removeEventListener('resize', this.syncLayout);
+        this.resize?.disconnect();
         this.position.dispose();
     }
 
     @action
-    setOpen = (open: boolean) => (this.open = open);
+    syncLayout = () => {
+        const parent = this.root.current?.parentElement?.closest<HTMLElement>('.menu');
+        if (!parent) return;
 
-    handleClick = () => this.setOpen(!this.open);
+        const { overflowX, overflowY } = getComputedStyle(parent);
+        const scrollable = [overflowX, overflowY].some(value => value && value !== 'visible');
+        const stacked =
+            window.innerWidth < 576 ||
+            !!parent.closest('.menu[data-bs-menu-stacked]') ||
+            scrollable ||
+            parent.classList.contains('menu-scrollable');
+
+        if (scrollable || parent.classList.contains('menu-scrollable'))
+            parent.setAttribute('data-bs-menu-stacked', '');
+
+        this.stacked = stacked;
+    };
+
+    @action
+    setOpen = (open: boolean, focus = false) => {
+        if (open) {
+            this.syncLayout();
+            for (const sibling of this.root.current?.parentElement?.children ?? [])
+                if (sibling !== this.root.current && sibling.matches('.submenu.show'))
+                    sibling.dispatchEvent(new Event(CLOSE_SUBMENU));
+        } else {
+            for (const descendant of this.panel.current?.querySelectorAll('.submenu.show') ?? [])
+                descendant.dispatchEvent(new Event(CLOSE_SUBMENU));
+        }
+        this.focusOnOpen = open && focus;
+        this.focusOnClose = !open && focus;
+        this.open = open;
+    };
+
+    close = () => this.setOpen(false);
+
+    focusFirst = () =>
+        this.panel.current
+            ?.querySelector<HTMLElement>(
+                'a[href]:not([aria-disabled="true"]), button:not(:disabled):not([aria-disabled="true"])'
+            )
+            ?.focus();
+
+    handleClick = () => {
+        this.syncLayout();
+        this.setOpen(!this.open, !this.open && this.stacked);
+    };
+
+    handleBack = (event: MouseEvent<HTMLButtonElement>) => {
+        event.stopPropagation();
+        this.setOpen(false, true);
+    };
+
+    handlePointerEnter = (event: ReactPointerEvent<HTMLDivElement>) => {
+        this.componentProps.onPointerEnter?.(event);
+        this.pointerType = event.pointerType;
+    };
 
     handleMouseEnter = (event: MouseEvent<HTMLDivElement>) => {
         this.componentProps.onMouseEnter?.(event);
 
-        if (!event.defaultPrevented) this.setOpen(true);
+        this.syncLayout();
+        if (!event.defaultPrevented && !this.stacked && this.pointerType === 'mouse')
+            this.setOpen(true);
     };
 
     handleMouseLeave = (event: MouseEvent<HTMLDivElement>) => {
         this.componentProps.onMouseLeave?.(event);
 
-        if (!event.defaultPrevented) this.setOpen(false);
+        if (!event.defaultPrevented && !this.stacked && this.pointerType === 'mouse')
+            this.setOpen(false);
     };
 
     handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
@@ -174,25 +270,30 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
 
         if (event.defaultPrevented) return;
 
-        const { key } = event;
+        const { key, target } = event;
+        if (
+            key !== 'Escape' &&
+            target instanceof Element &&
+            target.matches('input, textarea, select, [contenteditable="true"]')
+        )
+            return;
 
-        if (key === 'ArrowRight') {
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+        const enter = rtl ? 'ArrowLeft' : 'ArrowRight';
+        const exit = rtl ? 'ArrowRight' : 'ArrowLeft';
+        const currentMenu = target instanceof Element ? target.closest('.menu') : null;
+
+        if (key === enter && target === this.trigger.current) {
             event.preventDefault();
             event.stopPropagation();
-            this.setOpen(true);
-
-            queueMicrotask(() =>
-                this.panel.current
-                    ?.querySelector<HTMLElement>('a[href], button:not(:disabled)')
-                    ?.focus()
-            );
+            if (this.open) this.focusFirst();
+            else this.setOpen(true, true);
         }
-        if ((key === 'ArrowLeft' || key === 'Escape') && this.open) {
+        if ((key === exit || key === 'Escape') && this.open && currentMenu === this.panel.current) {
             event.preventDefault();
             event.stopPropagation();
 
-            this.setOpen(false);
-            this.trigger.current?.focus();
+            this.setOpen(false, true);
         }
     };
 
@@ -200,12 +301,14 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
         const Root: ElementType = this.componentProps.as ?? 'div';
 
         const { as: _as, label, className, children, ...props } = this.componentProps;
-        const { open } = this;
+        const { open, stacked } = this;
 
         return (
             <Root
                 {...props}
+                ref={this.root}
                 className={classNames('submenu', { show: open }, className)}
+                onPointerEnter={this.handlePointerEnter}
                 onMouseEnter={this.handleMouseEnter}
                 onMouseLeave={this.handleMouseLeave}
                 onKeyDown={this.handleKeyDown}
@@ -221,11 +324,18 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
                 </Button>
                 <div
                     ref={this.panel}
-                    style={{ ...this.position.style }}
-                    data-bs-placement={this.position.placement}
+                    style={stacked ? undefined : { ...this.position.style }}
+                    data-bs-placement={stacked ? undefined : this.position.placement}
                     className={classNames('menu start-100 top-0', { show: open })}
                     hidden={!open}
                 >
+                    {open && stacked && (
+                        <div className="menu-back">
+                            <Button className="menu-item" onClick={this.handleBack}>
+                                Back
+                            </Button>
+                        </div>
+                    )}
                     {children}
                 </div>
             </Root>
@@ -304,9 +414,11 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
     panel = createRef<HTMLDivElement>();
     media: { query: MediaQueryList; placement: MenuPlacement }[] = [];
     position = new FloatingPosition();
+    menuResize?: ResizeObserver;
 
     componentDidMount() {
         document.addEventListener('pointerdown', this.handleOutside);
+        window.addEventListener('resize', this.syncMenuLayout);
         this.observePlacement();
     }
 
@@ -314,7 +426,15 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
         if (responsivePlacement !== this.componentProps.responsivePlacement)
             this.observePlacement();
         const { trigger, panel, position, componentProps: props } = this;
-        if (!this.open) return position.dispose();
+        if (!this.open) {
+            position.dispose();
+            this.menuResize?.disconnect();
+            this.menuResize = undefined;
+            panel.current?.removeAttribute('data-bs-menu-constrained');
+            panel.current?.removeAttribute('data-bs-menu-stacked');
+
+            return;
+        }
         if (!trigger.current || !panel.current) return;
 
         const { placement, align, offset, padding, flip } = props;
@@ -331,10 +451,17 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
             position.options = options;
             position.update();
         }
+        if (!this.menuResize) {
+            this.menuResize = new window.ResizeObserver(this.syncMenuLayout);
+            this.menuResize.observe(panel.current);
+        }
+        this.syncMenuLayout();
     }
 
     componentWillUnmount() {
         document.removeEventListener('pointerdown', this.handleOutside);
+        window.removeEventListener('resize', this.syncMenuLayout);
+        this.menuResize?.disconnect();
         this.position.dispose();
 
         for (const { query } of this.media)
@@ -366,8 +493,24 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
     @action
     setOpen = (open: boolean) => {
         if (this.open === open) return;
+        if (!open)
+            for (const submenu of this.panel.current?.querySelectorAll('.submenu.show') ?? [])
+                submenu.dispatchEvent(new Event(CLOSE_SUBMENU));
         this.open = open;
         this.componentProps.onOpenChange?.(open);
+    };
+
+    syncMenuLayout = () => {
+        const panel = this.panel.current;
+        if (!this.open || !panel) return;
+
+        const constrained = panel.scrollHeight > panel.clientHeight;
+        if (!panel.querySelector('.submenu.show') || constrained)
+            panel.toggleAttribute('data-bs-menu-constrained', constrained);
+
+        const { overflowX, overflowY } = getComputedStyle(panel);
+        const stacked = [overflowX, overflowY].some(value => value && value !== 'visible');
+        panel.toggleAttribute('data-bs-menu-stacked', stacked);
     };
 
     handleOutside = ({ target }: PointerEvent) => {
