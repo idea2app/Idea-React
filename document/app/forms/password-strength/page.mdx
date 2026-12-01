@@ -131,6 +131,8 @@ The default scoring algorithm evaluates passwords based on:
 
 `PasswordStrength` binds to the password field through `input`, or discovers a sibling input. Pass scoring options as props. Use `strength` for a static meter and `showText` for feedback.
 
+`onStrengthChange(event)` receives the plugin event with its `strength`, `score`, and masked `password` fields.
+
 ### Options
 
 | Name         | Type              | Default                      | Description                                                                                                    |

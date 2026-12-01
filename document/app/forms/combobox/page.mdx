@@ -16,7 +16,7 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 A searchable, editable selection field powered by the [Menu][1] component.
 
-Chip input is now part of Combobox. Use `multiple` and `allowCustom` for free-entry chips.
+Chip input is now part of Combobox. Use `multiple` and `allowCustom` for free-entry chips; see the [migration guide][2].
 
 ## Overview
 
@@ -27,7 +27,7 @@ Declare `ComboboxOption` children and let Combobox handle filtering, keyboard na
 - Check mark indicators for selected items
 - Single and multiple selection, removable chips, and optional free entry
 - Full keyboard navigation and accessibility
-- [Form][2] submission via named hidden inputs
+- [Form][3] submission via named hidden inputs
 
 ## Example
 
@@ -70,7 +70,7 @@ Set `defaultValue` to pre-select an option, or use `value` and `onChange` for co
 
 ### With form field
 
-Use the [form field][3] component to layout and wrap your combobox with a label, description, and validation feedback messages in a vertical stack.
+Use the [form field][4] component to layout and wrap your combobox with a label, description, and validation feedback messages in a vertical stack.
 
 <CodeExample>
     <FormField>
@@ -119,7 +119,7 @@ Since menu items are standard HTML, you can put anything inside them — SVG ico
 
 ### Icons
 
-Set `icon` on `ComboboxOption` for a leading icon, rendered with the library’s [`Icon`][4] component.
+Set `icon` on `ComboboxOption` for a leading icon, rendered with the library’s [`Icon`][5] component.
 
 <CodeExample>
     <FormLabel htmlFor="comboboxExample3">Choose a language…</FormLabel>
@@ -384,7 +384,7 @@ Pass options directly as `Combobox` props. The wrapper manages the menu and form
 | `maxItems`        | `null`  | Limit multiple selections.                       |
 | `name`            | —       | Name for generated fields.                       |
 | `input`           | `null`  | Selector or element of an existing hidden field. |
-| `placeholder`     | `''`    | [Placeholder][5] text for the editor.            |
+| `placeholder`     | `''`    | [Placeholder][6] text for the editor.            |
 | `searchNormalize` | `false` | Normalize accents for search matching.           |
 
 ### Methods
@@ -393,7 +393,13 @@ A React class ref exposes `getValues`, `add`, `remove`, `clear`, `focus`, `show`
 
 ### Events
 
-`onChange` receives a string for single selection or an array for multiple selection. Bootstrap dispatches bubbling native `input` and `change` events from the stable backing field and `change.bs.combobox` from the editable field. Its `add.bs.combobox` and `remove.bs.combobox` events can be canceled; `select.bs.combobox` reports chip highlights rather than committed values. Show and hide lifecycle events follow Menu transitions.
+- `onChange` receives the selected string or array and the Bootstrap change event, whose `item` is the affected option or `null` for bulk changes.
+- `onAdd` and `onRemove` receive an event with `value` and `item`; call `preventDefault()` to cancel the operation.
+- `onChipSelect` receives an event with `selected` values and their option `items`. These are chip highlights, not committed changes. The native input `onSelect` remains available.
+- `onShow`, `onShown`, `onHide`, and `onHidden` receive the corresponding Combobox lifecycle event. `onShow` and `onHide` can cancel their Menu transitions.
+- Bootstrap also dispatches bubbling native `input` and `change` events from the backing field.
+
+`ButtonCombobox` also supports `onAdd`, `onRemove`, `onChange`, and the four visibility events. Chip-selection events apply only to the editable `Combobox`.
 
 ## Accessibility
 
@@ -407,7 +413,7 @@ The combobox component follows WAI-ARIA combobox patterns:
 
 ## CSS custom properties
 
-The combobox uses CSS custom properties prefixed with `--bs-combobox-*` for the toggle, and inherits `--bs-menu-*` properties from the [Menu][1] component for the menu overlay. See the [upstream variable definitions][6] for the full list of available tokens.
+The combobox uses CSS custom properties prefixed with `--bs-combobox-*` for the toggle, and inherits `--bs-menu-*` properties from the [Menu][1] component for the menu overlay. See the [upstream variable definitions][7] for the full list of available tokens.
 
 ### Editable field variables
 
@@ -416,8 +422,9 @@ Use the `--bs-combobox-control-*` variables to customize multiple-selection fiel
 </DocumentLayout>
 
 [1]: ../../components/menu/
-[2]: ../
-[3]: ../field/
-[4]: ../../extensions/icon/
-[5]: ../../components/placeholder/
-[6]: https://github.com/twbs/bootstrap/blob/v6.0.0-alpha.2/scss/forms/_combobox.scss
+[2]: ../../guides/migration/
+[3]: ../
+[4]: ../field/
+[5]: ../../extensions/icon/
+[6]: ../../components/placeholder/
+[7]: https://github.com/twbs/bootstrap/blob/v6.0.0-alpha.2/scss/forms/_combobox.scss

@@ -6,6 +6,14 @@ export interface CarouselModelOptions {
     intervals: number[];
     ends: CarouselEnds;
     onChange?: (index: number) => unknown;
+    onBeforeSlide?: (slide: CarouselSlideChange) => boolean;
+    onSlid?: (slide: CarouselSlideChange) => unknown;
+}
+
+export interface CarouselSlideChange {
+    from: number;
+    to: number;
+    direction: -1 | 1;
 }
 
 export interface CarouselMotion {
@@ -78,6 +86,7 @@ export abstract class CarouselModel {
     private timer?: ReturnType<typeof setTimeout>;
 
     private stopPlayback?: () => void;
+    pendingSlide?: CarouselSlideChange;
 
     @observable private accessor hovering = false;
     @observable private accessor visible = true;
@@ -121,6 +130,18 @@ export abstract class CarouselModel {
 
             if (nextIndex !== this.activeIndex) {
                 const from = this.activeIndex;
+                const slide: CarouselSlideChange = {
+                    from,
+                    to: nextIndex,
+                    direction: direction ?? (nextIndex > from ? 1 : -1)
+                };
+                if (!fromScroll && this.options.onBeforeSlide?.(slide) === false) {
+                    if (userInitiated) this.pause();
+
+                    return;
+                }
+
+                this.pendingSlide = slide;
                 this.activeIndex = nextIndex;
                 this.options.onChange?.(nextIndex);
 
@@ -199,10 +220,22 @@ export abstract class CarouselModel {
     });
 
     complete = action((motion: CarouselMotion) => {
-        if (this.motion === motion) this.motion = undefined;
+        if (this.motion === motion) {
+            this.motion = undefined;
+            this.finishSlide();
+        }
     });
 
-    interrupt = action(() => (this.motion = undefined));
+    interrupt = action(() => {
+        this.motion = undefined;
+        this.pendingSlide = undefined;
+    });
+
+    finishSlide = () => {
+        const slide = this.pendingSlide;
+        this.pendingSlide = undefined;
+        if (slide) this.options.onSlid?.(slide);
+    };
 
     dispose() {
         this.stopPlayback?.();

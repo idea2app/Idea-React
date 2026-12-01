@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it, mock } from 'node:test';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
@@ -51,4 +51,28 @@ it('renders all static strength levels in segmented and bar shapes without JavaS
     assert.equal(meter.dataset.bsStrength, 'strong');
     assert.equal(meter.getAttribute('aria-valuenow'), '4');
     assert.equal(meter.children.length, 0);
+});
+
+it('forwards strength changes and their scoring data', async () => {
+    const changed = mock.fn();
+    const { default: Strength } = await import('bootstrap/js/src/strength.js');
+    const { unmount } = render(
+        <FormField>
+            <FormControl aria-label="Secret" type="password" />
+            <PasswordStrength onStrengthChange={changed} />
+        </FormField>
+    );
+    const meter = screen.getByRole('meter');
+    const input = screen.getByLabelText('Secret');
+    await waitFor(() => assert.ok(Strength.getInstance(meter)));
+
+    fireEvent.input(input, { target: { value: 'Password123!@#$567' } });
+    const event = changed.mock.calls.at(-1)?.arguments[0];
+    assert.equal(event.strength, 'strong');
+    assert.equal(typeof event.score, 'number');
+    assert.equal(event.password, '***');
+
+    unmount();
+    fireEvent.input(input, { target: { value: 'abc' } });
+    assert.equal(changed.mock.callCount(), 1);
 });

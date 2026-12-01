@@ -8,6 +8,8 @@ import { AsProps, polymorphic } from '../Helper/Polymorphic';
 import { FormPlugin } from './Plugin';
 import { FormValidationProps } from './Primitives';
 
+export type OTPInputEvent = Event & { value: string };
+
 export type OTPInputProps = Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'maxLength' | 'size'> &
     FormValidationProps & {
         length: number;
@@ -15,11 +17,12 @@ export type OTPInputProps = Omit<ComponentPropsWithoutRef<'input'>, 'type' | 'ma
         mask?: boolean;
         groups?: number[];
         separator?: string;
+        pasteTransformer?: (text: string) => string;
         connected?: boolean;
         size?: 'sm' | 'lg';
         wrapperClassName?: string;
-        onComplete?: (value: string) => unknown;
-        onValueChange?: (value: string) => unknown;
+        onComplete?: (value: string, event: OTPInputEvent) => unknown;
+        onValueChange?: (value: string, event: OTPInputEvent) => unknown;
     };
 
 interface OTPInputComponentProps extends OTPInputProps, AsProps {
@@ -32,6 +35,7 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
         previous.type !== this.props.type ||
         previous.mask !== this.props.mask ||
         previous.separator !== this.props.separator ||
+        previous.pasteTransformer !== this.props.pasteTransformer ||
         JSON.stringify(previous.groups) !== JSON.stringify(this.props.groups);
 
     protected load = async () => {
@@ -41,14 +45,22 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
             type = 'numeric',
             mask = false,
             groups = null,
-            separator = '·'
+            separator = '·',
+            pasteTransformer = null
         } = this.props;
 
         return (element: HTMLDivElement) => {
             element.addEventListener('complete.bs.otpInput', this.handleComplete);
             element.addEventListener('input.bs.otpInput', this.handleValueChange);
 
-            return Plugin.getOrCreateInstance(element, { length, type, mask, groups, separator });
+            return Plugin.getOrCreateInstance(element, {
+                length,
+                type,
+                mask,
+                groups,
+                separator,
+                pasteTransformer
+            });
         };
     };
 
@@ -72,10 +84,10 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
     }
 
     private handleComplete = (event: Event) =>
-        this.props.onComplete?.((event as Event & { value: string }).value);
+        this.props.onComplete?.((event as OTPInputEvent).value, event as OTPInputEvent);
 
     private handleValueChange = (event: Event) =>
-        this.props.onValueChange?.((event as Event & { value: string }).value);
+        this.props.onValueChange?.((event as OTPInputEvent).value, event as OTPInputEvent);
 
     private forwardRef = (element: HTMLElement | null) => {
         const { forwardedRef } = this.props;
@@ -100,6 +112,7 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
             mask,
             groups,
             separator,
+            pasteTransformer: _pasteTransformer,
             connected,
             size,
             validation,
@@ -109,6 +122,10 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
             autoComplete = 'one-time-code',
             ...props
         } = this.props;
+        const characters =
+            type === 'numeric' ? '[0-9]' : type === 'alpha' ? '[A-Za-z]' : '[A-Za-z0-9]';
+        const minimum = props.minLength && props.minLength > 0 ? `{${props.minLength},}` : '*';
+        const pattern = props.pattern ?? `${characters}${minimum}`;
 
         return (
             <Root
@@ -135,15 +152,9 @@ class OTPInputComponent extends FormPlugin<OTPInputComponentProps, OtpInput> {
                     type="text"
                     maxLength={length}
                     autoComplete={autoComplete}
-                    inputMode={type === 'numeric' ? 'numeric' : 'text'}
+                    inputMode={props.inputMode ?? (type === 'numeric' ? 'numeric' : 'text')}
                     aria-invalid={validation ? validation === 'invalid' : props['aria-invalid']}
-                    pattern={
-                        type === 'numeric'
-                            ? '[0-9]*'
-                            : type === 'alpha'
-                              ? '[A-Za-z]*'
-                              : '[A-Za-z0-9]*'
-                    }
+                    pattern={pattern}
                     className={classNames('otp-input', className)}
                 />
             </Root>

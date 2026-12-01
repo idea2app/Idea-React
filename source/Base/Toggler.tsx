@@ -3,6 +3,7 @@
 import classNames from 'classnames';
 import { ButtonHTMLAttributes, Component, ElementType, KeyboardEvent, MouseEvent } from 'react';
 
+import { dispatchLifecycle, LifecycleCallback } from '../Helper/Lifecycle';
 import { AsProps, PolymorphicClassProps } from '../Helper/Polymorphic';
 import { Button, ComponentTheme } from './Button';
 
@@ -14,6 +15,8 @@ export interface TogglerProps extends Omit<ButtonHTMLAttributes<HTMLElement>, 'v
     theme?: ComponentTheme;
     variant?: 'solid' | 'outline' | 'subtle' | 'text' | 'link';
     onToggled?: (targets: HTMLElement[]) => unknown;
+    onToggleEvent?: LifecycleCallback;
+    onToggledEvent?: LifecycleCallback;
 }
 
 export class Toggler<T extends ElementType | undefined = 'button'> extends Component<
@@ -32,7 +35,14 @@ export class Toggler<T extends ElementType | undefined = 'button'> extends Compo
 
         if (event.defaultPrevented || this.componentProps.disabled) return;
 
-        const { target, attribute = 'class', value, onToggled } = this.componentProps;
+        const {
+            target,
+            attribute = 'class',
+            value,
+            onToggleEvent,
+            onToggledEvent,
+            onToggled
+        } = this.componentProps;
         const targets = target
             ? [...document.querySelectorAll<HTMLElement>(target)]
             : [event.currentTarget];
@@ -45,13 +55,21 @@ export class Toggler<T extends ElementType | undefined = 'button'> extends Compo
         if (changes.some(({ attribute }) => attribute.toLowerCase() === 'id'))
             throw new TypeError('Toggler cannot change the id attribute');
 
+        const trigger = event.currentTarget;
+        const before = dispatchLifecycle(trigger, 'toggle.bs.toggler', onToggleEvent, {});
+        if (before.defaultPrevented) return;
+
         for (const { element, attribute, value } of changes) {
             if (value == null) continue;
 
             const text = String(value);
-            const before = new window.CustomEvent('toggle.bs.toggler', { cancelable: true });
-
-            if (!element.dispatchEvent(before)) continue;
+            if (
+                element !== trigger &&
+                !element.dispatchEvent(
+                    new window.CustomEvent('toggle.bs.toggler', { cancelable: true })
+                )
+            )
+                continue;
 
             if (attribute === 'class') {
                 for (const name of text.split(/\s+/).filter(Boolean))
@@ -59,8 +77,10 @@ export class Toggler<T extends ElementType | undefined = 'button'> extends Compo
             } else if (element.getAttribute(attribute) === text) element.removeAttribute(attribute);
             else element.setAttribute(attribute, text);
 
-            element.dispatchEvent(new window.CustomEvent('toggled.bs.toggler'));
+            if (element !== trigger)
+                element.dispatchEvent(new window.CustomEvent('toggled.bs.toggler'));
         }
+        dispatchLifecycle(trigger, 'toggled.bs.toggler', onToggledEvent, {});
         onToggled?.(targets);
     };
 
@@ -84,6 +104,8 @@ export class Toggler<T extends ElementType | undefined = 'button'> extends Compo
             attribute: _attribute,
             value: _value,
             onToggled: _onToggled,
+            onToggleEvent: _onToggleEvent,
+            onToggledEvent: _onToggledEvent,
             theme,
             variant,
             disabled,

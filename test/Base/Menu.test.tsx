@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
 
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import { Button } from '../../source/Base/Button';
 import { ButtonGroup } from '../../source/Base/ButtonGroup';
@@ -130,6 +130,162 @@ it('leaves Enter and Space activation to the native button without double toggli
         onOpenChange.mock.calls.map(({ arguments: [open] }) => open),
         [true, false]
     );
+});
+
+it('emits cancelable lifecycle events and reports the selection click on hide', async () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const shown = mock.fn();
+    const hide = mock.fn();
+    const hidden = mock.fn();
+    const { rerender } = render(
+        <Menu label="Lifecycle" onShow={show} onShown={shown} onHide={hide} onHidden={hidden}>
+            <MenuItem>Action</MenuItem>
+        </Menu>
+    );
+    const trigger = screen.getByRole('button', { name: 'Lifecycle' });
+    fireEvent.click(trigger);
+
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(show.mock.calls[0].arguments[0].target, trigger);
+
+    rerender(
+        <Menu label="Lifecycle" onShown={shown} onHide={hide} onHidden={hidden}>
+            <MenuItem>Action</MenuItem>
+        </Menu>
+    );
+    fireEvent.click(trigger);
+    await waitFor(() => assert.equal(shown.mock.callCount(), 1));
+
+    fireEvent.click(screen.getByRole('button', { name: 'Action' }));
+    await waitFor(() => assert.equal(hidden.mock.callCount(), 1));
+    assert.equal(
+        (hide.mock.calls[0].arguments[0] as Event & { clickEvent: MouseEvent }).clickEvent.type,
+        'click'
+    );
+});
+
+it('waits for exit transitions and cancels completion when the menu reopens', async () => {
+    const hidden = mock.fn();
+    const { container, unmount } = render(
+        <Menu label="Animated" onHidden={hidden}>
+            <MenuItem>Action</MenuItem>
+        </Menu>
+    );
+    const trigger = screen.getByRole('button', { name: 'Animated' });
+    const panel = container.querySelector<HTMLElement>('.menu')!;
+    fireEvent.click(trigger);
+    panel.style.transitionDuration = '1s';
+    panel.style.transitionDelay = '0s';
+
+    fireEvent.click(trigger);
+    assert.equal(panel.hidden, false);
+    assert.equal(hidden.mock.callCount(), 0);
+
+    fireEvent.click(trigger);
+    fireEvent.transitionEnd(panel);
+    assert.equal(hidden.mock.callCount(), 0);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+
+    fireEvent.click(trigger);
+    fireEvent.transitionEnd(panel);
+    assert.equal(hidden.mock.callCount(), 1);
+    await waitFor(() => assert.equal(panel.hidden, true));
+
+    fireEvent.click(trigger);
+    fireEvent.click(trigger);
+    unmount();
+    fireEvent.transitionEnd(panel);
+    assert.equal(hidden.mock.callCount(), 1);
+});
+
+it('preserves menu interactions and logical tab order in a different container', async () => {
+    const target = document.createElement('div');
+    document.body.append(target);
+
+    const { container, unmount } = render(
+        <div data-bs-theme="dark" style={{ direction: 'rtl' }}>
+            <Menu label="Portaled menu" container={target} autoClose="outside">
+                <div style={{ display: 'none' }}>
+                    <MenuItem>Hidden</MenuItem>
+                </div>
+                <MenuItem>First</MenuItem>
+                <MenuItem>Last</MenuItem>
+            </Menu>
+        </div>
+    );
+    const trigger = screen.getByRole('button', { name: 'Portaled menu' });
+    const panel = target.querySelector<HTMLElement>('.menu')!;
+
+    fireEvent.click(trigger);
+
+    const first = screen.getByRole('button', { name: 'First' });
+    const last = screen.getByRole('button', { name: 'Last' });
+
+    assert.equal(panel.dataset.bsTheme, 'dark');
+    assert.equal(panel.style.direction, 'rtl');
+
+    const context = container.firstElementChild as HTMLElement;
+    context.dataset.bsTheme = 'light';
+    context.style.direction = 'ltr';
+    await waitFor(() => {
+        assert.equal(panel.dataset.bsTheme, 'light');
+        assert.equal(panel.style.direction, 'ltr');
+    });
+
+    trigger.focus();
+    assert.equal(fireEvent.keyDown(trigger, { key: 'Tab' }), false);
+    assert.equal(document.activeElement, first);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+
+    assert.equal(fireEvent.keyDown(first, { key: 'Tab', shiftKey: true }), false);
+    assert.equal(document.activeElement, trigger);
+
+    last.focus();
+    fireEvent.keyDown(last, { key: 'Tab' });
+    assert.equal(document.activeElement, trigger);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+
+    fireEvent.click(trigger);
+    fireEvent.pointerDown(first);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+
+    fireEvent.keyDown(first, { key: 'Escape' });
+    assert.equal(document.activeElement, trigger);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+
+    unmount();
+    assert.equal(target.querySelector('.menu'), null);
+    target.remove();
+});
+
+it('moves an open menu when its container changes', () => {
+    const first = document.createElement('div');
+    const second = document.createElement('div');
+    document.body.append(first, second);
+
+    const { rerender, unmount } = render(
+        <Menu label="Move menu" container={first}>
+            <MenuItem>Action</MenuItem>
+        </Menu>
+    );
+    const trigger = screen.getByRole('button', { name: 'Move menu' });
+    fireEvent.click(trigger);
+
+    rerender(
+        <Menu label="Move menu" container={second}>
+            <MenuItem>Action</MenuItem>
+        </Menu>
+    );
+    assert.equal(first.querySelector('.menu'), null);
+    assert.ok(second.querySelector('.menu.show'));
+    assert.equal(trigger.getAttribute('aria-expanded'), 'true');
+
+    fireEvent.pointerDown(document.body);
+    assert.equal(trigger.getAttribute('aria-expanded'), 'false');
+
+    unmount();
+    first.remove();
+    second.remove();
 });
 
 it('flips and shifts menus at viewport edges and releases geometry observers', t => {

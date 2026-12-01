@@ -22,6 +22,35 @@ it('renders a single accessible one-time-code input with OTP options', () => {
     assert.ok(wrapper?.classList.contains('max-w-100'));
 });
 
+it('honors explicit patterns and applies minimum length to the default pattern', () => {
+    const { rerender } = render(<OTPInput aria-label="Code" length={6} minLength={4} />);
+    const input = screen.getByLabelText('Code');
+
+    assert.equal(input.getAttribute('pattern'), '[0-9]{4,}');
+
+    rerender(<OTPInput aria-label="Code" length={6} minLength={4} pattern="[0-9]{5}" />);
+
+    assert.equal(input.getAttribute('pattern'), '[0-9]{5}');
+});
+
+it('uses the current paste transformer after its prop changes', async () => {
+    const { rerender } = render(
+        <OTPInput aria-label="Code" length={4} pasteTransformer={text => text.slice(-4)} />
+    );
+    const input = screen.getByLabelText('Code') as HTMLInputElement;
+
+    await waitFor(() => assert.equal(input.parentElement?.querySelectorAll('.otp-slot').length, 4));
+    fireEvent.paste(input, { clipboardData: { getData: () => 'code:1234' } });
+
+    assert.equal(input.value, '1234');
+
+    rerender(<OTPInput aria-label="Code" length={4} pasteTransformer={text => text.slice(0, 4)} />);
+    await waitFor(() => assert.equal(input.parentElement?.querySelectorAll('.otp-slot').length, 4));
+    fireEvent.paste(input, { clipboardData: { getData: () => '9876:code' } });
+
+    assert.equal(input.value, '9876');
+});
+
 it('allows grouped slots to shrink within narrow containers without dropping digits', async () => {
     render(
         <div style={{ width: 280 }}>
@@ -69,7 +98,9 @@ it('renders grouped masked slots, sanitizes paste and notifies completion', asyn
     assert.equal(wrapper.querySelector('.otp-separator')?.textContent, '-');
     assert.equal(wrapper.querySelector('.otp-slot')?.textContent, '•');
     assert.equal(complete.mock.calls[0].arguments[0], '1234');
+    assert.equal(complete.mock.calls[0].arguments[1].type, 'complete.bs.otpInput');
     assert.ok(changed.mock.callCount() > 0);
+    assert.equal(changed.mock.calls[0].arguments[1].type, 'input.bs.otpInput');
     assert.ok(wrapper.classList.contains('is-invalid'));
 
     unmount();

@@ -255,7 +255,7 @@ Content panes fade in by default. The pane you leave hides immediately, because 
 
 ### Events
 
-Use `onChange(eventKey)` to respond to selection changes instead of registering Bootstrap plugin events.
+Use `onChange(eventKey)` to respond to selection requests. `onHide`, `onShow`, `onHidden`, and `onShown` receive events on the old or new tab, with `relatedTarget` pointing to the other tab. The first two events can cancel a change, including a controlled `activeKey` update.
 
 </DocumentLayout>
 

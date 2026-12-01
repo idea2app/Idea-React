@@ -219,7 +219,7 @@ The React wrapper manages dismissal and removes the alert after its fade transit
 
 ### Events
 
-`onClose` runs when dismissal begins, and `onClosed` runs after the transition and removal. Use `onClosed` to restore keyboard focus to an appropriate control, as in the live example.
+`onClose(event)` runs when dismissal begins; call `event.preventDefault()` to cancel it. `onClosed(event)` runs after the transition and removal. Use `onClosed` to restore keyboard focus to an appropriate control, as in the live example.
 
 </DocumentLayout>
 

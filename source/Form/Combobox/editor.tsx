@@ -11,21 +11,24 @@ import { FormValidationProps } from '../Primitives';
 type InputEvent =
     | 'onBeforeInput'
     | 'onBlur'
-    | 'onCompositionEnd'
-    | 'onCompositionStart'
-    | 'onCompositionUpdate'
+    | `onComposition${'End' | 'Start' | 'Update'}`
     | 'onCopy'
     | 'onCut'
     | 'onFocus'
     | 'onInput'
     | 'onInvalid'
-    | 'onKeyDown'
-    | 'onKeyPress'
-    | 'onKeyUp'
+    | `onKey${'Down' | 'Press' | 'Up'}`
     | 'onPaste'
     | 'onSelect';
 
 type InputProps = ComponentPropsWithRef<'input'>;
+
+export type ComboboxItemEvent = Event & { value: string; item: HTMLElement };
+export type ComboboxChangeEvent = Event & {
+    value: string | string[];
+    item: HTMLElement | null;
+};
+export type ComboboxChipSelectEvent = Event & { selected: string[]; items: HTMLElement[] };
 
 type EditorProps = Omit<
     InputProps,
@@ -63,7 +66,14 @@ export type ComboboxProps = Omit<
         controlSize?: 'sm' | 'lg';
         form?: string;
         menuClassName?: string;
-        onChange?: (value: string | string[]) => unknown;
+        onChange?: (value: string | string[], event: ComboboxChangeEvent) => unknown;
+        onAdd?: (event: ComboboxItemEvent) => unknown;
+        onRemove?: (event: ComboboxItemEvent) => unknown;
+        onChipSelect?: (event: ComboboxChipSelectEvent) => unknown;
+        onShow?: (event: Event) => unknown;
+        onShown?: (event: Event) => unknown;
+        onHide?: (event: Event) => unknown;
+        onHidden?: (event: Event) => unknown;
     };
 
 const editorEvents = new Set<string>(
@@ -222,9 +232,14 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         this.initialValues ??= this.instance.getValues();
         if (this.options.autoComplete !== undefined)
             field.querySelector('input')?.setAttribute('autocomplete', this.options.autoComplete);
-        field.addEventListener('add.bs.combobox', this.handleReadOnly);
-        field.addEventListener('remove.bs.combobox', this.handleReadOnly);
+        field.addEventListener('add.bs.combobox', this.handleItem);
+        field.addEventListener('remove.bs.combobox', this.handleItem);
         field.addEventListener('change.bs.combobox', this.handleChange);
+        field.addEventListener('select.bs.combobox', this.handleChipSelect);
+        field.addEventListener('show.bs.combobox', this.handleVisibility);
+        field.addEventListener('shown.bs.combobox', this.handleVisibility);
+        field.addEventListener('hide.bs.combobox', this.handleVisibility);
+        field.addEventListener('hidden.bs.combobox', this.handleVisibility);
         this.updateReadOnly();
         document.addEventListener('reset', this.handleReset);
         this.observer = new MutationObserver(this.handleOptionsChanged);
@@ -245,9 +260,14 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         this.observer?.disconnect();
         this.chipObserver?.disconnect();
         document.removeEventListener('reset', this.handleReset);
-        this.field.current?.removeEventListener('add.bs.combobox', this.handleReadOnly);
-        this.field.current?.removeEventListener('remove.bs.combobox', this.handleReadOnly);
+        this.field.current?.removeEventListener('add.bs.combobox', this.handleItem);
+        this.field.current?.removeEventListener('remove.bs.combobox', this.handleItem);
         this.field.current?.removeEventListener('change.bs.combobox', this.handleChange);
+        this.field.current?.removeEventListener('select.bs.combobox', this.handleChipSelect);
+        this.field.current?.removeEventListener('show.bs.combobox', this.handleVisibility);
+        this.field.current?.removeEventListener('shown.bs.combobox', this.handleVisibility);
+        this.field.current?.removeEventListener('hide.bs.combobox', this.handleVisibility);
+        this.field.current?.removeEventListener('hidden.bs.combobox', this.handleVisibility);
         this.instance?.dispose();
         this.instance = undefined;
         this.providedInput = null;
@@ -282,8 +302,27 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         this.updateReadOnly();
     };
 
-    private handleReadOnly = (event: Event) => {
+    private handleItem = (event: Event) => {
+        const itemEvent = event as ComboboxItemEvent;
+
+        if (event.type === 'add.bs.combobox') this.options.onAdd?.(itemEvent);
+        else this.options.onRemove?.(itemEvent);
+
         if (this.options.readOnly) event.preventDefault();
+    };
+
+    private handleChipSelect = (event: Event) =>
+        this.options.onChipSelect?.(event as ComboboxChipSelectEvent);
+
+    private handleVisibility = (event: Event) => {
+        const { onShow, onShown, onHide, onHidden } = this.options;
+        const callbacks: Record<string, ((event: Event) => unknown) | undefined> = {
+            'show.bs.combobox': onShow,
+            'shown.bs.combobox': onShown,
+            'hide.bs.combobox': onHide,
+            'hidden.bs.combobox': onHidden
+        };
+        callbacks[event.type]?.(event);
     };
 
     private updateReadOnly = () => {
@@ -314,8 +353,9 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     };
 
     private handleChange = (event: Event) => {
-        const { value } = event as Event & { value: string | string[] };
-        this.options.onChange?.(value);
+        const changeEvent = event as ComboboxChangeEvent;
+
+        this.options.onChange?.(changeEvent.value, changeEvent);
 
         if (this.options.value !== undefined) {
             const { revision } = this;
@@ -347,11 +387,19 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             controlSize,
             menuClassName,
             onChange: _onChange,
+            onAdd: _onAdd,
+            onRemove: _onRemove,
+            onChipSelect: _onChipSelect,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
             validation,
             children,
             ...props
         } = this.options;
         const { inputProps, rootProps } = splitInputProps(props);
+
         for (const [name, value] of Object.entries(inputProps))
             if (rootAttributes.has(name) || (name.startsWith('on') && !editorEvents.has(name))) {
                 rootProps[name] = value;

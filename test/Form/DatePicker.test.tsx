@@ -150,3 +150,108 @@ it('initializes and disposes the Bootstrap datepicker in enhanced mode', async (
 
     assert.equal(Boolean(Datepicker.getInstance(input)), false);
 });
+
+it('controls popup visibility through props and reports user requests', async () => {
+    const changed = mock.fn();
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+    const { rerender } = render(
+        <DatePicker aria-label="Controlled date" enhanced open={false} onOpenChange={changed} />
+    );
+    const input = screen.getByLabelText('Controlled date');
+
+    await waitFor(() => assert.ok(Plugin.getInstance(input)));
+    fireEvent.focusIn(input);
+
+    assert.equal(changed.mock.calls[0].arguments[0], true);
+    assert.notEqual(input.getAttribute('aria-expanded'), 'true');
+
+    rerender(<DatePicker aria-label="Controlled date" enhanced open onOpenChange={changed} />);
+    await waitFor(() => assert.equal(input.getAttribute('aria-expanded'), 'true'));
+
+    rerender(
+        <DatePicker aria-label="Controlled date" enhanced open={false} onOpenChange={changed} />
+    );
+    await waitFor(() => assert.equal(input.getAttribute('aria-expanded'), 'false'));
+    assert.deepEqual(
+        changed.mock.calls.map(({ arguments: [open] }) => open),
+        [true]
+    );
+});
+
+it('keeps uncontrolled button interactions and reports visibility changes', async () => {
+    const changed = mock.fn();
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+
+    render(<DatePickerButton onOpenChange={changed}>Open calendar</DatePickerButton>);
+    const button = screen.getByRole('button', { name: 'Open calendar' });
+
+    await waitFor(() => assert.ok(Plugin.getInstance(button)));
+    fireEvent.click(button);
+    await waitFor(() => assert.equal(button.getAttribute('aria-expanded'), 'true'));
+
+    assert.equal(changed.mock.calls[0].arguments[0], true);
+});
+
+it('forwards and allows cancellation of popup lifecycle events', async () => {
+    const before = mock.fn((event: Event) => event.preventDefault());
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+    const { rerender } = render(
+        <DatePickerButton onShow={before} onShown={shown} onHidden={hidden}>
+            Lifecycle calendar
+        </DatePickerButton>
+    );
+    const button = screen.getByRole('button', { name: 'Lifecycle calendar' });
+    await waitFor(() => assert.ok(Plugin.getInstance(button)));
+
+    fireEvent.click(button);
+    assert.equal(before.mock.calls[0].arguments[0].type, 'show.bs.datepicker');
+    assert.notEqual(button.getAttribute('aria-expanded'), 'true');
+
+    rerender(
+        <DatePickerButton onShown={shown} onHidden={hidden}>
+            Lifecycle calendar
+        </DatePickerButton>
+    );
+    fireEvent.click(button);
+    await waitFor(() => assert.equal(shown.mock.callCount(), 1));
+    fireEvent.click(button);
+    await waitFor(() => assert.equal(hidden.mock.callCount(), 1));
+});
+
+it('restores controlled button visibility after reconfiguration and rapid changes', async () => {
+    const changed = mock.fn();
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+    const { rerender, unmount } = render(
+        <DatePickerButton open onOpenChange={changed}>
+            Controlled button
+        </DatePickerButton>
+    );
+    const button = screen.getByRole('button', { name: 'Controlled button' });
+    await waitFor(() => assert.equal(button.getAttribute('aria-expanded'), 'true'));
+    const original = Plugin.getInstance(button);
+
+    rerender(
+        <DatePickerButton open={false} onOpenChange={changed}>
+            Controlled button
+        </DatePickerButton>
+    );
+    rerender(
+        <DatePickerButton open selectionMode="multiple" onOpenChange={changed}>
+            Controlled button
+        </DatePickerButton>
+    );
+    await waitFor(() => {
+        assert.notEqual(Plugin.getInstance(button), original);
+        assert.equal(button.getAttribute('aria-expanded'), 'true');
+    });
+
+    fireEvent.click(button);
+    assert.equal(changed.mock.calls[0].arguments[0], false);
+    assert.equal(button.getAttribute('aria-expanded'), 'true');
+
+    unmount();
+    await setTimeout(0);
+    assert.equal(Plugin.getInstance(button), null);
+});

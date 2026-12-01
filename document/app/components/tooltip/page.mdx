@@ -231,6 +231,8 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 
 ## Usage
 
+`OverlayBox` accepts `onShow`, `onInserted`, `onShown`, `onHide`, and `onHidden` for tooltip events. Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
+
 ### Delegated tooltips
 
 To enable tooltips on many triggers at once—including elements added to the DOM later—render an [`OverlayBox`][1] for each trigger in your React list. React mounts and removes the overlays with their triggers; no selector-based plugin initialization is needed.

@@ -77,6 +77,92 @@ it('supports controlled open state, change callbacks, cancellation and parent ex
     );
 });
 
+it('cancels controlled changes before rendering and waits for completion events', () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const { rerender } = render(
+        <Collapse open={false} onShow={show} onShown={shown} onHidden={hidden}>
+            Panel
+        </Collapse>
+    );
+    const panel = screen.getByText('Panel');
+    panel.style.transitionDuration = '1s';
+    panel.style.transitionDelay = '0s';
+    rerender(
+        <Collapse open onShow={show} onShown={shown} onHidden={hidden}>
+            Panel
+        </Collapse>
+    );
+
+    assert.equal(panel.classList.contains('show'), false);
+    assert.equal(show.mock.calls[0].arguments[0].target, panel);
+
+    rerender(
+        <Collapse open={false} onShown={shown} onHidden={hidden}>
+            Panel
+        </Collapse>
+    );
+    rerender(
+        <Collapse open onShown={shown} onHidden={hidden}>
+            Panel
+        </Collapse>
+    );
+
+    assert.equal(panel.classList.contains('show'), true);
+    assert.equal(shown.mock.callCount(), 0);
+    fireEvent.transitionEnd(panel);
+    assert.equal(shown.mock.callCount(), 1);
+
+    rerender(
+        <Collapse open={false} onShown={shown} onHidden={hidden}>
+            Panel
+        </Collapse>
+    );
+    assert.equal(hidden.mock.callCount(), 0);
+    fireEvent.transitionEnd(panel);
+    assert.equal(hidden.mock.callCount(), 1);
+});
+
+it('does not notify a canceled uncontrolled change or complete an interrupted transition', () => {
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const changed = mock.fn();
+    const { rerender, unmount } = render(
+        <>
+            <CollapseToggle target="#events">Toggle</CollapseToggle>
+            <Collapse id="events" onShow={event => event.preventDefault()} onOpenChange={changed}>
+                Panel
+            </Collapse>
+        </>
+    );
+    const panel = screen.getByText('Panel');
+    const toggle = screen.getByRole('button');
+    fireEvent.click(toggle);
+    assert.equal(changed.mock.callCount(), 0);
+
+    rerender(
+        <>
+            <CollapseToggle target="#events">Toggle</CollapseToggle>
+            <Collapse id="events" onShown={shown} onHidden={hidden} onOpenChange={changed}>
+                Panel
+            </Collapse>
+        </>
+    );
+    panel.style.transitionDuration = '1s';
+    panel.style.transitionDelay = '0s';
+    fireEvent.click(toggle);
+    fireEvent.click(toggle);
+    fireEvent.transitionEnd(panel);
+
+    assert.equal(shown.mock.callCount(), 0);
+    assert.equal(hidden.mock.callCount(), 1);
+    fireEvent.click(toggle);
+    unmount();
+    fireEvent.transitionEnd(panel);
+    assert.equal(shown.mock.callCount(), 0);
+});
+
 it('allows consumer click cancellation and releases document listeners on unmount', () => {
     const onOpenChange = mock.fn();
 

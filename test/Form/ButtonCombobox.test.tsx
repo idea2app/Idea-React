@@ -22,7 +22,48 @@ it('updates the controlled value when an option is selected', () => {
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole('option', { name: 'Canada' }));
 
-    assert.deepEqual(changed.mock.calls[0].arguments, ['ca']);
+    assert.equal(changed.mock.calls[0].arguments[0], 'ca');
+    assert.equal(changed.mock.calls[0].arguments[1].type, 'change.bs.combobox');
+});
+
+it('forwards menu lifecycle events and prevents canceled option additions', () => {
+    const show = mock.fn();
+    const add = mock.fn((event: Event) => event.preventDefault());
+    const changed = mock.fn();
+    const { container } = render(
+        <Combobox name="event" onShow={show} onAdd={add} onChange={changed}>
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    const root = container.querySelector('.combobox');
+    fireEvent.click(screen.getByRole('button'));
+    assert.equal(show.mock.calls[0].arguments[0].target, root);
+    assert.equal(show.mock.calls[0].arguments[0].type, 'show.bs.combobox');
+    const option = screen.getByRole('option');
+    fireEvent.click(option);
+
+    assert.equal(add.mock.calls[0].arguments[0].target, root);
+    assert.equal(changed.mock.callCount(), 0);
+    assert.equal(screen.getByRole('button').getAttribute('aria-expanded'), 'true');
+});
+
+it('honors an external click handler before selecting an option', () => {
+    const changed = mock.fn();
+    const onClick = mock.fn((event: React.MouseEvent<HTMLDivElement>) => {
+        if (event.target instanceof Element && event.target.closest('[data-bs-value]'))
+            event.preventDefault();
+    });
+    render(
+        <Combobox name="canceled-click" onClick={onClick} onChange={changed}>
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    fireEvent.click(screen.getByRole('button'));
+    fireEvent.click(screen.getByRole('option'));
+
+    assert.equal(onClick.mock.callCount(), 2);
+    assert.equal(changed.mock.callCount(), 0);
+    assert.equal(screen.getByRole('button').getAttribute('aria-expanded'), 'true');
 });
 
 it('preserves controlled values while asynchronous choices arrive', () => {
@@ -139,7 +180,7 @@ it('handles opaque server-provided children with option semantics and real empty
 it('derives multiple labels and selected states from opaque rendered choices', () => {
     const changed = mock.fn();
     const { rerender } = render(
-        <Combobox name="opaque-multiple" defaultValue={['one', 'two']} multiple onChange={changed}>
+        <Combobox name="opaque-multiple" multiple defaultValue={['one', 'two']} onChange={changed}>
             <OpaqueOptions />
         </Combobox>
     );
@@ -150,7 +191,7 @@ it('derives multiple labels and selected states from opaque rendered choices', (
     fireEvent.click(trigger);
     fireEvent.click(screen.getByRole('option', { name: 'First' }));
 
-    assert.deepEqual(changed.mock.calls[0].arguments, [['two']]);
+    assert.deepEqual(changed.mock.calls[0].arguments[0], ['two']);
     assert.equal(trigger.textContent, 'Disabled choice');
     assert.equal(
         screen.getByRole('option', { name: 'First' }).getAttribute('aria-selected'),
@@ -168,7 +209,7 @@ it('derives multiple labels and selected states from opaque rendered choices', (
 it('toggles multiple values, preserves the open menu and submits named fields', () => {
     const changed = mock.fn();
     const { container, rerender } = render(
-        <Combobox name="skills" defaultValue={['react']} multiple onChange={changed}>
+        <Combobox name="skills" multiple defaultValue={['react']} onChange={changed}>
             <ComboboxOption value="react" checkedIcon>
                 React
             </ComboboxOption>
@@ -183,7 +224,7 @@ it('toggles multiple values, preserves the open menu and submits named fields', 
     fireEvent.click(screen.getByRole('button', { name: 'Select an item…' }));
     fireEvent.click(screen.getByRole('option', { name: 'TypeScript' }));
 
-    assert.deepEqual(changed.mock.calls[0].arguments, [['react', 'ts']]);
+    assert.deepEqual(changed.mock.calls[0].arguments[0], ['react', 'ts']);
     assert.equal(screen.getByRole('listbox').getAttribute('aria-multiselectable'), 'true');
     assert.equal(screen.getByRole('button', { name: 'Select an item…' }).textContent, '2 selected');
     assert.equal(container.querySelectorAll('input[type="hidden"]').length, 2);
@@ -192,7 +233,7 @@ it('toggles multiple values, preserves the open menu and submits named fields', 
 
     assert.equal(changed.mock.callCount(), 1);
 
-    rerender(<Combobox name="skills" value={['react']} multiple disabled />);
+    rerender(<Combobox name="skills" multiple disabled value={['react']} />);
 
     assert.equal(container.querySelector('input[type="hidden"]')?.hasAttribute('disabled'), true);
 });

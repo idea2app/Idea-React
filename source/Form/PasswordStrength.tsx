@@ -4,6 +4,11 @@ import classNames from 'classnames';
 import { Component, ComponentPropsWithoutRef, forwardRef, Ref } from 'react';
 
 export type PasswordStrengthLevel = 'weak' | 'fair' | 'good' | 'strong';
+export type PasswordStrengthEvent = Event & {
+    strength: PasswordStrengthLevel | null;
+    score: number;
+    password: string;
+};
 
 export interface PasswordStrengthProps extends ComponentPropsWithoutRef<'div'> {
     input?: string | HTMLInputElement | null;
@@ -15,6 +20,7 @@ export interface PasswordStrengthProps extends ComponentPropsWithoutRef<'div'> {
     scorer?: (password: string) => number;
     strength?: PasswordStrengthLevel;
     showText?: boolean;
+    onStrengthChange?: (event: PasswordStrengthEvent) => unknown;
 }
 
 interface PasswordStrengthComponentProps extends PasswordStrengthProps {
@@ -83,6 +89,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
         if (!this.mounted || this.meter !== element || revision !== this.revision) return;
 
         this.instanceElement = element;
+        element.addEventListener('strengthChange.bs.strength', this.handleStrengthChange);
         this.instance = Strength.getOrCreateInstance(element, config);
         this.passwordInput =
             typeof input === 'string'
@@ -106,8 +113,15 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
         element?.setAttribute('aria-valuetext', strength || 'Empty');
     };
 
+    private handleStrengthChange = (event: Event) =>
+        this.props.onStrengthChange?.(event as PasswordStrengthEvent);
+
     private dispose = () => {
         this.revision++;
+        this.instanceElement?.removeEventListener(
+            'strengthChange.bs.strength',
+            this.handleStrengthChange
+        );
         this.passwordInput?.removeEventListener('input', this.handleInput);
         this.passwordInput?.removeEventListener('change', this.handleInput);
         this.instance?.dispose();
@@ -133,6 +147,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
             weights: _weights,
             thresholds: _thresholds,
             scorer: _scorer,
+            onStrengthChange: _onStrengthChange,
             forwardedRef: _forwardedRef,
             variant = 'segments',
             strength,

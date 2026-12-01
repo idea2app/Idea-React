@@ -231,6 +231,8 @@ Set `parent` on the collapsible area, not on its trigger. For native details-bas
 
 Use `onOpenChange(open)` to respond to visibility changes, or to update the state backing a controlled `open` prop.
 
+`onShow`, `onShown`, `onHide`, and `onHidden` receive the lifecycle event. Call `preventDefault()` in `onShow` or `onHide` to cancel the change; a canceled controlled change retains the previous state.
+
 </DocumentLayout>
 
 [1]: https://developer.mozilla.org/en-US/docs/Web/CSS/interpolate-size

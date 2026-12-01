@@ -51,6 +51,7 @@ it('renders a keyboard-focusable scroll root during server-side rendering', () =
 
 it('activates matching navigation links as sections cross the scroll activation line', () => {
     const onActiveChange = mock.fn();
+    const onActivate = mock.fn();
 
     const { container } = render(
         <>
@@ -58,7 +59,12 @@ it('activates matching navigation links as sections cross the scroll activation 
                 <a href="#first">First</a>
                 <a href="#second">Second</a>
             </nav>
-            <ScrollSpy target="#spy-links" topMargin="12px" onActiveChange={onActiveChange}>
+            <ScrollSpy
+                target="#spy-links"
+                topMargin="12px"
+                onActiveChange={onActiveChange}
+                onActivate={onActivate}
+            >
                 <section id="first">First section</section>
                 <section id="second">Second section</section>
             </ScrollSpy>
@@ -101,6 +107,11 @@ it('activates matching navigation links as sections cross the scroll activation 
 
     assert.equal(screen.getByRole('link', { name: 'Second' }).className, 'active');
     assert.equal(onActiveChange.mock.callCount(), 2);
+    assert.equal(onActivate.mock.calls[1].arguments[0].target, root);
+    assert.equal(
+        onActivate.mock.calls[1].arguments[0].relatedTarget,
+        screen.getByRole('link', { name: 'Second' })
+    );
 });
 
 it('refreshes links after content changes and exposes keyboard focus for its scroll root', () => {

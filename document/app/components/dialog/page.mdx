@@ -448,6 +448,8 @@ Control `Dialog` with `open`; update application state from `onClose`. The wrapp
 
 Native `onCancel` and `onClose` callbacks are forwarded. `onClose` runs when the native dialog closes, including after an animated close.
 
+`onShow`, `onShown`, `onHide`, and `onHidden` receive lifecycle events. Call `preventDefault()` in `onShow` or `onHide` to cancel the change. `onHidePrevented` reports static-backdrop and disabled-keyboard attempts, and `onDialogCancel` receives the Bootstrap cancel event.
+
 </DocumentLayout>
 
 [1]: https://developer.mozilla.org/en-US/docs/Web/API/Invoker_Commands_API

@@ -13,6 +13,7 @@ import {
     TransitionEvent
 } from 'react';
 
+import { dispatchLifecycle, LifecycleCallback } from '../Helper/Lifecycle';
 import { AsProps, polymorphic, PolymorphicClassProps } from '../Helper/Polymorphic';
 import { ComponentTheme } from './Button';
 import { CloseButton } from './CloseButton';
@@ -22,8 +23,8 @@ export interface AlertProps extends ComponentPropsWithoutRef<'div'> {
     dismissible?: boolean;
     instant?: boolean;
     closeLabel?: string;
-    onClose?: () => unknown;
-    onClosed?: () => unknown;
+    onClose?: LifecycleCallback;
+    onClosed?: LifecycleCallback;
 }
 
 @observer
@@ -44,11 +45,18 @@ export class Alert<T extends ElementType | undefined = 'div'> extends Component<
     root = createRef<HTMLDivElement>();
     timer?: ReturnType<typeof setTimeout>;
     notified = false;
+    closingElement?: HTMLDivElement;
 
     componentDidUpdate() {
         if (this.closed && !this.notified) {
             this.notified = true;
-            this.componentProps.onClosed?.();
+            if (this.closingElement)
+                dispatchLifecycle(
+                    this.closingElement,
+                    'closed.bs.alert',
+                    this.componentProps.onClosed,
+                    {}
+                );
         }
     }
 
@@ -66,7 +74,13 @@ export class Alert<T extends ElementType | undefined = 'div'> extends Component<
     close = action(() => {
         if (this.hiding || this.closed) return;
 
-        this.componentProps.onClose?.();
+        const element = this.root.current;
+        if (!element) return;
+
+        const event = dispatchLifecycle(element, 'close.bs.alert', this.componentProps.onClose, {});
+        if (event.defaultPrevented) return;
+
+        this.closingElement = element;
 
         if (this.componentProps.instant) return this.finishClose();
 

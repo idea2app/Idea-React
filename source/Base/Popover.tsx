@@ -33,7 +33,7 @@ export const Popover = polymorphic<PopoverProps>(
                 className
             )}
             role={role}
-            hidden={!show}
+            hidden={props.hidden ?? !show}
             data-bs-placement={placement}
         >
             <div

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it, mock } from 'node:test';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 
@@ -28,6 +28,31 @@ it('renders translucent and instant toast variants without leaking style props',
     );
     assert.equal(container.firstElementChild?.className, 'toast toast-translucent toast-instant');
     assert.equal(container.firstElementChild?.hasAttribute('translucent'), false);
+});
+
+it('allows controlled toast transitions to be canceled and reports their completion', () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const { container, rerender } = render(<ToastItem show={false} onShow={show} />);
+    const item = container.firstElementChild as HTMLElement;
+    item.style.transitionDuration = '1s';
+    item.style.transitionDelay = '0s';
+    rerender(<ToastItem show onShow={show} />);
+
+    assert.equal(item.classList.contains('show'), false);
+    assert.equal(show.mock.calls[0].arguments[0].target, item);
+
+    rerender(<ToastItem show={false} onShown={shown} onHidden={hidden} />);
+    rerender(<ToastItem show onShown={shown} onHidden={hidden} />);
+    assert.equal(shown.mock.callCount(), 0);
+    fireEvent.transitionEnd(item);
+    assert.equal(shown.mock.callCount(), 1);
+
+    rerender(<ToastItem show={false} onShown={shown} onHidden={hidden} />);
+    assert.equal(hidden.mock.callCount(), 0);
+    fireEvent.transitionEnd(item);
+    assert.equal(hidden.mock.callCount(), 1);
 });
 
 it('automatically closes caller-identified messages and resolves their lifetime promise', async t => {

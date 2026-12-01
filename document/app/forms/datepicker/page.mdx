@@ -368,6 +368,10 @@ Use `datepickerTheme` to set the datepicker popup’s theme independently of the
 
 `DatePicker enhanced`, `DatePickerButton`, and `DatePickerInline` initialize and dispose the calendar automatically. Pass supported settings as props, plugin settings through `options` and advanced Vanilla Calendar Pro settings through `options.vcpOptions`, and receive selected dates with `onDatesChange`.
 
+For popup calendars, pass `open` and update it from `onOpenChange` to control visibility. Without `open`, the input or button keeps its usual interaction. These props apply to enhanced inputs and buttons, not native or inline calendars.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive the plugin's popup lifecycle events. Call `preventDefault()` in `onShow` or `onHide` to cancel the operation. `onDatesChange` also receives the plugin event as its second argument.
+
 ### Options
 
 | Name                      | Type                     | Default     | Description                                                                                                       |

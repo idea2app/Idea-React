@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
+import Swipe from 'bootstrap/js/src/util/swipe.js';
 
 import { Drawer, DrawerHeader, DrawerTitle } from '../../source/Base/Drawer';
 
@@ -27,6 +28,61 @@ it('renders a Bootstrap 6 drawer without dialog styles and dismisses from its cl
     assert.equal((drawer as HTMLDialogElement).open, false);
 });
 
+it('dismisses only swipes toward the drawer edge from the header', t => {
+    t.mock.method(Swipe, 'isSupported', () => true);
+    const onDismiss = mock.fn();
+    const { container } = render(
+        <Drawer title="Swipe" placement="end" open onDismiss={onDismiss}>
+            Body
+        </Drawer>
+    );
+    const header = container.querySelector('.drawer-header')!;
+    const body = screen.getByText('Body');
+
+    fireEvent.pointerDown(body, { pointerType: 'touch', pointerId: 1, clientX: 0 });
+    fireEvent.pointerUp(body, { pointerType: 'touch', pointerId: 1, clientX: 80 });
+    fireEvent.pointerDown(header, { pointerType: 'touch', pointerId: 2, clientX: 80 });
+    fireEvent.pointerUp(header, { pointerType: 'touch', pointerId: 2, clientX: 0 });
+
+    assert.equal(onDismiss.mock.callCount(), 0);
+
+    fireEvent.pointerDown(header, { pointerType: 'touch', pointerId: 3, clientX: 0 });
+    fireEvent.pointerUp(header, { pointerType: 'touch', pointerId: 3, clientX: 80 });
+
+    assert.equal(onDismiss.mock.callCount(), 1);
+    assert.equal(container.querySelector('dialog')?.open, false);
+});
+
+it('uses RTL and vertical placement when determining the dismiss direction', t => {
+    t.mock.method(Swipe, 'isSupported', () => true);
+    const onDismiss = mock.fn();
+    const first = render(
+        <Drawer
+            title="RTL"
+            placement="end"
+            style={{ direction: 'rtl' }}
+            open
+            onDismiss={onDismiss}
+        />
+    );
+    const header = first.container.querySelector('.drawer-header')!;
+
+    fireEvent.pointerDown(header, { pointerType: 'touch', pointerId: 1, clientX: 80 });
+    fireEvent.pointerUp(header, { pointerType: 'touch', pointerId: 1, clientX: 0 });
+
+    assert.equal(onDismiss.mock.callCount(), 1);
+
+    first.unmount();
+
+    const second = render(<Drawer title="Bottom" placement="bottom" open onDismiss={onDismiss} />);
+    const bottomHeader = second.container.querySelector('.drawer-header')!;
+
+    fireEvent.pointerDown(bottomHeader, { pointerType: 'touch', pointerId: 2, clientY: 0 });
+    fireEvent.pointerUp(bottomHeader, { pointerType: 'touch', pointerId: 2, clientY: 80 });
+
+    assert.equal(onDismiss.mock.callCount(), 2);
+});
+
 it('supports sheet, translucent, instant and fullscreen drawer shapes', () => {
     render(<Drawer title="Sheet" animation="instant" sheet translucent fullscreen open />);
 
@@ -36,6 +92,22 @@ it('supports sheet, translucent, instant and fullscreen drawer shapes', () => {
         drawer.className,
         'drawer drawer-end drawer-sheet drawer-translucent drawer-instant drawer-fullscreen'
     );
+});
+
+it('forwards drawer lifecycle events and respects a canceled dismissal', () => {
+    const hide = mock.fn((event: Event) => event.preventDefault());
+    const dismiss = mock.fn();
+    const { container } = render(
+        <Drawer open title="Details" onHide={hide} onDismiss={dismiss}>
+            Content
+        </Drawer>
+    );
+    const element = container.querySelector('dialog')!;
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    assert.equal(element.open, true);
+    assert.equal(hide.mock.calls[0].arguments[0].type, 'hide.bs.drawer');
+    assert.equal(dismiss.mock.callCount(), 0);
 });
 
 it('switches responsive drawers between inline content and a closed mobile panel', t => {
@@ -66,6 +138,39 @@ it('switches responsive drawers between inline content and a closed mobile panel
     unmount();
 
     assert.equal(remove.mock.callCount(), 1);
+});
+
+it('keeps an open modal drawer when responsive dismissal is canceled', t => {
+    let matches = false;
+    let listener: (() => unknown) | undefined;
+    t.mock.method(window, 'matchMedia', () => ({
+        get matches() {
+            return matches;
+        },
+        addEventListener: (_type: string, callback: () => unknown) => {
+            listener = callback;
+        },
+        removeEventListener: () => undefined
+    }));
+    const hide = mock.fn((event: Event) => event.preventDefault());
+    const { container, rerender } = render(
+        <Drawer title="Responsive" responsive="lg" open onHide={hide} />
+    );
+    const element = container.querySelector('dialog')!;
+    matches = true;
+    act(() => listener?.());
+
+    assert.equal(hide.mock.callCount(), 1);
+    assert.equal(element.open, true);
+
+    const hidden = mock.fn();
+    rerender(<Drawer title="Responsive" responsive="lg" open onHidden={hidden} />);
+    act(() => listener?.());
+    assert.equal(element.open, false);
+    fireEvent(element, new Event('close'));
+
+    assert.equal(hidden.mock.callCount(), 1);
+    assert.equal(element.open, true);
 });
 
 it('renders exported drawer header and title parts', () => {

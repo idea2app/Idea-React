@@ -20,7 +20,7 @@ Drawer builds on the native `<dialog>` element and our Dialog component to manag
 - **Modal by default** — opens with `showModal()`, a backdrop, and focus trapping. Set `scroll: true` and `backdrop: false` to open as a non-modal drawer with `show()`: body scrolling stays on, and focus is not trapped.
 - **Built-in backdrop** via `::backdrop` (modal only) closes the drawer on click; set `backdrop: "static"` to lock clicks outside, or `backdrop: false` to hide it.
 - **Escape key handling** closes the drawer by default; set `keyboard: false` to disable.
-- **Dismissal** — the close button, Escape, and backdrop click close the drawer. The React wrapper does not currently implement the upstream swipe-to-dismiss gesture.
+- **Dismissal** — the close button, Escape, backdrop click, or a swipe on the header toward the drawer's edge closes the drawer. Body gestures remain available for scrolling.
 - **Responsive placement** — `responsive="sm"`, `responsive="md"`, and up stay drawer-like below their breakpoint and collapse inline above it, making drawers useful as responsive navbars.
 - **Coordinate open drawers** through application state if only one should be shown at a time; the React wrapper does not use Bootstrap’s data API.
 - **Animated open and close** — drawer slides back out to its placement-specific off-screen position on close, with the `::backdrop` fading alongside it when opened modally. When authoring custom CSS, qualify your `[open]` rules with `:not(.hiding)` so the exit transition can fall through to the base state; pass `animation="instant"` to skip animations.
@@ -288,6 +288,8 @@ Control `open` with React state and keep it synchronized through `onDismiss`. Na
 ### Events
 
 `onDismiss()` runs when the drawer is dismissed by its close button, Escape, or a backdrop click. Use it to update the controlled `open` value.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive drawer lifecycle events; `onShow` and `onHide` can cancel their operation. `onHidePrevented` reports static-backdrop and disabled-keyboard attempts.
 
 </DocumentLayout>
 

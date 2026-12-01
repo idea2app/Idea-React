@@ -660,7 +660,7 @@ The component disposes its model and scroll animation when unmounted; do not use
 
 ### Events
 
-`onChange(index)` receives the zero-based active slide index after navigation or scroll synchronization. It reports logical selection, not the end of the scroll or crossfade animation. Bootstrap’s `slide.bs.carousel` and `slid.bs.carousel` plugin events are not emitted by this wrapper.
+`onChange(index)` receives the zero-based active slide index after navigation or scroll synchronization. `onSlide(event)` runs before navigation and can cancel it. `onSlid(event)` runs after scrolling or the fade transition; both events include `relatedTarget`, `direction`, `from`, and `to`.
 
 ```tsx
 <Carousel onChange={handleSlideChange}>

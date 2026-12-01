@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it, mock } from 'node:test';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
@@ -131,6 +131,72 @@ it('honors static backdrops and keyboard=false without closing', () => {
     rerender(<Dialog ref={ref} aria-label="Example" />);
     fireEvent.click(screen.getByRole('dialog'), { clientX: -1, clientY: -1 });
     assert.equal(ref.current?.open, false);
+});
+
+it('allows lifecycle cancellation and reports static dismissal attempts', () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const hide = mock.fn((event: Event) => event.preventDefault());
+    const prevented = mock.fn();
+    const cancel = mock.fn();
+    const ref = createRef<Dialog>();
+    const { rerender } = render(<Dialog ref={ref} onShow={show} />);
+    act(() => ref.current?.show());
+    assert.equal(ref.current?.open, false);
+
+    rerender(
+        <Dialog
+            ref={ref}
+            keyboard={false}
+            backdrop="static"
+            onHide={hide}
+            onHidePrevented={prevented}
+            onDialogCancel={cancel}
+        />
+    );
+    act(() => ref.current?.show());
+    const element = screen.getByRole('dialog');
+    fireEvent.click(element, { clientX: -1, clientY: -1 });
+    fireEvent.keyDown(element, { key: 'Escape' });
+    assert.equal(prevented.mock.callCount(), 2);
+    assert.equal(ref.current?.open, true);
+
+    rerender(<Dialog ref={ref} onHide={hide} onDialogCancel={cancel} />);
+    fireEvent.keyDown(element, { key: 'Escape' });
+    assert.equal(cancel.mock.callCount(), 1);
+    assert.equal(hide.mock.callCount(), 1);
+    assert.equal(ref.current?.open, true);
+});
+
+it('emits completion events after transitions and handles a native close', t => {
+    t.mock.timers.enable({ apis: ['setTimeout'] });
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const ref = createRef<Dialog>();
+    const { container, unmount } = render(
+        <Dialog
+            ref={ref}
+            style={{ transitionDuration: '0.1s', transitionDelay: '0s' }}
+            onShown={shown}
+            onHidden={hidden}
+        />
+    );
+    const element = container.querySelector('dialog')!;
+    act(() => ref.current?.show());
+    assert.equal(shown.mock.callCount(), 0);
+    fireEvent.transitionEnd(element);
+    assert.equal(shown.mock.callCount(), 1);
+
+    act(() => ref.current?.close());
+    assert.equal(hidden.mock.callCount(), 0);
+    act(() => t.mock.timers.tick(100));
+    fireEvent(element, new Event('close'));
+    assert.equal(hidden.mock.callCount(), 1);
+
+    act(() => ref.current?.show());
+    element.close();
+    fireEvent(element, new Event('close'));
+    assert.equal(hidden.mock.callCount(), 2);
+    unmount();
 });
 
 it('supports non-modal display and idempotent show/close calls', () => {

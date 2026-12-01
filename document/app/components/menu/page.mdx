@@ -40,6 +40,8 @@ Toggle menus with buttons whenever possible. Here’s an example using an Idea R
 
 Menus are toggleable, contextual overlays for displaying lists of links and more. They’re made interactive by the `Menu` wrapper. Positioning updates when the viewport or trigger geometry changes. They’re toggled by clicking, not by hovering; this is [an intentional design decision][1].
 
+Use `container` to render the menu in another element: pass `true` for the document body, a selector, an element, or a function returning an element. Tab navigation remains anchored to the toggle. An invalid container raises an error.
+
 ## Examples
 
 `Menu` uses its button-based toggle. Unlike an upstream anchor example, the wrapper does not expose
@@ -635,6 +637,8 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 ### Events
 
 `onOpenChange(open)` receives the menu’s new visibility state.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive the corresponding Bootstrap-compatible event from the trigger. Call `preventDefault()` in `onShow` or `onHide` to cancel the change. The event includes `relatedTarget`, and close events caused by a selection click include `clickEvent`.
 
 </DocumentLayout>
 

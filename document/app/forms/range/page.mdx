@@ -114,6 +114,8 @@ Wrap `FormRange` in [`FormField`][2] to pair it with a label and description.
 
 `FormRange` initializes and disposes the plugin automatically. Pass `bubble` and `formatter` as props, and use `onValueChange` for numeric updates. Native `value` and `defaultValue` control the input value.
 
+`onValueChange` receives the original plugin event as its second argument.
+
 Each `FormRange` is initialized automatically when mounted—the component is JavaScript-driven, so the fill won’t render without the plugin.
 
 ### Options

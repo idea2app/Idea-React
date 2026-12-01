@@ -320,7 +320,7 @@ The instance method `updateOverflow()` manually recalculates overflow. Resizing 
 
 ### Events
 
-Use `onOverflowChange(overflowCount, visibleCount)` to observe overflow calculations.
+Use `onOverflowChange(overflowCount, visibleCount)` when the overflowed items change. `onUpdate(event)` runs after every recalculation, and `onOverflow(event)` runs whenever items overflow; its event includes `overflowCount` and `visibleCount`.
 
 </DocumentLayout>
 

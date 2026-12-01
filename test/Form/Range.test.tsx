@@ -21,6 +21,21 @@ it('updates the track fill and forwards native input events', async () => {
     assert.equal(onInput.mock.callCount(), 1);
 });
 
+it('forwards the Bootstrap numeric change event', async () => {
+    const changed = mock.fn();
+    const { default: Range } = await import('bootstrap/js/src/range.js');
+    render(<FormRange aria-label="Volume event" onValueChange={changed} />);
+    const input = screen.getByLabelText('Volume event');
+
+    await waitFor(() => assert.ok(Range.getInstance(input.parentElement)));
+    fireEvent.input(input, { target: { value: '75' } });
+
+    const [value, event] = changed.mock.calls.at(-1)!.arguments;
+    assert.equal(value, 75);
+    assert.equal(event.type, 'changed.bs.range');
+    assert.equal(event.value, 75);
+});
+
 it('renders bubble, uneven ticks, fractional steps and controlled updates', async () => {
     const formatter = (value: number) => `${value}%`;
     const { default: Range } = await import('bootstrap/js/src/range.js');

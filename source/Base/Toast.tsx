@@ -1,12 +1,26 @@
 'use client';
 
+import {
+    executeAfterTransition,
+    getTransitionDurationFromElement
+} from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
-import { ComponentPropsWithRef, FC, MouseEvent, ReactNode } from 'react';
+import {
+    Component,
+    ComponentPropsWithRef,
+    createRef,
+    ElementType,
+    FC,
+    MouseEvent,
+    ReactNode,
+    Ref
+} from 'react';
 import { Timestamp, uniqueID } from 'web-utility';
 
-import { polymorphic } from '../Helper/Polymorphic';
+import { dispatchLifecycle, LifecycleProps } from '../Helper/Lifecycle';
+import { AsProps, polymorphic } from '../Helper/Polymorphic';
 import type { ComponentTheme } from './Button';
 import { CloseButton } from './CloseButton';
 
@@ -83,36 +97,121 @@ export const ToastContainer = polymorphic<ToastContainerProps>(
 );
 ToastContainer.displayName = 'ToastContainer';
 
-export interface ToastItemProps extends ComponentPropsWithRef<'div'> {
+export interface ToastItemProps extends ComponentPropsWithRef<'div'>, LifecycleProps {
     theme?: ComponentTheme;
     show?: boolean;
     translucent?: boolean;
     instant?: boolean;
 }
 
-export const ToastItem = polymorphic<ToastItemProps>(
-    ({
-        as: Root = 'div',
-        theme,
-        show = true,
-        translucent,
-        instant,
-        role = 'status',
-        className,
-        ...props
-    }) => (
-        <Root
-            {...props}
-            className={classNames(
-                'toast',
-                { show, 'toast-translucent': translucent, 'toast-instant': instant },
-                theme && `theme-${theme}`,
-                className
-            )}
-            role={role}
-        />
-    )
-);
+interface ToastItemComponentProps extends Omit<ToastItemProps, 'ref'>, AsProps {
+    forwardedRef?: Ref<HTMLDivElement>;
+}
+
+@observer
+class ToastItemComponent extends Component<ToastItemComponentProps> {
+    @observable accessor visible = this.props.show ?? true;
+    root = createRef<HTMLDivElement>();
+    pending?: boolean;
+    cancelTransition?: () => void;
+
+    componentDidUpdate(previous: ToastItemComponentProps) {
+        const show = this.props.show ?? true;
+        if (show !== (previous.show ?? true) && this.applyVisibility(show)) return;
+
+        if (this.pending !== undefined && this.root.current) {
+            const visible = this.pending;
+            const element = this.root.current;
+            this.pending = undefined;
+            this.cancelTransition?.();
+            this.cancelTransition = executeAfterTransition(
+                () => {
+                    if (this.visible !== visible || !element.isConnected) return;
+
+                    const callback = visible ? this.props.onShown : this.props.onHidden;
+                    dispatchLifecycle(
+                        element,
+                        `${visible ? 'shown' : 'hidden'}.bs.toast`,
+                        callback,
+                        {}
+                    );
+                },
+                element,
+                !this.props.instant && getTransitionDurationFromElement(element) > 0
+            );
+        }
+    }
+
+    componentWillUnmount() {
+        this.cancelTransition?.();
+    }
+
+    @action
+    applyVisibility = (visible: boolean) => {
+        const element = this.root.current;
+        if (!element || visible === this.visible) return false;
+        const callback = visible ? this.props.onShow : this.props.onHide;
+        const event = dispatchLifecycle(
+            element,
+            `${visible ? 'show' : 'hide'}.bs.toast`,
+            callback,
+            {}
+        );
+        if (event.defaultPrevented) return false;
+
+        this.pending = visible;
+        this.visible = visible;
+
+        return true;
+    };
+
+    setRef = (element: HTMLDivElement | null) => {
+        this.root.current = element;
+        const { forwardedRef } = this.props;
+        if (typeof forwardedRef === 'function') forwardedRef(element);
+        else if (forwardedRef) forwardedRef.current = element;
+    };
+
+    render() {
+        const {
+            as: Root = 'div',
+            forwardedRef: _forwardedRef,
+            theme,
+            show: _show,
+            translucent,
+            instant,
+            role = 'status',
+            className,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
+            ...props
+        } = this.props;
+
+        return (
+            <Root
+                {...props}
+                ref={this.setRef}
+                className={classNames(
+                    'toast',
+                    {
+                        show: this.visible,
+                        'toast-translucent': translucent,
+                        'toast-instant': instant
+                    },
+                    theme && `theme-${theme}`,
+                    className
+                )}
+                role={role}
+            />
+        );
+    }
+}
+
+export const ToastItem = polymorphic<ToastItemProps>(({ ref, ...props }) => (
+    <ToastItemComponent {...props} forwardedRef={ref} />
+));
 ToastItem.displayName = 'ToastItem';
 
 export const ToastHeader = polymorphic<ComponentPropsWithRef<'div'>>(

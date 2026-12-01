@@ -1,7 +1,10 @@
 'use client';
 
 import { getHashTarget } from 'bootstrap/js/src/util/hash-target.js';
-import { executeAfterTransition } from 'bootstrap/js/src/util/index.js';
+import {
+    executeAfterTransition,
+    getTransitionDurationFromElement
+} from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -14,6 +17,7 @@ import {
     MouseEvent
 } from 'react';
 
+import { dispatchLifecycle, LifecycleProps } from '../Helper/Lifecycle';
 import { AsProps, PolymorphicClassProps } from '../Helper/Polymorphic';
 import { ButtonProps } from './Button';
 
@@ -21,7 +25,7 @@ const TOGGLE = 'idea-react:collapse-toggle';
 const CHANGE = 'idea-react:collapse-change';
 const OPEN = 'idea-react:collapse-open';
 
-export interface CollapseProps extends ComponentPropsWithoutRef<'div'> {
+export interface CollapseProps extends ComponentPropsWithoutRef<'div'>, LifecycleProps {
     horizontal?: boolean;
     instant?: boolean;
     hash?: boolean;
@@ -43,15 +47,18 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
 
     static displayName = 'Collapse';
 
-    @observable accessor expanded = this.componentProps.defaultOpen ?? false;
+    @observable accessor expanded =
+        this.componentProps.open ?? this.componentProps.defaultOpen ?? false;
 
     root = createRef<HTMLDivElement>();
     pendingHash = false;
     hashTransition = false;
     cancelHashScroll?: () => void;
+    cancelTransition?: () => void;
+    pendingLifecycle?: boolean;
 
     get isOpen() {
-        return this.componentProps.open ?? this.expanded;
+        return this.expanded;
     }
 
     componentDidMount() {
@@ -64,7 +71,36 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
     }
 
     componentDidUpdate(previous: CollapseProps) {
-        if (previous.open !== this.componentProps.open && this.isOpen) this.notifyOpen();
+        if (
+            previous.open !== this.componentProps.open &&
+            this.componentProps.open !== undefined &&
+            this.applyOpen(this.componentProps.open)
+        )
+            return;
+
+        if (this.pendingLifecycle !== undefined && this.root.current) {
+            const open = this.pendingLifecycle;
+            const element = this.root.current;
+            this.pendingLifecycle = undefined;
+            this.cancelTransition?.();
+            this.cancelTransition = executeAfterTransition(
+                () => {
+                    if (this.isOpen !== open || !element.isConnected) return;
+
+                    const callback = open
+                        ? this.componentProps.onShown
+                        : this.componentProps.onHidden;
+                    dispatchLifecycle(
+                        element,
+                        `${open ? 'shown' : 'hidden'}.bs.collapse`,
+                        callback,
+                        {}
+                    );
+                },
+                element,
+                !this.componentProps.instant && getTransitionDurationFromElement(element) > 0
+            );
+        }
 
         this.notify();
         if (previous.hash !== this.componentProps.hash || previous.id !== this.componentProps.id)
@@ -77,6 +113,7 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
         document.removeEventListener(OPEN, this.handlePeerOpen);
         window.removeEventListener('hashchange', this.handleHash);
         this.cancelHashScroll?.();
+        this.cancelTransition?.();
     }
 
     handleHash = () => {
@@ -124,13 +161,30 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
     setOpen = action((open: boolean) => {
         if (open === this.isOpen) return;
 
+        if (this.componentProps.open === undefined && !this.applyOpen(open)) return;
         this.componentProps.onOpenChange?.(open);
-
-        if (this.componentProps.open === undefined) {
-            this.expanded = open;
-            if (open) this.notifyOpen();
-        }
     });
+
+    @action
+    applyOpen = (open: boolean) => {
+        const element = this.root.current;
+        if (!element || open === this.isOpen) return false;
+
+        const callback = open ? this.componentProps.onShow : this.componentProps.onHide;
+        const event = dispatchLifecycle(
+            element,
+            `${open ? 'show' : 'hide'}.bs.collapse`,
+            callback,
+            {}
+        );
+        if (event.defaultPrevented) return false;
+
+        this.pendingLifecycle = open;
+        this.expanded = open;
+        if (open) this.notifyOpen();
+
+        return true;
+    };
 
     handleToggle = (event: Event) => {
         if (event.target === this.root.current) this.setOpen(!this.isOpen);
@@ -160,6 +214,10 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
             defaultOpen: _defaultOpen,
             parent: _parent,
             onOpenChange: _onOpenChange,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
             horizontal,
             instant,
             hash,

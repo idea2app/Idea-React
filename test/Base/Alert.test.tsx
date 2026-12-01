@@ -61,6 +61,33 @@ it('waits for the alert transition, ignores child transitions and closes only on
     assert.equal(onClosed.mock.callCount(), 1);
 });
 
+it('allows dismissal to be canceled and reports the removed alert in the closed event', () => {
+    const onClose = mock.fn((event: Event) => event.preventDefault());
+    const onClosed = mock.fn();
+    const { rerender } = render(
+        <Alert dismissible instant onClose={onClose} onClosed={onClosed}>
+            Notice
+        </Alert>
+    );
+    const alert = screen.getByRole('alert');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    assert.equal(screen.getByRole('alert'), alert);
+    assert.equal(onClose.mock.calls[0].arguments[0].target, alert);
+    assert.equal(onClosed.mock.callCount(), 0);
+
+    rerender(
+        <Alert dismissible instant onClosed={onClosed}>
+            Notice
+        </Alert>
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
+
+    assert.equal(onClosed.mock.calls[0].arguments[0].target, alert);
+    assert.equal(alert.isConnected, false);
+});
+
 it('completes zero-duration dismissal without requiring a transition event', async () => {
     render(<Alert dismissible>Notice</Alert>);
 

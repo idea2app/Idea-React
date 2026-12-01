@@ -4,7 +4,7 @@ import { it, mock } from 'node:test';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
 
-import { Combobox, ComboboxOption } from '../../source/Form';
+import { Combobox, ComboboxGroup, ComboboxOption } from '../../source/Form';
 
 Object.assign(globalThis, { CSS: window.CSS, HTMLInputElement: window.HTMLInputElement });
 
@@ -84,9 +84,9 @@ it('keeps read-only selections unchanged and submits them', async () => {
                 ref={ref}
                 name="role"
                 aria-label="Role"
-                defaultValue={['editor']}
                 multiple
                 readOnly
+                defaultValue={['editor']}
                 onChange={changed}
             >
                 <ComboboxOption value="editor">Editor</ComboboxOption>
@@ -149,6 +149,129 @@ it('keeps default selections when configuration changes before initialization', 
 
     const input = screen.getByLabelText('Tags') as HTMLInputElement;
     await waitFor(() => assert.equal(input.value, 'Editor'));
+});
+
+it('filters and selects options inside labeled groups', async () => {
+    const changed = mock.fn();
+    const { container } = render(
+        <Combobox aria-label="Country" searchNormalize onChange={changed}>
+            <ComboboxGroup label="Americas">
+                <ComboboxOption value="ca">Canada</ComboboxOption>
+                <ComboboxOption value="br">São Paulo</ComboboxOption>
+            </ComboboxGroup>
+            <ComboboxGroup label="Europe">
+                <ComboboxOption value="fr">France</ComboboxOption>
+            </ComboboxGroup>
+        </Combobox>
+    );
+    const input = screen.getByLabelText('Country') as HTMLInputElement;
+    await waitFor(() => assert.equal(input.getAttribute('role'), 'combobox'));
+
+    fireEvent.input(input, { target: { value: 'sao' } });
+    const canada = container.querySelector<HTMLElement>('[data-bs-value="ca"]')!;
+    const brazil = container.querySelector<HTMLElement>('[data-bs-value="br"]')!;
+
+    assert.equal(canada.style.display, 'none');
+    assert.equal(brazil.style.display, '');
+    assert.equal(brazil.closest('[role="group"]')?.getAttribute('aria-label'), 'Americas');
+
+    fireEvent.click(brazil);
+    assert.equal(input.value, 'São Paulo');
+    assert.equal(changed.mock.calls[0].arguments[0], 'br');
+});
+
+it('exposes cancelable item events, chip selection, and popup lifecycle events', async () => {
+    const ref = createRef<Combobox>();
+    const added = mock.fn();
+    const removed = mock.fn();
+    const selected = mock.fn();
+    const changed = mock.fn();
+    const shown = mock.fn();
+    const hidden = mock.fn();
+    const { rerender, unmount } = render(
+        <Combobox
+            ref={ref}
+            aria-label="Tags"
+            multiple
+            onAdd={added}
+            onRemove={removed}
+            onChipSelect={selected}
+            onChange={changed}
+            onShown={shown}
+            onHidden={hidden}
+        >
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    await waitFor(() => assert.deepEqual(ref.current?.getValues(), []));
+
+    const chip = ref.current!.add('one')!;
+    assert.equal(added.mock.calls[0].arguments[0].value, 'one');
+    assert.equal(changed.mock.calls[0].arguments[1].item.dataset.bsValue, 'one');
+
+    ref.current!.selectChip(chip);
+    assert.deepEqual(selected.mock.calls.at(-1)?.arguments[0].selected, ['one']);
+
+    assert.equal(ref.current!.remove('one'), true);
+    assert.equal(removed.mock.calls[0].arguments[0].value, 'one');
+
+    rerender(
+        <Combobox
+            ref={ref}
+            aria-label="Tags"
+            multiple
+            searchNormalize
+            onAdd={event => event.preventDefault()}
+            onShow={event => event.preventDefault()}
+            onShown={shown}
+            onHidden={hidden}
+        >
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    await waitFor(() => assert.ok(ref.current?.add('one') === null));
+    await ref.current!.show();
+    assert.equal(shown.mock.callCount(), 0);
+
+    rerender(
+        <Combobox
+            ref={ref}
+            aria-label="Tags"
+            multiple
+            searchNormalize
+            onRemove={event => event.preventDefault()}
+            onHide={event => event.preventDefault()}
+            onShown={shown}
+            onHidden={hidden}
+        >
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    ref.current!.add('one');
+    assert.equal(ref.current!.remove('one'), false);
+
+    await ref.current!.show();
+    await waitFor(() => assert.equal(shown.mock.callCount(), 1));
+    await ref.current!.hide();
+    assert.equal(hidden.mock.callCount(), 0);
+
+    rerender(
+        <Combobox
+            ref={ref}
+            aria-label="Tags"
+            multiple
+            searchNormalize
+            onShown={shown}
+            onHidden={hidden}
+        >
+            <ComboboxOption value="one">One</ComboboxOption>
+        </Combobox>
+    );
+    await ref.current!.hide();
+    await waitFor(() => assert.equal(hidden.mock.callCount(), 1));
+
+    unmount();
+    assert.equal(ref.current, null);
 });
 
 it('commits editable choices and submits repeated values without splitting commas', async () => {

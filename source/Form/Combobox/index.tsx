@@ -18,10 +18,18 @@ import {
     ReactNode
 } from 'react';
 
-import { Menu, MenuHeader, MenuItemContent, MenuItemDescription } from '../../Base/Menu';
+import {
+    Menu,
+    MenuHeader,
+    MenuItemContent,
+    MenuItemDescription,
+    MenuLifecycleEvent
+} from '../../Base/Menu';
 import { Icon } from '../../Extension/Icon';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
 import { AsProps, polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { FormValidationProps } from '../Primitives';
+import { ComboboxChangeEvent, ComboboxItemEvent } from './editor';
 
 export interface ComboboxOptionProps extends ComponentPropsWithRef<'button'> {
     value: string;
@@ -97,7 +105,13 @@ export interface ButtonComboboxProps
     searchNormalize?: boolean;
     searchPlaceholder?: string;
     noResultsText?: string;
-    onChange?: (value: string | string[]) => unknown;
+    onChange?: (value: string | string[], event: ComboboxChangeEvent) => unknown;
+    onAdd?: LifecycleCallback<ComboboxItemEvent>;
+    onRemove?: LifecycleCallback<ComboboxItemEvent>;
+    onShow?: LifecycleCallback;
+    onShown?: LifecycleCallback;
+    onHide?: LifecycleCallback;
+    onHidden?: LifecycleCallback;
 }
 
 const optionText = (content: ReactNode): string =>
@@ -137,6 +151,7 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
     @observable accessor selectedLabel = '';
 
     private menu = createRef<Menu>();
+    private root = createRef<HTMLDivElement>();
     private optionObserver?: MutationObserver;
 
     get values() {
@@ -220,9 +235,7 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
     private handleSearch = ({ currentTarget: { value } }: ChangeEvent<HTMLInputElement>) =>
         (this.query = value);
 
-    private handleClick = (event: MouseEvent<HTMLDivElement>) => {
-        this.componentProps.onClick?.(event);
-
+    private handleOptionSelect = (event: MouseEvent<HTMLDivElement>) => {
         const { target, defaultPrevented } = event;
         if (defaultPrevented || this.componentProps.disabled || !(target instanceof Element))
             return;
@@ -231,14 +244,53 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
         if (!option || option.disabled || option.getAttribute('aria-disabled') === 'true') return;
 
         const next = option.dataset.bsValue ?? '';
+        const type = this.componentProps.multiple && this.values.includes(next) ? 'remove' : 'add';
+        const root = this.root.current;
+        if (!root) return;
+
+        const before = dispatchLifecycle(
+            root,
+            `${type}.bs.combobox`,
+            this.componentProps[type === 'add' ? 'onAdd' : 'onRemove'],
+            {
+                value: next,
+                item: option
+            }
+        );
+        if (before.defaultPrevented) {
+            event.preventDefault();
+
+            return;
+        }
+
         const value = this.componentProps.multiple
             ? this.values.includes(next)
                 ? this.values.filter(item => item !== next)
                 : [...this.values, next]
             : next;
-        this.componentProps.onChange?.(value);
-
         if (this.componentProps.value === undefined) this.setCurrent(value);
+        const change = dispatchLifecycle(root, 'change.bs.combobox', undefined, {
+            value,
+            item: option
+        });
+        this.componentProps.onChange?.(value, change);
+    };
+
+    private handleMenuLifecycle = (event: MenuLifecycleEvent) => {
+        const root = this.root.current;
+        if (!root) return;
+
+        const [type] = event.type.split('.');
+        const callback =
+            type === 'show'
+                ? this.componentProps.onShow
+                : type === 'shown'
+                  ? this.componentProps.onShown
+                  : type === 'hide'
+                    ? this.componentProps.onHide
+                    : this.componentProps.onHidden;
+        const forwarded = dispatchLifecycle(root, `${type}.bs.combobox`, callback, {});
+        if (forwarded.defaultPrevented) event.preventDefault();
     };
 
     private normalize = (value: string) => {
@@ -300,7 +352,13 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
             disabled,
             multiple,
             onChange: _onChange,
-            onClick: _onClick,
+            onAdd: _onAdd,
+            onRemove: _onRemove,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
+            onClick,
             menuClassName,
             children,
             controlSize,
@@ -321,7 +379,7 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
         const noResults = this.visibleOptionCount === 0;
 
         return (
-            <Root {...props} className={classNames('combobox', className)}>
+            <Root {...props} ref={this.root} className={classNames('combobox', className)}>
                 <Menu
                     ref={this.menu}
                     className="w-100"
@@ -358,7 +416,12 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
                     }}
                     autoClose={!multiple}
                     menuClassName={classNames(menuClassName, 'combobox-menu')}
-                    onClick={this.handleClick}
+                    onClick={onClick}
+                    onItemSelect={this.handleOptionSelect}
+                    onShow={this.handleMenuLifecycle}
+                    onShown={this.handleMenuLifecycle}
+                    onHide={this.handleMenuLifecycle}
+                    onHidden={this.handleMenuLifecycle}
                 >
                     {search && (
                         <div className="combobox-search">

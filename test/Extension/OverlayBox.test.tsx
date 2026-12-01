@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it, mock } from 'node:test';
 
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
@@ -16,6 +16,47 @@ const rect = (left: number, top: number, width: number, height: number) => ({
     x: left,
     y: top,
     toJSON: () => ({})
+});
+
+it('emits cancelable tooltip events and removes the overlay after its exit transition', () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const events: string[] = [];
+    const hidden = mock.fn(() => {
+        assert.equal(screen.queryByRole('tooltip'), null);
+        events.push('hidden');
+    });
+    const { rerender } = render(
+        <OverlayBox title="Tip" trigger="click" onShow={show}>
+            <button>Trigger</button>
+        </OverlayBox>
+    );
+    const trigger = screen.getByRole('button');
+    fireEvent.click(trigger);
+    assert.equal(screen.queryByRole('tooltip'), null);
+    assert.equal(show.mock.calls[0].arguments[0].target, trigger);
+
+    rerender(
+        <OverlayBox
+            title="Tip"
+            trigger="click"
+            onInserted={() => events.push('inserted')}
+            onShown={() => events.push('shown')}
+            onHide={() => events.push('hide')}
+            onHidden={hidden}
+        >
+            <button>Trigger</button>
+        </OverlayBox>
+    );
+    fireEvent.click(trigger);
+    const overlay = screen.getByRole('tooltip');
+    assert.deepEqual(events, ['inserted', 'shown']);
+    overlay.style.transitionDuration = '1s';
+    overlay.style.transitionDelay = '0s';
+    fireEvent.click(trigger);
+    assert.equal(overlay.isConnected, true);
+    assert.deepEqual(events, ['inserted', 'shown', 'hide']);
+    fireEvent.transitionEnd(overlay);
+    assert.deepEqual(events, ['inserted', 'shown', 'hide', 'hidden']);
 });
 
 it('flips at viewport edges, shifts within padding, applies offsets and updates on resize', t => {
