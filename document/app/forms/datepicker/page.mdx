@@ -190,9 +190,18 @@ Use `FormAdornment` with a separate button to open the calendar while keeping th
                 aria-describedby="datepickerToggleHelp"
                 enhanced
                 ghost
-                options={{ toggleElement: '#datepickerToggleButton', showOnFocus: false, locale: 'en-GB' }}
+                options={{
+                    toggleElement: '#datepickerToggleButton',
+                    showOnFocus: false,
+                    locale: 'en-GB'
+                }}
             />
-            <Button id="datepickerToggleButton" type="button" icon aria-label="Choose departure date">
+            <Button
+                id="datepickerToggleButton"
+                type="button"
+                icon
+                aria-label="Choose departure date"
+            >
                 <Icon name="calendar-week" aria-hidden="true" />
             </Button>
         </FormAdornment>
@@ -211,6 +220,7 @@ Set a minimum date and disable future dates. Use the calendar heading to choose 
             <DatePicker
                 id="datepickerBirthday"
                 name="birthday"
+                defaultValue="1990-06-15"
                 min="1900-01-01"
                 autoComplete="bday"
                 placeholder="DD/MM/YYYY"
@@ -224,11 +234,18 @@ Set a minimum date and disable future dates. Use the calendar heading to choose 
                     vcpOptions: { disableDatesFuture: true }
                 }}
             />
-            <Button id="datepickerBirthdayButton" type="button" icon aria-label="Choose date of birth">
+            <Button
+                id="datepickerBirthdayButton"
+                type="button"
+                icon
+                aria-label="Choose date of birth"
+            >
                 <Icon name="calendar-week" aria-hidden="true" />
             </Button>
         </FormAdornment>
-        <FormText id="datepickerBirthdayHelp">Enter DD/MM/YYYY. Use the calendar heading to move across years.</FormText>
+        <FormText id="datepickerBirthdayHelp">
+            Enter DD/MM/YYYY. Use the calendar heading to move across years.
+        </FormText>
     </FormField>
 </CodeExample>
 
@@ -259,11 +276,23 @@ Set `controlSize` to change the input size.
 <CodeExample>
     <FormField className="w-12">
         <FormLabel htmlFor="datepickerSmall">Small</FormLabel>
-        <DatePicker id="datepickerSmall" autoComplete="off" placeholder="Choose date…" enhanced controlSize="sm" />
+        <DatePicker
+            id="datepickerSmall"
+            autoComplete="off"
+            placeholder="Choose date…"
+            enhanced
+            controlSize="sm"
+        />
         <FormLabel htmlFor="datepickerDefault">Default</FormLabel>
         <DatePicker id="datepickerDefault" autoComplete="off" placeholder="Choose date…" enhanced />
         <FormLabel htmlFor="datepickerLarge">Large</FormLabel>
-        <DatePicker id="datepickerLarge" autoComplete="off" placeholder="Choose date…" enhanced controlSize="lg" />
+        <DatePicker
+            id="datepickerLarge"
+            autoComplete="off"
+            placeholder="Choose date…"
+            enhanced
+            controlSize="lg"
+        />
     </FormField>
 </CodeExample>
 
@@ -487,11 +516,16 @@ Give the enhanced input a `name` and an ISO initial value. The displayed date is
                 defaultValue="2026-10-05"
                 autoComplete="off"
                 enhanced
+                options={{ locale: 'en-GB' }}
             />
         </FormField>
         <div className="d-flex gap-2 mt-3">
-            <Button type="submit" theme="primary" variant="solid">Submit</Button>
-            <Button type="reset" theme="secondary" variant="outline">Reset</Button>
+            <Button type="submit" theme="primary" variant="solid">
+                Submit
+            </Button>
+            <Button type="reset" theme="secondary" variant="outline">
+                Reset
+            </Button>
         </div>
     </Form>
 </CodeExample>

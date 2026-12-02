@@ -116,6 +116,8 @@ class DatePickerComponent extends FormPlugin<
         return (element: HTMLElement) => {
             const children = [...element.childNodes];
             const instance = Datepicker.getOrCreateInstance(element, config);
+            // Enable delegated triggers only after Bootstrap has received the React options.
+            element.setAttribute('data-bs-toggle', 'datepicker');
             element.addEventListener('change.bs.datepicker', this.handleDatesChange);
             element.addEventListener('show.bs.datepicker', this.handleVisibility);
             element.addEventListener('hide.bs.datepicker', this.handleVisibility);
@@ -126,6 +128,7 @@ class DatePickerComponent extends FormPlugin<
                 show: () => instance.show(),
                 hide: () => instance.hide(),
                 dispose: () => {
+                    element.removeAttribute('data-bs-toggle');
                     element.removeEventListener('change.bs.datepicker', this.handleDatesChange);
                     element.removeEventListener('show.bs.datepicker', this.handleVisibility);
                     element.removeEventListener('hide.bs.datepicker', this.handleVisibility);
@@ -236,7 +239,7 @@ class DatePickerComponent extends FormPlugin<
 
         const Root = as ?? (kind === 'div' ? 'div' : 'input');
         const attributes = {
-            'data-bs-toggle': enhanced || kind !== 'input' ? 'datepicker' : undefined,
+            'data-bs-toggle': undefined,
             'data-bs-inline': inline || kind === 'div' || undefined,
             'data-bs-selection-mode': selectionMode,
             'data-bs-display-months-count': displayMonthsCount,

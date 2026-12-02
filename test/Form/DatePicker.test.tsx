@@ -4,6 +4,7 @@ import { setTimeout } from 'node:timers/promises';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
+import { renderToString } from 'react-dom/server';
 
 import { DatePicker, DatePickerButton, DatePickerInline } from '../../source/Form';
 
@@ -140,15 +141,53 @@ it('initializes and disposes the Bootstrap datepicker in enhanced mode', async (
     );
     const input = screen.getByLabelText('Appointment');
 
-    assert.equal(input.getAttribute('data-bs-toggle'), 'datepicker');
     assert.equal(input.getAttribute('data-bs-selection-mode'), 'multiple');
 
     await waitFor(() => assert.ok(Datepicker.getInstance(input)));
+
+    assert.equal(input.getAttribute('data-bs-toggle'), 'datepicker');
 
     unmount();
     await setTimeout(0);
 
     assert.equal(Boolean(Datepicker.getInstance(input)), false);
+});
+
+it('initializes prefilled server-rendered inputs with their options before enabling the data API', async () => {
+    const options = { locale: 'en-GB', toggleElement: '#calendar-button', showOnFocus: false };
+    const field = (
+        <DatePicker
+            name="departure"
+            aria-label="Departure"
+            defaultValue="2026-10-05"
+            enhanced
+            options={options}
+        />
+    );
+    const html = renderToString(field);
+
+    assert.doesNotMatch(html, /data-bs-toggle="datepicker"/);
+
+    const { default: Plugin } = await import('bootstrap/js/src/datepicker.js');
+    render(
+        <form>
+            {field}
+            <button type="button" id="calendar-button">
+                Calendar
+            </button>
+        </form>
+    );
+    const input = screen.getByLabelText('Departure') as HTMLInputElement;
+    const button = screen.getByRole('button', { name: 'Calendar' });
+
+    await waitFor(() => assert.ok(Plugin.getInstance(input)));
+
+    assert.equal(input.value, '05/10/2026');
+    assert.deepEqual(Plugin.getInstance(input)?.getSelectedDates(), ['2026-10-05']);
+    assert.equal(button.getAttribute('aria-expanded'), 'false');
+
+    fireEvent.click(button);
+    await waitFor(() => assert.equal(button.getAttribute('aria-expanded'), 'true'));
 });
 
 it('controls popup visibility through props and reports user requests', async () => {
