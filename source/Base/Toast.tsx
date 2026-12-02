@@ -7,16 +7,7 @@ import {
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
-import {
-    Component,
-    ComponentPropsWithRef,
-    createRef,
-    ElementType,
-    FC,
-    MouseEvent,
-    ReactNode,
-    Ref
-} from 'react';
+import { Component, ComponentPropsWithRef, createRef, FC, MouseEvent, ReactNode, Ref } from 'react';
 import { Timestamp, uniqueID } from 'web-utility';
 
 import { dispatchLifecycle, LifecycleProps } from '../Helper/Lifecycle';
@@ -119,37 +110,41 @@ class ToastItemComponent extends Component<ToastItemComponentProps> {
         const show = this.props.show ?? true;
         if (show !== (previous.show ?? true) && this.applyVisibility(show)) return;
 
-        if (this.pending !== undefined && this.root.current) {
-            const visible = this.pending;
-            const element = this.root.current;
-            this.pending = undefined;
-            this.cancelTransition?.();
-            this.cancelTransition = executeAfterTransition(
-                () => {
-                    if (this.visible !== visible || !element.isConnected) return;
-
-                    const callback = visible ? this.props.onShown : this.props.onHidden;
-                    dispatchLifecycle(
-                        element,
-                        `${visible ? 'shown' : 'hidden'}.bs.toast`,
-                        callback,
-                        {}
-                    );
-                },
-                element,
-                !this.props.instant && getTransitionDurationFromElement(element) > 0
-            );
-        }
+        this.scheduleLifecycle();
     }
 
     componentWillUnmount() {
         this.cancelTransition?.();
     }
 
+    scheduleLifecycle() {
+        const visible = this.pending;
+        const element = this.root.current;
+
+        if (visible === undefined || !element) return;
+
+        this.pending = undefined;
+        this.cancelTransition?.();
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(element, visible),
+            element,
+            !this.props.instant && getTransitionDurationFromElement(element) > 0
+        );
+    }
+
+    finishLifecycle(element: HTMLElement, visible: boolean) {
+        if (this.visible !== visible || !element.isConnected) return;
+
+        const callback = visible ? this.props.onShown : this.props.onHidden;
+
+        dispatchLifecycle(element, `${visible ? 'shown' : 'hidden'}.bs.toast`, callback, {});
+    }
+
     @action
     applyVisibility = (visible: boolean) => {
         const element = this.root.current;
         if (!element || visible === this.visible) return false;
+
         const callback = visible ? this.props.onShow : this.props.onHide;
         const event = dispatchLifecycle(
             element,
@@ -168,6 +163,7 @@ class ToastItemComponent extends Component<ToastItemComponentProps> {
     setRef = (element: HTMLDivElement | null) => {
         this.root.current = element;
         const { forwardedRef } = this.props;
+
         if (typeof forwardedRef === 'function') forwardedRef(element);
         else if (forwardedRef) forwardedRef.current = element;
     };

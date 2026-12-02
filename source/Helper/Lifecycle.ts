@@ -1,11 +1,8 @@
 export type LifecycleCallback<E extends Event = Event> = (event: E) => unknown;
 
-export interface LifecycleProps {
-    onShow?: LifecycleCallback;
-    onShown?: LifecycleCallback;
-    onHide?: LifecycleCallback;
-    onHidden?: LifecycleCallback;
-}
+export type LifecycleProps = Partial<
+    Record<`on${'Show' | 'Shown' | 'Hide' | 'Hidden'}`, LifecycleCallback>
+>;
 
 export function dispatchLifecycle<D extends object>(
     target: Element,

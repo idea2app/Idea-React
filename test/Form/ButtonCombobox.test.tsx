@@ -75,7 +75,6 @@ it('preserves controlled values while asynchronous choices arrive', () => {
         container.querySelector<HTMLInputElement>('input[type="hidden"]')?.value,
         'loaded'
     );
-
     rerender(
         <Combobox name="remote" value="loaded" placeholder="Choose" onChange={changed}>
             <ComboboxOption value="loaded">Loaded option</ComboboxOption>
@@ -114,7 +113,6 @@ it('filters grouped rich options, normalizes accents and reports no results', ()
         screen.getByRole('option', { name: /Canada/ }).getAttribute('aria-selected'),
         'true'
     );
-
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'sao' } });
 
     assert.equal(screen.getAllByRole('option').length, 1);
@@ -169,7 +167,6 @@ it('handles opaque server-provided children with option semantics and real empty
             .display,
         'none'
     );
-
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: '' } });
 
     await waitFor(() => assert.equal(screen.queryByRole('status'), null));
@@ -197,7 +194,6 @@ it('derives multiple labels and selected states from opaque rendered choices', (
         screen.getByRole('option', { name: 'First' }).getAttribute('aria-selected'),
         'false'
     );
-
     rerender(
         <Combobox name="opaque-multiple" value="one" onChange={changed}>
             <OpaqueOptions />

@@ -733,7 +733,6 @@ it('reverses submenu arrow keys and flyout placement in RTL without intercepting
         file.parentElement?.querySelector('.menu')?.getAttribute('data-bs-placement'),
         'left-start'
     );
-
     const search = screen.getByRole('textbox', { name: 'Search' });
     search.focus();
     assert.equal(fireEvent.keyDown(search, { key: 'ArrowRight' }), true);

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
+import { setTimeout } from 'node:timers/promises';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
@@ -111,14 +112,12 @@ it('keeps read-only selections unchanged and submits them', async () => {
         new window.FormData(screen.getByRole('form') as HTMLFormElement).getAll('role'),
         ['editor']
     );
-
     fireEvent.reset(screen.getByRole('form'));
-    await new Promise(resolve => window.setTimeout(resolve, 10));
+    await setTimeout(10);
     assert.equal(
         (screen.getByRole('button', { name: 'Remove Editor' }) as HTMLButtonElement).disabled,
         true
     );
-
     rerender(
         <form aria-label="Profile">
             <Combobox name="role" aria-label="Role" multiple onChange={changed}>
@@ -146,7 +145,6 @@ it('keeps default selections when configuration changes before initialization', 
             <ComboboxOption value="editor">Editor</ComboboxOption>
         </Combobox>
     );
-
     const input = screen.getByLabelText('Tags') as HTMLInputElement;
     await waitFor(() => assert.equal(input.value, 'Editor'));
 });
@@ -368,7 +366,7 @@ it('synchronizes controlled values and restores initial selection on reset', asy
     assert.equal(changed.mock.calls.at(-1)?.arguments[0], 'editor');
 
     fireEvent.reset(screen.getByRole('form'));
-    await new Promise(resolve => window.setTimeout(resolve, 10));
+    await setTimeout(10);
     assert.equal(input.value, 'Admin');
 });
 
@@ -391,6 +389,7 @@ it('binds an existing field and preserves it when disposed', async () => {
 it('accepts explicit separators and does not commit on blur by default', async () => {
     const changed = mock.fn();
     render(<Combobox aria-label="Tags" multiple allowCustom separator="," onChange={changed} />);
+
     const input = screen.getByLabelText('Tags') as HTMLInputElement;
     await waitFor(() => assert.equal(input.getAttribute('role'), 'combobox'));
 
@@ -413,7 +412,6 @@ it('retains the selected values when plugin options change', async () => {
     rerender(
         <Combobox aria-label="Tags" multiple allowCustom defaultValue={['React']} maxItems={3} />
     );
-
     await waitFor(() => assert.ok(screen.getByRole('button', { name: 'Remove React' })));
 });
 
@@ -473,7 +471,7 @@ it('restores a controlled value when its provided input belongs to another form'
     );
     assert.equal(input.value, 'Admin');
     fireEvent.reset(screen.getByRole('form'));
-    await new Promise(resolve => window.setTimeout(resolve, 10));
+    await setTimeout(10);
 
     assert.equal(input.value, 'Admin');
     assert.equal(container.querySelector<HTMLInputElement>('#provided')?.value, 'admin');

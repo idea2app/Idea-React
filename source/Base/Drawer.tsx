@@ -151,6 +151,7 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
 
     handleDismiss = () => {
         this.dismissed = true;
+
         if (this.dialog.current?.close()) this.componentProps.onDismiss?.();
         else this.dismissed = false;
     };
@@ -159,6 +160,7 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
     handleClose = () => {
         if (this.pendingBreakpoint) {
             this.pendingBreakpoint = false;
+
             if (this.media?.matches) {
                 if (this.dialog.current) this.dialog.current.suppressNextShow = true;
                 this.expanded = true;

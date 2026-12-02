@@ -32,6 +32,7 @@ it('reports every recalculation and overflow counts even when the result is unch
     const root = container.firstElementChild as HTMLElement;
     const links = [...root.querySelectorAll<HTMLElement>('.nav > a')];
     const toggle = root.querySelector<HTMLElement>('[data-overflow-toggle]')!;
+
     Object.defineProperty(root, 'clientWidth', { configurable: true, value: 100 });
     for (const link of links)
         Object.defineProperty(link, 'offsetWidth', { configurable: true, value: 70 });

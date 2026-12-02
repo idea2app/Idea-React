@@ -252,16 +252,9 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
             root,
             `${type}.bs.combobox`,
             this.componentProps[type === 'add' ? 'onAdd' : 'onRemove'],
-            {
-                value: next,
-                item: option
-            }
+            { value: next, item: option }
         );
-        if (before.defaultPrevented) {
-            event.preventDefault();
-
-            return;
-        }
+        if (before.defaultPrevented) return event.preventDefault();
 
         const value = this.componentProps.multiple
             ? this.values.includes(next)
@@ -269,6 +262,7 @@ export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends C
                 : [...this.values, next]
             : next;
         if (this.componentProps.value === undefined) this.setCurrent(value);
+
         const change = dispatchLifecycle(root, 'change.bs.combobox', undefined, {
             value,
             item: option

@@ -31,9 +31,14 @@ Key features of the native dialog:
 - **Built-in backdrop** using the `::backdrop` pseudo-element (modal only); set `backdrop: "static"` to lock clicks outside, or `backdrop: false` to hide it.
 - **Escape key handling** closes the dialog by default; set `keyboard: false` to disable.
 - **Accessibility** — focus is trapped inside modal dialogs and returned to the trigger on close, with native `<dialog>` ARIA semantics.
-- **Animated open and close** — circumvent browser restrictions by using a `.hiding` class to keep dialogs in the top layer during close so the exit transition (including `::backdrop`) are animated properly.
+- **Animated open and close** — the component keeps dialogs in the top layer during the exit transition, including the `::backdrop` animation.
 
-Modal dialogs lock page scrolling and compensate for the scrollbar space that disappears. Full-width fixed elements using `fixed-top`, `fixed-bottom`, or `is-fixed` are compensated too. The original styles are restored when the last dialog or drawer closes.
+Modal dialogs lock page scrolling and compensate for the scrollbar space that disappears. Full-width fixed page elements outside dialogs also need compensation:
+
+- Elements already using `.fixed-top` or `.fixed-bottom`, such as a fixed navbar, are handled automatically.
+- For a custom full-width fixed element, add `.is-fixed` to that page element so it is included. These classes are not required on `Dialog`.
+
+Original styles are restored when the last dialog or drawer closes.
 
 The animation effect of this component is dependent on the `prefers-reduced-motion` media query.
 

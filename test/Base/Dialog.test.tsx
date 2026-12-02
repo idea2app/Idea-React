@@ -26,7 +26,6 @@ it('supports documented animation, scrolling, size and responsive fullscreen sha
         container.querySelector('dialog')?.className,
         'dialog dialog-sm dialog-fullscreen dialog-instant'
     );
-
     rerender(<Dialog size="2xl" />);
 
     assert.equal(container.querySelector('dialog')?.className, 'dialog dialog-2xl');
@@ -154,6 +153,7 @@ it('allows lifecycle cancellation and reports static dismissal attempts', () => 
         />
     );
     act(() => ref.current?.show());
+
     const element = screen.getByRole('dialog');
     fireEvent.click(element, { clientX: -1, clientY: -1 });
     fireEvent.keyDown(element, { key: 'Escape' });
@@ -282,7 +282,6 @@ it('compensates scrollbar space until the last dialog closes', t => {
     t.mock.getter(fixed, 'offsetWidth', () =>
         root.classList.contains('dialog-open') ? 1020 : 1000
     );
-
     const first = render(<Dialog open />);
     const second = render(<Dialog open />);
 

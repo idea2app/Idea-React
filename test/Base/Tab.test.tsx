@@ -45,12 +45,10 @@ it('activates only opted-in, enabled tab panes on initial hash and hash changes'
             </Tab>
         </Tabs>
     );
-
     assert.equal(
         screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
         'true'
     );
-
     window.history.replaceState(null, '', '#hash-tabs-panel-disabled');
     fireEvent(window, new Event('hashchange'));
 
@@ -58,7 +56,6 @@ it('activates only opted-in, enabled tab panes on initial hash and hash changes'
         screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
         'true'
     );
-
     window.history.replaceState(null, '', '#hash-tabs-panel-home');
     fireEvent(window, new Event('hashchange'));
 
@@ -84,7 +81,6 @@ it('matches encoded tab panel IDs in URL fragments', () => {
             </Tab>
         </Tabs>
     );
-
     assert.equal(screen.getByRole('tab', { name: 'Second' }).getAttribute('aria-selected'), 'true');
 
     window.history.replaceState(null, '', window.location.pathname);
@@ -275,7 +271,6 @@ it('retains the active controlled tab when a prop-driven show is canceled', () =
             {tabs}
         </Tabs>
     );
-
     assert.equal(show.mock.callCount(), 1);
     assert.equal(screen.getByRole('tab', { name: 'Home' }).getAttribute('aria-selected'), 'true');
 });

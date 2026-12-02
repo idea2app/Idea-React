@@ -305,6 +305,7 @@ export class ScrollSpy<T extends ElementType | undefined = 'div'> extends Compon
 
         this.store.setActiveId(current.id);
         this.componentProps.onActiveChange?.(current.id);
+
         dispatchLifecycle(root, 'activate.bs.scrollspy', this.componentProps.onActivate, {
             relatedTarget: current.link
         });

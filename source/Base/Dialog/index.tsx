@@ -126,6 +126,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
     show = () => {
         const element = this.element.current;
         if (!element) return;
+
         const reopening = element.classList.contains('hiding');
         if (this.open && !reopening) return;
 
@@ -134,6 +135,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
         const name = this.componentProps.lifecycleName ?? 'dialog';
         const suppressLifecycle = this.switchingMode || this.suppressNextShow;
         this.suppressNextShow = false;
+
         if (!suppressLifecycle) {
             const event = dispatchLifecycle(
                 element,
@@ -155,7 +157,6 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
             return;
         }
-
         if (!this.switchingMode && document.activeElement instanceof HTMLElement)
             this.returnFocus = document.activeElement;
         if (this.componentProps.modal === false) element.show();
@@ -184,6 +185,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
     scheduleShown = (element: HTMLDialogElement, relatedTarget: HTMLElement | undefined) => {
         const name = this.componentProps.lifecycleName ?? 'dialog';
+
         this.cancelShowTransition = executeAfterTransition(
             () => {
                 if (!element.isConnected || !element.open || element.classList.contains('hiding'))
@@ -222,6 +224,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
     close = () => {
         const element = this.element.current;
+
         if (!this.open || !element) return false;
         if (this.switchingMode) {
             this.finishClose();
@@ -248,7 +251,6 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
             return true;
         }
-
         element.classList.add('hiding');
         this.closeTimer = setTimeout(this.finishClose, duration);
 
@@ -265,6 +267,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
         const element = this.element.current;
         if (!element) return;
+
         element.close();
         this.returnFocus?.focus();
     };
@@ -316,6 +319,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
         if (key !== 'Escape' || defaultPrevented || !this.open) return;
 
         event.preventDefault();
+
         if (!keyboard) this.notifyHidePrevented();
         else {
             this.notifyCancel();
@@ -328,9 +332,11 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
         onClick?.(event);
 
         const { defaultPrevented, target, currentTarget, clientX, clientY } = event;
+
         if (!backdrop || defaultPrevented || target !== currentTarget) return;
 
         const { left, right, top, bottom } = currentTarget.getBoundingClientRect();
+
         if (clientX < left || clientX > right || clientY < top || clientY > bottom)
             if (backdrop === 'static') this.notifyHidePrevented();
             else this.close();
@@ -338,6 +344,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
     notifyHidePrevented = () => {
         const element = this.element.current;
+
         if (element)
             dispatchLifecycle(
                 element,
@@ -349,6 +356,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
 
     notifyCancel = () => {
         const element = this.element.current;
+
         if (element && this.componentProps.lifecycleName !== 'drawer')
             dispatchLifecycle(element, 'cancel.bs.dialog', this.componentProps.onDialogCancel, {});
     };

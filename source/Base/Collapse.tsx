@@ -78,30 +78,7 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
         )
             return;
 
-        if (this.pendingLifecycle !== undefined && this.root.current) {
-            const open = this.pendingLifecycle;
-            const element = this.root.current;
-            this.pendingLifecycle = undefined;
-            this.cancelTransition?.();
-            this.cancelTransition = executeAfterTransition(
-                () => {
-                    if (this.isOpen !== open || !element.isConnected) return;
-
-                    const callback = open
-                        ? this.componentProps.onShown
-                        : this.componentProps.onHidden;
-                    dispatchLifecycle(
-                        element,
-                        `${open ? 'shown' : 'hidden'}.bs.collapse`,
-                        callback,
-                        {}
-                    );
-                },
-                element,
-                !this.componentProps.instant && getTransitionDurationFromElement(element) > 0
-            );
-        }
-
+        this.scheduleLifecycle();
         this.notify();
         if (previous.hash !== this.componentProps.hash || previous.id !== this.componentProps.id)
             this.handleHash();
@@ -114,6 +91,28 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
         window.removeEventListener('hashchange', this.handleHash);
         this.cancelHashScroll?.();
         this.cancelTransition?.();
+    }
+
+    scheduleLifecycle() {
+        const open = this.pendingLifecycle;
+        const element = this.root.current;
+        if (open === undefined || !element) return;
+
+        this.pendingLifecycle = undefined;
+        this.cancelTransition?.();
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(element, open),
+            element,
+            !this.componentProps.instant && getTransitionDurationFromElement(element) > 0
+        );
+    }
+
+    finishLifecycle(element: HTMLElement, open: boolean) {
+        if (this.isOpen !== open || !element.isConnected) return;
+
+        const callback = open ? this.componentProps.onShown : this.componentProps.onHidden;
+
+        dispatchLifecycle(element, `${open ? 'shown' : 'hidden'}.bs.collapse`, callback, {});
     }
 
     handleHash = () => {
@@ -139,6 +138,7 @@ export class Collapse<T extends ElementType | undefined = 'div'> extends Compone
 
         const element = this.root.current;
         this.pendingHash = false;
+
         this.cancelHashScroll = executeAfterTransition(
             () => {
                 this.cancelHashScroll = undefined;

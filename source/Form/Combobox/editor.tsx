@@ -152,6 +152,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             name,
             input
         } = this.options;
+
         if (
             previous.multiple !== multiple ||
             previous.allowCustom !== allowCustom ||
@@ -169,6 +170,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             return;
         }
         if (this.options.value !== undefined) this.selectValues(this.options.value);
+
         this.instance?.update();
         this.updateReadOnly();
     }
@@ -215,6 +217,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             name,
             input
         } = this.options;
+
         const selection = value ?? (preserve ? undefined : defaultValue);
         if (selection !== undefined) this.selectValues(selection);
 
@@ -230,8 +233,10 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         });
         this.providedInput = input ? (getElement(input) as HTMLInputElement | null) : null;
         this.initialValues ??= this.instance.getValues();
+
         if (this.options.autoComplete !== undefined)
             field.querySelector('input')?.setAttribute('autocomplete', this.options.autoComplete);
+
         field.addEventListener('add.bs.combobox', this.handleItem);
         field.addEventListener('remove.bs.combobox', this.handleItem);
         field.addEventListener('change.bs.combobox', this.handleChange);
@@ -242,8 +247,10 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         field.addEventListener('hidden.bs.combobox', this.handleVisibility);
         this.updateReadOnly();
         document.addEventListener('reset', this.handleReset);
+
         this.observer = new MutationObserver(this.handleOptionsChanged);
         this.observer.observe(this.menu.current, { childList: true, subtree: true });
+
         this.chipObserver = new MutationObserver(this.updateReadOnly);
         this.chipObserver.observe(field, {
             attributes: true,
@@ -255,10 +262,12 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
     private dispose() {
         this.revision++;
+
         for (const timeout of this.resetTimeouts) window.clearTimeout(timeout);
         this.resetTimeouts.clear();
         this.observer?.disconnect();
         this.chipObserver?.disconnect();
+
         document.removeEventListener('reset', this.handleReset);
         this.field.current?.removeEventListener('add.bs.combobox', this.handleItem);
         this.field.current?.removeEventListener('remove.bs.combobox', this.handleItem);
@@ -268,6 +277,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         this.field.current?.removeEventListener('shown.bs.combobox', this.handleVisibility);
         this.field.current?.removeEventListener('hide.bs.combobox', this.handleVisibility);
         this.field.current?.removeEventListener('hidden.bs.combobox', this.handleVisibility);
+
         this.instance?.dispose();
         this.instance = undefined;
         this.providedInput = null;
@@ -279,25 +289,27 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
         const values = Array.isArray(value) ? value : value ? [value] : [];
         const items = [...menu.querySelectorAll<HTMLElement>('.menu-item[data-bs-value]')];
-        if (this.options.allowCustom) {
+
+        if (this.options.allowCustom)
             for (const item of values) {
-                if (items.some(option => option.dataset.bsValue === item)) continue;
+                if (items.some(({ dataset }) => dataset.bsValue === item)) continue;
 
                 const option = document.createElement('button');
                 option.type = 'button';
                 option.className = 'menu-item';
                 option.dataset.bsValue = item;
                 option.textContent = item;
+
                 menu.append(option);
                 items.push(option);
             }
-        }
         for (const item of items)
             item.classList.toggle('selected', values.includes(item.dataset.bsValue ?? ''));
     }
 
     private handleOptionsChanged = () => {
         if (this.options.value !== undefined) this.selectValues(this.options.value);
+
         this.instance?.update();
         this.updateReadOnly();
     };
@@ -316,7 +328,8 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
     private handleVisibility = (event: Event) => {
         const { onShow, onShown, onHide, onHidden } = this.options;
-        const callbacks: Record<string, ((event: Event) => unknown) | undefined> = {
+
+        const callbacks: Partial<Record<string, (event: Event) => unknown>> = {
             'show.bs.combobox': onShow,
             'shown.bs.combobox': onShown,
             'hide.bs.combobox': onHide,
@@ -342,6 +355,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
         const timeout = window.setTimeout(() => {
             this.resetTimeouts.delete(timeout);
+
             const value = this.options.value ?? this.initialValues;
             if (event.defaultPrevented || value === undefined) return;
 
@@ -354,11 +368,11 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
     private handleChange = (event: Event) => {
         const changeEvent = event as ComboboxChangeEvent;
+        const { revision } = this;
 
         this.options.onChange?.(changeEvent.value, changeEvent);
 
-        if (this.options.value !== undefined) {
-            const { revision } = this;
+        if (this.options.value !== undefined)
             queueMicrotask(() => {
                 if (revision !== this.revision || this.options.value === undefined) return;
 
@@ -366,7 +380,6 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
                 this.instance?.update();
                 this.updateReadOnly();
             });
-        }
     };
 
     render() {

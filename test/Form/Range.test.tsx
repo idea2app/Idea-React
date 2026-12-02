@@ -24,6 +24,7 @@ it('updates the track fill and forwards native input events', async () => {
 it('forwards the Bootstrap numeric change event', async () => {
     const changed = mock.fn();
     const { default: Range } = await import('bootstrap/js/src/range.js');
+
     render(<FormRange aria-label="Volume event" onValueChange={changed} />);
     const input = screen.getByLabelText('Volume event');
 

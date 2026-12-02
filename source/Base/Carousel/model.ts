@@ -140,7 +140,6 @@ export abstract class CarouselModel {
 
                     return;
                 }
-
                 this.pendingSlide = slide;
                 this.activeIndex = nextIndex;
                 this.options.onChange?.(nextIndex);
@@ -234,6 +233,7 @@ export abstract class CarouselModel {
     finishSlide = () => {
         const slide = this.pendingSlide;
         this.pendingSlide = undefined;
+
         if (slide) this.options.onSlid?.(slide);
     };
 

@@ -89,6 +89,9 @@ it('renders grouped masked slots, sanitizes paste and notifies completion', asyn
     );
     const input = screen.getByLabelText('PIN') as HTMLInputElement;
     const wrapper = input.parentElement!;
+    const nativeComplete = mock.fn();
+
+    wrapper.addEventListener('complete.bs.otpInput', nativeComplete);
 
     await waitFor(() => assert.equal(wrapper.querySelectorAll('.otp-slot').length, 4));
 
@@ -99,6 +102,7 @@ it('renders grouped masked slots, sanitizes paste and notifies completion', asyn
     assert.equal(wrapper.querySelector('.otp-slot')?.textContent, '•');
     assert.equal(complete.mock.calls[0].arguments[0], '1234');
     assert.equal(complete.mock.calls[0].arguments[1].type, 'complete.bs.otpInput');
+    assert.equal(complete.mock.calls[0].arguments[1], nativeComplete.mock.calls[0].arguments[0]);
     assert.ok(changed.mock.callCount() > 0);
     assert.equal(changed.mock.calls[0].arguments[1].type, 'input.bs.otpInput');
     assert.ok(wrapper.classList.contains('is-invalid'));

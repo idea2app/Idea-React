@@ -323,6 +323,7 @@ it('blurs a disabled control if the opposite control cannot receive focus', t =>
     );
     const next = screen.getByRole<HTMLButtonElement>('button', { name: 'Next' });
     const previous = screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' });
+
     t.mock.method(previous, 'focus', () => undefined);
     const blur = t.mock.method(next, 'blur');
     next.focus();

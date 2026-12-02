@@ -88,6 +88,7 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
     @action
     setOpen = (open: boolean) => {
         if (open === this.open) return;
+
         const trigger = this.root.current?.firstElementChild;
         if (!(trigger instanceof Element)) return;
 
@@ -153,18 +154,7 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
 
         if (!open && !this.closing) {
             position.dispose();
-            if (this.pendingHidden) {
-                const trigger = root.current?.firstElementChild;
-                const name = this.pendingHidden;
-                this.pendingHidden = undefined;
-                if (trigger instanceof Element)
-                    dispatchLifecycle(
-                        trigger,
-                        `hidden.bs.${name}`,
-                        this.componentProps.onHidden,
-                        {}
-                    );
-            }
+            this.notifyHidden();
 
             return;
         }
@@ -187,11 +177,29 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
             });
         else position.update();
 
+        this.scheduleLifecycle(root.current, overlay.current);
+    }
+
+    notifyHidden() {
+        const name = this.pendingHidden;
+        if (!name) return;
+
+        const trigger = this.root.current?.firstElementChild;
+
+        this.pendingHidden = undefined;
+
+        if (trigger instanceof Element)
+            dispatchLifecycle(trigger, `hidden.bs.${name}`, this.componentProps.onHidden, {});
+    }
+
+    scheduleLifecycle(root: HTMLElement, element: HTMLElement) {
         const pending = this.pendingLifecycle;
-        const trigger = root.current.firstElementChild;
+        const trigger = root.firstElementChild;
         if (!pending || !(trigger instanceof Element)) return;
+
         this.pendingLifecycle = undefined;
         this.cancelTransition?.();
+
         if (pending.inserted)
             dispatchLifecycle(
                 trigger,
@@ -199,23 +207,19 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
                 this.componentProps.onInserted,
                 {}
             );
-        const element = overlay.current;
         this.cancelTransition = executeAfterTransition(
-            () => {
-                if (this.open !== pending.open || !trigger.isConnected) return;
-
-                if (pending.open)
-                    dispatchLifecycle(
-                        trigger,
-                        `shown.bs.${pending.name}`,
-                        this.componentProps.onShown,
-                        {}
-                    );
-                else this.finishHide(pending.name);
-            },
+            () => this.finishLifecycle(trigger, pending),
             element,
             getTransitionDurationFromElement(element) > 0
         );
+    }
+
+    finishLifecycle(trigger: Element, pending: NonNullable<OverlayBox['pendingLifecycle']>) {
+        if (this.open !== pending.open || !trigger.isConnected) return;
+
+        if (pending.open)
+            dispatchLifecycle(trigger, `shown.bs.${pending.name}`, this.componentProps.onShown, {});
+        else this.finishHide(pending.name);
     }
 
     contains = (target: EventTarget | null) =>

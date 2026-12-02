@@ -50,11 +50,13 @@ it('emits cancelable tooltip events and removes the overlay after its exit trans
     fireEvent.click(trigger);
     const overlay = screen.getByRole('tooltip');
     assert.deepEqual(events, ['inserted', 'shown']);
+
     overlay.style.transitionDuration = '1s';
     overlay.style.transitionDelay = '0s';
     fireEvent.click(trigger);
     assert.equal(overlay.isConnected, true);
     assert.deepEqual(events, ['inserted', 'shown', 'hide']);
+
     fireEvent.transitionEnd(overlay);
     assert.deepEqual(events, ['inserted', 'shown', 'hide', 'hidden']);
 });

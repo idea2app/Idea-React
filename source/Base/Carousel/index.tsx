@@ -122,34 +122,45 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
 
     componentDidUpdate() {
         this.updateStore();
-        const slide = this.store.pendingSlide;
-        if (slide && slide !== this.scheduledSlide && (this.store.fade || !this.store.motion)) {
-            this.scheduledSlide = slide;
-            this.cancelFadeTransition?.();
-            const element = this.track.current?.children.item(slide.to);
-            if (element) {
-                this.cancelFadeTransition = executeAfterTransition(
-                    () => {
-                        if (this.store.pendingSlide === slide) this.store.finishSlide();
-                    },
-                    element,
-                    this.store.fade && getTransitionDurationFromElement(element) > 0
-                );
-            }
-        }
+        this.scheduleSlide();
+        this.restoreControlFocus();
+    }
 
+    private scheduleSlide() {
+        const slide = this.store.pendingSlide;
+
+        if (!slide || slide === this.scheduledSlide || (!this.store.fade && this.store.motion))
+            return;
+
+        this.scheduledSlide = slide;
+        this.cancelFadeTransition?.();
+
+        const element = this.track.current?.children.item(slide.to);
+        if (!element) return;
+
+        this.cancelFadeTransition = executeAfterTransition(
+            () => {
+                if (this.store.pendingSlide === slide) this.store.finishSlide();
+            },
+            element,
+            this.store.fade && getTransitionDurationFromElement(element) > 0
+        );
+    }
+
+    private restoreControlFocus() {
         const focused = document.activeElement;
         if (
-            focused instanceof HTMLButtonElement &&
-            focused.disabled &&
-            this.root.current?.contains(focused)
-        ) {
-            const action = focused.dataset.carouselAction === 'next' ? 'previous' : 'next';
-            this.root.current
-                .querySelector<HTMLButtonElement>(`[data-carousel-action="${action}"]`)
-                ?.focus();
-            if (document.activeElement === focused) focused.blur();
-        }
+            !(focused instanceof HTMLButtonElement) ||
+            !focused.disabled ||
+            !this.root.current?.contains(focused)
+        )
+            return;
+
+        const action = focused.dataset.carouselAction === 'next' ? 'previous' : 'next';
+        this.root.current
+            .querySelector<HTMLButtonElement>(`[data-carousel-action="${action}"]`)
+            ?.focus();
+        if (document.activeElement === focused) focused.blur();
     }
 
     componentWillUnmount() {
@@ -180,9 +191,10 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
         };
     }
 
-    private slideEvent = (type: 'slide' | 'slid', slide: CarouselSlideChange) => {
+    private slideEvent(type: 'slide' | 'slid', slide: CarouselSlideChange) {
         const root = this.root.current;
         const target = this.track.current?.children.item(slide.to);
+
         if (!root || !(target instanceof HTMLElement)) return;
 
         const rtl = getComputedStyle(root).direction === 'rtl';
@@ -199,7 +211,7 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
                 to: slide.to
             }
         );
-    };
+    }
 
     private handleBeforeSlide = (slide: CarouselSlideChange) =>
         !this.slideEvent('slide', slide)?.defaultPrevented;
@@ -292,6 +304,7 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
         if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
 
         event.preventDefault();
+
         const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
 
         if ((event.key === 'ArrowRight') !== rtl) this.store.next(true);

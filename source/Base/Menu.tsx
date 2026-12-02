@@ -164,6 +164,7 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
 
         if (!this.open) {
             position.dispose();
+
             if (this.focusOnClose) {
                 this.focusOnClose = false;
                 trigger.current?.focus();
@@ -220,13 +221,14 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
     setOpen = (open: boolean, focus = false) => {
         if (open) {
             this.syncLayout();
+
             for (const sibling of this.root.current?.parentElement?.children ?? [])
                 if (sibling !== this.root.current && sibling.matches('.submenu.show'))
                     sibling.dispatchEvent(new Event(CLOSE_SUBMENU));
-        } else {
+        } else
             for (const descendant of this.panel.current?.querySelectorAll('.submenu.show') ?? [])
                 descendant.dispatchEvent(new Event(CLOSE_SUBMENU));
-        }
+
         this.focusOnOpen = open && focus;
         this.focusOnClose = !open && focus;
         this.open = open;
@@ -260,6 +262,7 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
         this.componentProps.onMouseEnter?.(event);
 
         this.syncLayout();
+
         if (!event.defaultPrevented && !this.stacked && this.pointerType === 'mouse')
             this.setOpen(true);
     };
@@ -292,6 +295,7 @@ export class MenuSubmenu<T extends ElementType | undefined = 'div'> extends Comp
         if (key === enter && target === this.trigger.current) {
             event.preventDefault();
             event.stopPropagation();
+
             if (this.open) this.focusFirst();
             else this.setOpen(true, true);
         }
@@ -466,28 +470,9 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
         if (container !== this.componentProps.container) this.resolveContainer();
 
         const { trigger, panel, position, componentProps: props } = this;
-        if (this.pendingLifecycle && trigger.current && panel.current) {
-            const pending = this.pendingLifecycle;
-            this.pendingLifecycle = undefined;
-            this.cancelTransition?.();
-            this.cancelTransition = executeAfterTransition(
-                () => {
-                    if (this.open !== pending.open || !this.trigger.current) return;
 
-                    const eventName = pending.open ? 'shown' : 'hidden';
-                    const callback = pending.open
-                        ? this.componentProps.onShown
-                        : this.componentProps.onHidden;
-                    if (!pending.open) this.finishClosing();
-                    dispatchLifecycle(this.trigger.current, `${eventName}.bs.menu`, callback, {
-                        relatedTarget: this.trigger.current,
-                        clickEvent: pending.clickEvent
-                    });
-                },
-                panel.current,
-                getTransitionDurationFromElement(panel.current) > 0
-            );
-        }
+        this.scheduleLifecycle();
+
         if (!this.open && !this.closing) {
             position.dispose();
             this.menuResize?.disconnect();
@@ -520,6 +505,35 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
             this.menuResize.observe(panel.current);
         }
         this.syncMenuLayout();
+    }
+
+    scheduleLifecycle() {
+        const pending = this.pendingLifecycle;
+        const panel = this.panel.current;
+        if (!pending || !this.trigger.current || !panel) return;
+
+        this.pendingLifecycle = undefined;
+        this.cancelTransition?.();
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(pending),
+            panel,
+            getTransitionDurationFromElement(panel) > 0
+        );
+    }
+
+    finishLifecycle({ open, clickEvent }: NonNullable<Menu['pendingLifecycle']>) {
+        const trigger = this.trigger.current;
+
+        if (this.open !== open || !trigger) return;
+
+        const callback = open ? this.componentProps.onShown : this.componentProps.onHidden;
+
+        if (!open) this.finishClosing();
+
+        dispatchLifecycle(trigger, `${open ? 'shown' : 'hidden'}.bs.menu`, callback, {
+            relatedTarget: trigger,
+            clickEvent
+        });
     }
 
     @action
@@ -599,6 +613,7 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
     @action
     setOpen = (open: boolean, clickEvent?: globalThis.MouseEvent) => {
         if (this.open === open) return;
+
         const trigger = this.trigger.current;
         if (!trigger) return;
 
@@ -613,6 +628,7 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
         if (!open)
             for (const submenu of this.panel.current?.querySelectorAll('.submenu.show') ?? [])
                 submenu.dispatchEvent(new Event(CLOSE_SUBMENU));
+
         this.pendingLifecycle = { open, clickEvent };
         this.closing = !open;
         this.open = open;
@@ -627,11 +643,13 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
         if (!this.open || !panel) return;
 
         const constrained = panel.scrollHeight > panel.clientHeight;
+
         if (!panel.querySelector('.submenu.show') || constrained)
             panel.toggleAttribute('data-bs-menu-constrained', constrained);
 
         const { overflowX, overflowY } = getComputedStyle(panel);
         const stacked = [overflowX, overflowY].some(value => value && value !== 'visible');
+
         panel.toggleAttribute('data-bs-menu-stacked', stacked);
     };
 
@@ -704,6 +722,7 @@ export class Menu<T extends ElementType | undefined = 'div'> extends Component<
     handlePortaledTab = (event: KeyboardEvent<HTMLDivElement>) => {
         const panel = this.panel.current;
         const trigger = this.trigger.current;
+
         if (!panel || !trigger) return;
 
         const stops = [

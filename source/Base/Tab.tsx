@@ -110,34 +110,41 @@ export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
         )
             return;
 
-        const pending = this.pendingLifecycle;
-        if (pending) {
-            this.pendingLifecycle = undefined;
-            this.cancelTransition?.();
-            if (pending.previous)
-                dispatchLifecycle(pending.previous, 'hidden.bs.tab', this.componentProps.onHidden, {
-                    relatedTarget: pending.next
-                });
-            const pane = document.getElementById(this.panelId(pending.key));
-            const target = pane ?? pending.next;
-            this.cancelTransition = executeAfterTransition(
-                () => {
-                    if (this.activeKey !== pending.key || !pending.next.isConnected) return;
-
-                    dispatchLifecycle(pending.next, 'shown.bs.tab', this.componentProps.onShown, {
-                        relatedTarget: pending.previous
-                    });
-                },
-                target,
-                this.componentProps.fade !== false && getTransitionDurationFromElement(target) > 0
-            );
-        }
+        this.scheduleLifecycle();
         this.scrollHashTarget();
     }
 
     componentWillUnmount() {
         window.removeEventListener('hashchange', this.handleHash);
         this.cancelTransition?.();
+    }
+
+    scheduleLifecycle() {
+        const pending = this.pendingLifecycle;
+        if (!pending) return;
+
+        this.pendingLifecycle = undefined;
+        this.cancelTransition?.();
+        if (pending.previous)
+            dispatchLifecycle(pending.previous, 'hidden.bs.tab', this.componentProps.onHidden, {
+                relatedTarget: pending.next
+            });
+        const pane = document.getElementById(this.panelId(pending.key));
+        const target = pane ?? pending.next;
+
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(pending),
+            target,
+            this.componentProps.fade !== false && getTransitionDurationFromElement(target) > 0
+        );
+    }
+
+    finishLifecycle({ previous, next, key }: NonNullable<Tabs['pendingLifecycle']>) {
+        if (this.activeKey !== key || !next.isConnected) return;
+
+        dispatchLifecycle(next, 'shown.bs.tab', this.componentProps.onShown, {
+            relatedTarget: previous
+        });
     }
 
     handleHash = () => {

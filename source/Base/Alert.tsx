@@ -50,6 +50,7 @@ export class Alert<T extends ElementType | undefined = 'div'> extends Component<
     componentDidUpdate() {
         if (this.closed && !this.notified) {
             this.notified = true;
+
             if (this.closingElement)
                 dispatchLifecycle(
                     this.closingElement,

@@ -94,7 +94,6 @@ it('cancels controlled changes before rendering and waits for completion events'
             Panel
         </Collapse>
     );
-
     assert.equal(panel.classList.contains('show'), false);
     assert.equal(show.mock.calls[0].arguments[0].target, panel);
 
@@ -108,7 +107,6 @@ it('cancels controlled changes before rendering and waits for completion events'
             Panel
         </Collapse>
     );
-
     assert.equal(panel.classList.contains('show'), true);
     assert.equal(shown.mock.callCount(), 0);
     fireEvent.transitionEnd(panel);
@@ -157,6 +155,7 @@ it('does not notify a canceled uncontrolled change or complete an interrupted tr
 
     assert.equal(shown.mock.callCount(), 0);
     assert.equal(hidden.mock.callCount(), 1);
+
     fireEvent.click(toggle);
     unmount();
     fireEvent.transitionEnd(panel);
@@ -209,7 +208,6 @@ it('opens an opted-in hash target and supports instant transitions', () => {
             Hash panel
         </Collapse>
     );
-
     assert.equal(screen.getByText('Hash panel').className, 'collapse collapse-instant show');
     assert.equal(changed.mock.callCount(), 1);
 
@@ -233,13 +231,13 @@ it('does not open a collapse from a hash unless it opts in', () => {
 it('waits for the transition before scrolling and cancels stale hash targets', t => {
     t.mock.timers.enable({ apis: ['setTimeout'] });
     const scroll = t.mock.method(HTMLElement.prototype, 'scrollIntoView', () => undefined);
+
     window.history.replaceState(null, '', '#animated-collapse');
     render(
         <Collapse id="animated-collapse" style={{ transitionDuration: '0.1s' }} hash>
             Animated panel
         </Collapse>
     );
-
     assert.equal(scroll.mock.callCount(), 0);
 
     window.history.replaceState(null, '', '#other');
