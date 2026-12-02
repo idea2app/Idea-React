@@ -106,3 +106,30 @@ it('sets row columns from xs and breakpoint props', () => {
         'row row-cols-1 sm:row-cols-2 md:row-cols-auto g-4'
     );
 });
+
+it('preserves gutter utilities and spans on nested rows', () => {
+    const { container } = render(
+        <Row className="gx-4 gy-3 md:g-0">
+            <Col xs={8}>
+                <Row className="g-3">
+                    <Col xs={6} />
+                    <Col xs={6} />
+                </Row>
+            </Col>
+            <Col xs={4} />
+        </Row>
+    );
+    const outer = container.firstElementChild;
+    const inner = outer?.firstElementChild?.firstElementChild;
+
+    assert.equal(outer?.className, 'row gx-4 gy-3 md:g-0');
+    assert.deepEqual(
+        [...outer!.children].map(column => column.className),
+        ['col-8', 'col-4']
+    );
+    assert.equal(inner?.className, 'row g-3');
+    assert.deepEqual(
+        [...inner!.children].map(column => column.className),
+        ['col-6', 'col-6']
+    );
+});

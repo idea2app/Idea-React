@@ -13,11 +13,13 @@ import {
     isValidElement,
     KeyboardEvent,
     MouseEvent,
+    PropsWithChildren,
     ReactElement,
     ReactNode
 } from 'react';
 
 import { Icon } from '../../Extension/Icon';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
 import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { Menu, MenuProps } from '../Menu';
 import { Nav, NavProps } from '../Nav';
@@ -31,11 +33,13 @@ interface OverflowChildProps {
     tabIndex?: number;
 }
 
+export type NavOverflowEvent = Event & { overflowCount: number; visibleCount: number };
+
 export interface NavOverflowProps
     extends
         Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'children'>,
+        Required<PropsWithChildren>,
         Pick<NavProps, 'variant' | 'fill' | 'justified'> {
-    children: ReactNode;
     collapseBelow?: number | string;
     id: string;
     iconPlacement?: 'start' | 'end';
@@ -45,6 +49,8 @@ export interface NavOverflowProps
     moreIcon?: ReactNode;
     moreText?: string | false;
     onOverflowChange?: (overflowCount: number, visibleCount: number) => unknown;
+    onUpdate?: LifecycleCallback;
+    onOverflow?: LifecycleCallback<NavOverflowEvent>;
     threshold?: number;
 }
 
@@ -130,7 +136,10 @@ export class NavOverflow<T extends ElementType | undefined = 'div'> extends Comp
             for (let index = visible.length - 1; index >= 0; index--)
                 if (!keep[index]) visible.splice(index, 1);
         } else if (containerWidth > 0 && allWidth > containerWidth)
-            while (visibleWidth + toggleWidth > containerWidth && visible.length > minimum) {
+            while (
+                visibleWidth + toggleWidth + (visible.length ? gap : 0) > containerWidth &&
+                visible.length > minimum
+            ) {
                 const index = visible.findLast(candidate => !keep[candidate]);
                 if (index === undefined) break;
 
@@ -148,6 +157,12 @@ export class NavOverflow<T extends ElementType | undefined = 'div'> extends Comp
 
         if (!this.store.initialized || changed) this.store.setOverflowIndices(overflowIndices);
         if (changed) this.componentProps.onOverflowChange?.(overflowIndices.length, visible.length);
+        if (overflowIndices.length)
+            dispatchLifecycle(root, 'overflow.bs.navoverflow', this.componentProps.onOverflow, {
+                overflowCount: overflowIndices.length,
+                visibleCount: visible.length
+            });
+        dispatchLifecycle(root, 'update.bs.navoverflow', this.componentProps.onUpdate, {});
     };
 
     private getCollapseBelow = () => {
@@ -157,6 +172,7 @@ export class NavOverflow<T extends ElementType | undefined = 'div'> extends Comp
         const value = getComputedStyle(this.root.current as HTMLElement).getPropertyValue(
             `--bs-breakpoint-${collapseBelow}`
         );
+
         return Number.parseFloat(value) || 0;
     };
 
@@ -205,6 +221,7 @@ export class NavOverflow<T extends ElementType | undefined = 'div'> extends Comp
                 return cloneElement(child as ReactElement<MenuProps>, {
                     className: classNames(child.props.className, 'nav-overflow-submenu')
                 });
+
             return cloneElement(child as ReactElement<OverflowChildProps>, {
                 className: classNames(child.props.className, 'menu-item'),
                 role: 'menuitem'
@@ -238,6 +255,8 @@ export class NavOverflow<T extends ElementType | undefined = 'div'> extends Comp
             onClick: _onClick,
             onKeyDown: _onKeyDown,
             onOverflowChange: _onOverflowChange,
+            onUpdate: _onUpdate,
+            onOverflow: _onOverflow,
             threshold: _threshold,
             'aria-label': ariaLabel,
             variant,

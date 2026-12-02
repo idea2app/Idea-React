@@ -1,5 +1,10 @@
 'use client';
 
+import { getHashTarget } from 'bootstrap/js/src/util/hash-target.js';
+import {
+    executeAfterTransition,
+    getTransitionDurationFromElement
+} from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -12,26 +17,14 @@ import {
     ElementType,
     isValidElement,
     KeyboardEvent,
-    MouseEvent,
-    ReactNode
+    MouseEvent
 } from 'react';
 
-import { AsProps, polymorphic, PolymorphicClassProps } from '../Helper/Polymorphic';
-import { ListGroup, ListGroupItem } from './ListGroup';
-import { Nav, NavLink, NavProps } from './Nav';
-
-export interface TabProps extends ComponentPropsWithRef<'div'> {
-    eventKey: string;
-    label: ReactNode;
-    disabled?: boolean;
-}
-
-export const Tab = polymorphic<TabProps>(
-    ({ as: Root = 'div', eventKey: _eventKey, label: _label, disabled: _disabled, ...props }) => (
-        <Root {...props} />
-    )
-);
-Tab.displayName = 'Tab';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
+import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { ListGroup, ListGroupItem } from '../ListGroup';
+import { Nav, NavLink, NavProps } from '../Nav';
+import { TabProps } from './static';
 
 export interface TabsProps
     extends
@@ -42,9 +35,15 @@ export interface TabsProps
     fade?: boolean;
     id: string;
     onChange?: (key: string) => unknown;
+    onHide?: LifecycleCallback<TabLifecycleEvent>;
+    onHidden?: LifecycleCallback<TabLifecycleEvent>;
+    onShow?: LifecycleCallback<TabLifecycleEvent>;
+    onShown?: LifecycleCallback<TabLifecycleEvent>;
     orientation?: 'horizontal' | 'vertical';
     variant?: 'tabs' | 'pills' | 'underline' | 'list-group';
 }
+
+export type TabLifecycleEvent = Event & { relatedTarget: HTMLElement | null };
 
 @observer
 export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
@@ -75,15 +74,101 @@ export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
     }
 
     root = createRef<HTMLDivElement>();
+    pendingHash?: string;
+    pendingLifecycle?: { previous: HTMLElement | null; next: HTMLElement; key: string };
+    cancelTransition?: () => void;
+
+    componentDidMount() {
+        window.addEventListener('hashchange', this.handleHash);
+        this.handleHash();
+    }
+
+    componentDidUpdate(previous: TabsProps) {
+        if (
+            previous.activeKey !== this.componentProps.activeKey &&
+            this.componentProps.activeKey !== undefined &&
+            this.applySelection(this.componentProps.activeKey)
+        )
+            return;
+
+        this.scheduleLifecycle();
+        this.scrollHashTarget();
+    }
+
+    componentWillUnmount() {
+        window.removeEventListener('hashchange', this.handleHash);
+        this.cancelTransition?.();
+    }
+
+    scheduleLifecycle() {
+        const pending = this.pendingLifecycle;
+        if (!pending) return;
+
+        this.pendingLifecycle = undefined;
+        this.cancelTransition?.();
+        if (pending.previous)
+            dispatchLifecycle(pending.previous, 'hidden.bs.tab', this.componentProps.onHidden, {
+                relatedTarget: pending.next
+            });
+        const pane = document.getElementById(this.panelId(pending.key));
+        const target = pane ?? pending.next;
+
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(pending),
+            target,
+            this.componentProps.fade !== false && getTransitionDurationFromElement(target) > 0
+        );
+    }
+
+    finishLifecycle({ previous, next, key }: NonNullable<Tabs['pendingLifecycle']>) {
+        if (this.activeKey !== key || !next.isConnected) return;
+
+        dispatchLifecycle(next, 'shown.bs.tab', this.componentProps.onShown, {
+            relatedTarget: previous
+        });
+    }
+
+    handleHash = () => {
+        const target = getHashTarget();
+        const tab = this.tabs.find(
+            ({ props }) =>
+                props.hash &&
+                !props.disabled &&
+                target?.id === this.panelId(props.eventKey) &&
+                this.root.current?.contains(target)
+        );
+        this.pendingHash = tab?.props.eventKey;
+        if (!this.pendingHash) return;
+
+        if (this.pendingHash !== this.activeKey) this.activate(this.pendingHash);
+        this.scrollHashTarget();
+    };
+
+    scrollHashTarget = () => {
+        const { pendingHash } = this;
+        const target = getHashTarget();
+        if (
+            !pendingHash ||
+            pendingHash !== this.activeKey ||
+            target?.id !== this.panelId(pendingHash) ||
+            target.hidden ||
+            !this.root.current?.contains(target)
+        )
+            return;
+
+        this.pendingHash = undefined;
+        target.scrollIntoView();
+    };
 
     @observable accessor selectedKey =
-        this.componentProps.defaultActiveKey ??
+        this.componentProps.activeKey ??
+            this.componentProps.defaultActiveKey ??
             this.tabs.find(({ props }) => !props.disabled)?.props.eventKey ??
             this.tabs[0]?.props.eventKey ??
             '';
 
     get activeKey() {
-        const key = this.componentProps.activeKey ?? this.selectedKey;
+        const key = this.selectedKey;
 
         return this.tabs.some(({ props }) => props.eventKey === key && !props.disabled)
             ? key
@@ -150,9 +235,37 @@ export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
 
     @action
     activate = (key: string) => {
-        this.componentProps.onChange?.(key);
+        if (key === this.activeKey) return;
 
-        if (this.componentProps.activeKey === undefined) this.selectedKey = key;
+        if (this.componentProps.activeKey === undefined && !this.applySelection(key)) return;
+        this.componentProps.onChange?.(key);
+    };
+
+    @action
+    applySelection = (key: string) => {
+        if (
+            key === this.activeKey ||
+            !this.tabs.some(({ props }) => props.eventKey === key && !props.disabled)
+        )
+            return false;
+        const next = document.getElementById(this.tabId(key));
+        if (!next || !this.root.current?.contains(next)) return false;
+
+        const previous = document.getElementById(this.tabId(this.activeKey));
+        const hide = previous
+            ? dispatchLifecycle(previous, 'hide.bs.tab', this.componentProps.onHide, {
+                  relatedTarget: next
+              })
+            : undefined;
+        const show = dispatchLifecycle(next, 'show.bs.tab', this.componentProps.onShow, {
+            relatedTarget: previous
+        });
+        if (hide?.defaultPrevented || show.defaultPrevented) return false;
+
+        this.pendingLifecycle = { previous, next, key };
+        this.selectedKey = key;
+
+        return true;
     };
 
     tabId = (key: string) => `${this.componentProps.id}-tab-${encodeURIComponent(key)}`;
@@ -243,6 +356,10 @@ export class Tabs<T extends ElementType | undefined = 'div'> extends Component<
             defaultActiveKey: _defaultActiveKey,
             fade: _fade,
             onChange: _onChange,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
             onClick: _onClick,
             onKeyDown: _onKeyDown,
             id: _id,

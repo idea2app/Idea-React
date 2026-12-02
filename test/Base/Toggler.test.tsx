@@ -72,6 +72,39 @@ it('honors canceled clicks and canceled per-target toggle events', () => {
     assert.equal(button.classList.contains('active'), false);
 });
 
+it('emits cancelable lifecycle events on the trigger for multiple targets', () => {
+    const before = mock.fn((event: Event) => event.preventDefault());
+    const after = mock.fn();
+    const { container, rerender } = render(
+        <>
+            <Toggler target=".target" value="active" onToggleEvent={before} onToggledEvent={after}>
+                Toggle
+            </Toggler>
+            <div className="target" />
+        </>
+    );
+    const trigger = screen.getByRole('button');
+    const target = container.querySelector('.target')!;
+    fireEvent.click(trigger);
+
+    assert.equal(before.mock.calls[0].arguments[0].target, trigger);
+    assert.equal(target.classList.contains('active'), false);
+    assert.equal(after.mock.callCount(), 0);
+
+    rerender(
+        <>
+            <Toggler target=".target" value="active" onToggledEvent={after}>
+                Toggle
+            </Toggler>
+            <div className="target" />
+        </>
+    );
+    fireEvent.click(trigger);
+
+    assert.equal(target.classList.contains('active'), true);
+    assert.equal(after.mock.calls[0].arguments[0].target, trigger);
+});
+
 it('supports keyboard-accessible non-button surfaces and disabled interaction', () => {
     const onClick = mock.fn();
     const { rerender } = render(

@@ -1,13 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
 import { Chip, ChipDismiss, ChipIcon, ChipImage } from '../../../../source/Form/Chip';
-import {
-    ChipInput,
-    ChipInputLabel,
-    FormField,
-    FormGhost,
-    FormLabel,
-    FormText
-} from '../../../../source/Form';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
@@ -26,7 +17,6 @@ Chips represent entities and can group or select values in forms and other inter
 - Chips can have icons, avatars, and dismiss buttons.
 - Chips can be themed, individually or as a group on the parent container. By default, chips use the `subtle` and `text` theme tokens, while active state uses the `bg` and `contrast` tokens.
 - Native button chips can use the button's disabled state.
-- `ChipInput` supports keyboard navigation and selection, and gives its chips focus automatically.
 
 See examples of all of this in action below.
 
@@ -45,6 +35,21 @@ Use `Chip` for each chip. It renders a `span` by default; set `as="button"` when
         </Chip>
         <Chip>
             Dismissible <ChipDismiss aria-label="Remove" />
+        </Chip>
+    </div>
+</CodeExample>
+
+### Interactive chips
+
+Use a button for an action or a link for navigation. Interactive chips have hover and keyboard focus feedback.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-2">
+        <Chip as="button" theme="success">
+            Action chip
+        </Chip>
+        <Chip as="a" href="#chip-input" theme="danger">
+            Link chip
         </Chip>
     </div>
 </CodeExample>
@@ -88,148 +93,7 @@ Set `active` to make chips use the solid appearance (bg/contrast). This is usefu
 
 ## Chip input
 
-Wrap `Chip` components and a [`FormGhost`][3] input in `ChipInput` to create a tag input field. The component enables JavaScript behavior automatically. Chips are grayscale by default, with primary blue for active states, but you can apply any theme color to the container so that chips within inherit the color of your choosing.
-
-Type into the input below and press <kbd>Enter</kbd> or <kbd>,</kbd> to add new chips. Use the <kbd>Backspace</kbd> or <kbd>Delete</kbd> keys to remove chips. See the [Keyboard behavior][4] section for more details.
-
-<CodeExample>
-    <ChipInput>
-        <ChipInputLabel htmlFor="skillsInput">Skills:</ChipInputLabel>
-        <Chip> JavaScript </Chip>
-        <Chip> TypeScript </Chip>
-        <FormGhost type="text" id="skillsInput" placeholder="Add more…" />
-    </ChipInput>
-</CodeExample>
-
-### Theme variants
-
-Set `theme` on `ChipInput` to apply a theme color to all chips within.
-
-<CodeExample>
-    <Stack gap={3}>
-        <ChipInput theme="primary">
-            <Chip>Approved</Chip>
-            <Chip>Verified</Chip>
-            <FormGhost type="text" placeholder="Add status..." />
-        </ChipInput>
-        <ChipInput theme="danger">
-            <Chip>Bug</Chip>
-            <Chip>Critical</Chip>
-            <FormGhost type="text" placeholder="Add issue" />
-        </ChipInput>
-    </Stack>
-</CodeExample>
-
-You can also individually apply a theme color to a chip with the chip’s `theme` prop.
-
-<CodeExample>
-    <ChipInput theme="primary">
-        <Chip theme="warning">Bug</Chip>
-        <Chip theme="danger">Critical</Chip>
-        <FormGhost type="text" placeholder="Add issue" />
-    </ChipInput>
-</CodeExample>
-
-### Empty state
-
-Start with just the ghost input—chips are created as users type.
-
-<CodeExample>
-    <ChipInput theme="primary">
-        <FormGhost type="text" placeholder="Type and press Enter" />
-    </ChipInput>
-</CodeExample>
-
-### With label
-
-Use a form label for better accessibility.
-
-<CodeExample>
-    <FormField>
-        <FormLabel htmlFor="skillsInputLabel">Skills</FormLabel>
-        <ChipInput theme="primary">
-            <Chip>
-                React <ChipDismiss aria-label="Remove" />
-            </Chip>
-            <FormGhost type="text" id="skillsInputLabel" placeholder="Add skill..." />
-        </ChipInput>
-        <FormText>Press Enter or comma to add a skill.</FormText>
-    </FormField>
-</CodeExample>
-
-### Disabled
-
-Disable the ghost input to prevent adding new chips, and disable the dismiss buttons on existing chips. Existing chips become non-interactive.
-
-<CodeExample>
-    <ChipInput theme="primary">
-        <Chip>
-            Read only <ChipDismiss aria-label="Remove" disabled />
-        </Chip>
-        <FormGhost type="text" placeholder="Disabled..." disabled />
-    </ChipInput>
-</CodeExample>
-
-## Usage
-
-`ChipInput` initializes and disposes the plugin automatically. Pass options as props, and use `onValuesChange` to receive the current values.
-
-### Options
-
-Pass options directly as `ChipInput` props:
-
-| Name              | Type           | Default | Description                                                                 |
-| ----------------- | -------------- | ------- | --------------------------------------------------------------------------- |
-| `separator`       | string \| null | `','`   | Character that triggers chip creation when typed. Set to `null` to disable. |
-| `allowDuplicates` | boolean        | `false` | Allow duplicate chip values.                                                |
-| `maxChips`        | number \| null | `null`  | Maximum number of chips allowed. `null` for unlimited.                      |
-| `placeholder`     | string         | `''`    | [Placeholder][5] text for dynamically created inputs.                       |
-| `dismissible`     | boolean        | `true`  | Add dismiss buttons to created chips.                                       |
-| `createOnBlur`    | boolean        | `true`  | Create chip from input value when the input loses focus.                    |
-
-<h2 id="keyboard-behavior">Keyboard behavior</h2>
-
-Chip inputs support Mail.app-style keyboard navigation with chip selection.
-
-### When input is focused
-
-| Key                    | Action                                                                                   |
-| ---------------------- | ---------------------------------------------------------------------------------------- |
-| `Enter`                | Create chip from current input value                                                     |
-| `,` (or separator)     | Create chip from current input value                                                     |
-| `Backspace` / `Delete` | When input is empty, select and focus last chip (first press); pressing again deletes it |
-| `←`                    | When cursor is at start, move focus to last chip                                         |
-| `Shift+←`              | Select last chip and extend selection                                                    |
-| `Escape`               | Clear selection, clear input, and blur                                                   |
-
-### When a chip is focused
-
-| Key                    | Action                                                             |
-| ---------------------- | ------------------------------------------------------------------ |
-| `Backspace` / `Delete` | Remove selected chips, then select and focus the next closest chip |
-| `←`                    | Move to previous chip                                              |
-| `→`                    | Move to next chip (or input if at end)                             |
-| `Shift+←` / `Shift+→`  | Extend selection in that direction                                 |
-| `Home`                 | Move to first chip                                                 |
-| `End`                  | Move to input                                                      |
-| `Cmd/Ctrl+A`           | Select all chips                                                   |
-| `Escape`               | Clear selection and focus input                                    |
-
-### Mouse selection
-
-| Action           | Effect                                   |
-| ---------------- | ---------------------------------------- |
-| Click chip       | Select chip (deselects others)           |
-| `Cmd/Ctrl+Click` | Toggle chip in selection                 |
-| `Shift+Click`    | Range select from anchor to clicked chip |
-
-## Accessibility
-
-- Associate `ChipInputLabel` with the chip input to provide an accessible name
-- Chips are focusable and support full keyboard navigation
-- Each `ChipDismiss` button has `aria-label="Remove"`
-- Selected chips have the `.active` class for visual indication
-- Chips are announced as they are added or removed
+Editable chip fields are now part of [Combobox][3]. Use `multiple` and `allowCustom` for free-entry chips, and `defaultValue` or `value` for initial selections.
 
 ## CSS
 
@@ -255,28 +119,8 @@ Chip inputs support Mail.app-style keyboard navigation with chip selection.
 }
 ```
 
-### Chip input variables
-
-These variables are scoped to the `ChipInput` container.
-
-```css
-.example {
-    --bs-chip-input-padding-y: 0.75rem;
-    --bs-chip-input-padding-x: 0.75rem;
-    --bs-chip-input-gap: 0.375rem;
-    --bs-chip-input-ghost-min-width: 5rem;
-    --bs-control-fg: var(--bs-btn-input-fg);
-    --bs-control-bg: var(--bs-btn-input-bg);
-    --bs-control-border-width: var(--bs-border-width);
-    --bs-control-border-color: var(--bs-border-color);
-    --bs-control-border-radius: var(--bs-radius-5);
-}
-```
-
 </DocumentLayout>
 
 [1]: ../../components/badge/
 [2]: ../../extensions/icon/
-[3]: ../form-adorn/
-[4]: #keyboard-behavior
-[5]: ../../components/placeholder/
+[3]: ../combobox/

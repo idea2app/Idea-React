@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { it } from 'node:test';
+import { it, mock } from 'node:test';
 
 import { fireEvent, render, screen } from '@testing-library/react';
 import { renderToStaticMarkup } from 'react-dom/server';
@@ -18,6 +18,37 @@ it('renders safely during server-side rendering', () => {
     assert.match(markup, /href="\/home"/);
     assert.match(markup, /nav-overflow-item flex-shrink-0 position-absolute invisible/);
     assert.doesNotMatch(markup, /nav-overflow-initialized/);
+});
+
+it('reports every recalculation and overflow counts even when the result is unchanged', () => {
+    const onUpdate = mock.fn();
+    const onOverflow = mock.fn();
+    const { container } = render(
+        <NavOverflow id="event-links" onUpdate={onUpdate} onOverflow={onOverflow}>
+            <NavLink href="/one">One</NavLink>
+            <NavLink href="/two">Two</NavLink>
+        </NavOverflow>
+    );
+    const root = container.firstElementChild as HTMLElement;
+    const links = [...root.querySelectorAll<HTMLElement>('.nav > a')];
+    const toggle = root.querySelector<HTMLElement>('[data-overflow-toggle]')!;
+
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 100 });
+    for (const link of links)
+        Object.defineProperty(link, 'offsetWidth', { configurable: true, value: 70 });
+    Object.defineProperty(toggle, 'offsetWidth', { configurable: true, value: 50 });
+
+    fireEvent(window, new Event('resize'));
+    const previousUpdates = onUpdate.mock.callCount();
+    const previousOverflow = onOverflow.mock.callCount();
+    fireEvent(window, new Event('resize'));
+
+    assert.equal(onUpdate.mock.callCount(), previousUpdates + 1);
+    assert.equal(onOverflow.mock.callCount(), previousOverflow + 1);
+    const [event] = onOverflow.mock.calls.at(-1)!.arguments;
+    assert.equal(event.target, root);
+    assert.equal(event.overflowCount, 2);
+    assert.equal(event.visibleCount, 0);
 });
 
 it('reveals initialized navigation and does not reserve a toggle when every link fits', () => {
@@ -49,6 +80,39 @@ it('reveals initialized navigation and does not reserve a toggle when every link
     );
     assert.ok(toggle.parentElement?.classList.contains('position-absolute'));
     assert.ok(toggle.parentElement?.classList.contains('invisible'));
+});
+
+it('accounts for the gap before the overflow toggle only when it is needed', () => {
+    const { container } = render(
+        <NavOverflow id="gap-links">
+            <NavLink href="/one">One</NavLink>
+            <NavLink href="/two">Two</NavLink>
+            <NavLink href="/three">Three</NavLink>
+        </NavOverflow>
+    );
+    const root = container.firstElementChild as HTMLElement;
+    const navigation = screen.getByRole('navigation');
+    const links = [...navigation.querySelectorAll<HTMLAnchorElement>(':scope > a')];
+    const toggle = root.querySelector<HTMLButtonElement>('[data-overflow-toggle]')!;
+    navigation.style.columnGap = '10px';
+    Object.defineProperty(root, 'clientWidth', { configurable: true, writable: true, value: 230 });
+    for (const link of links)
+        Object.defineProperty(link, 'offsetWidth', { configurable: true, value: 70 });
+    Object.defineProperty(toggle, 'offsetWidth', { configurable: true, value: 50 });
+
+    fireEvent(window, new Event('resize'));
+
+    assert.equal(links.filter(link => link.hasAttribute('aria-hidden')).length, 0);
+
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 210 });
+    fireEvent(window, new Event('resize'));
+
+    assert.equal(links.filter(link => link.hasAttribute('aria-hidden')).length, 1);
+
+    Object.defineProperty(root, 'clientWidth', { configurable: true, value: 205 });
+    fireEvent(window, new Event('resize'));
+
+    assert.equal(links.filter(link => link.hasAttribute('aria-hidden')).length, 2);
 });
 
 it('moves overflowing navigation links into an accessible menu and restores focus on Escape', () => {

@@ -13,76 +13,20 @@ import {
     ElementType,
     isValidElement,
     MouseEvent,
+    PropsWithChildren,
     ReactElement,
     ReactNode
 } from 'react';
 
-import { Menu, MenuHeader, MenuItemContent, MenuItemDescription } from '../Base/Menu';
-import { Icon } from '../Extension/Icon';
-import { AsProps, polymorphic, PolymorphicClassProps } from '../Helper/Polymorphic';
-import { FormValidationProps } from './Primitives';
+import { Menu, MenuLifecycleEvent } from '../../Base/Menu';
+import { Icon } from '../../Extension/Icon';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
+import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { FormValidationProps } from '../Primitives';
+import { ComboboxChangeEvent, ComboboxItemEvent } from './editor';
+import { ComboboxGroup, ComboboxOption, ComboboxOptionProps, optionText } from './static';
 
-export interface ComboboxOptionProps extends ComponentPropsWithRef<'button'> {
-    value: string;
-    description?: ReactNode;
-    icon?: string;
-    checkedIcon?: boolean;
-    searchText?: string;
-}
-
-export const ComboboxOption = polymorphic<ComboboxOptionProps>(
-    ({
-        as: Root = 'button',
-        className,
-        value,
-        children,
-        description,
-        icon,
-        checkedIcon,
-        searchText,
-        ...props
-    }) => (
-        <Root
-            {...props}
-            type="button"
-            role="option"
-            aria-selected={props['aria-selected'] ?? false}
-            className={classNames('menu-item', className)}
-            data-bs-value={value}
-            data-search-text={searchText}
-            data-label={optionText(children)}
-            data-option-hidden={props.hidden || undefined}
-        >
-            {icon && <Icon name={icon} className="menu-item-icon" />}
-            {description ? (
-                <MenuItemContent>
-                    {children}
-                    <MenuItemDescription>{description}</MenuItemDescription>
-                </MenuItemContent>
-            ) : (
-                children
-            )}
-            {checkedIcon && <Icon name="check-lg" className="menu-item-check" />}
-        </Root>
-    )
-);
-ComboboxOption.displayName = 'ComboboxOption';
-
-export interface ComboboxGroupProps extends ComponentPropsWithRef<'div'> {
-    label: ReactNode;
-}
-
-export const ComboboxGroup = polymorphic<ComboboxGroupProps>(
-    ({ as: Root = 'div', label, children, ...props }) => (
-        <Root {...props} role="group" aria-label={typeof label === 'string' ? label : undefined}>
-            <MenuHeader>{label}</MenuHeader>
-            {children}
-        </Root>
-    )
-);
-ComboboxGroup.displayName = 'ComboboxGroup';
-
-export interface ComboboxProps
+export interface ButtonComboboxProps
     extends Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'defaultValue'>, FormValidationProps {
     name: string;
     value?: string | string[];
@@ -96,38 +40,35 @@ export interface ComboboxProps
     searchNormalize?: boolean;
     searchPlaceholder?: string;
     noResultsText?: string;
-    onChange?: (value: string | string[]) => unknown;
+    onChange?: (value: string | string[], event: ComboboxChangeEvent) => unknown;
+    onAdd?: LifecycleCallback<ComboboxItemEvent>;
+    onRemove?: LifecycleCallback<ComboboxItemEvent>;
+    onShow?: LifecycleCallback;
+    onShown?: LifecycleCallback;
+    onHide?: LifecycleCallback;
+    onHidden?: LifecycleCallback;
 }
-
-const optionText = (content: ReactNode): string =>
-    Children.toArray(content)
-        .map(child =>
-            isValidElement<{ children?: ReactNode }>(child)
-                ? optionText(child.props.children)
-                : String(child)
-        )
-        .join(' ');
 
 const collectOptions = (children: ReactNode): ReactElement<ComboboxOptionProps>[] =>
     Children.toArray(children).flatMap(child =>
         isValidElement<ComboboxOptionProps>(child) && child.type === ComboboxOption
             ? [child]
-            : isValidElement<{ children?: ReactNode }>(child)
+            : isValidElement<PropsWithChildren>(child)
               ? collectOptions(child.props.children)
               : []
     );
 
 @observer
-export class Combobox<T extends ElementType | undefined = 'div'> extends Component<
-    PolymorphicClassProps<T, ComboboxProps>
+export class ButtonCombobox<T extends ElementType | undefined = 'div'> extends Component<
+    PolymorphicClassProps<T, ButtonComboboxProps>
 > {
-    declare readonly props: PolymorphicClassProps<T, ComboboxProps>;
+    declare readonly props: PolymorphicClassProps<T, ButtonComboboxProps>;
 
-    protected get componentProps(): Readonly<ComboboxProps & AsProps> {
+    protected get componentProps(): Readonly<ButtonComboboxProps & AsProps> {
         return this.props;
     }
 
-    static displayName = 'Combobox';
+    static displayName = 'ButtonCombobox';
 
     @observable accessor query = '';
     @observable accessor current =
@@ -136,6 +77,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     @observable accessor selectedLabel = '';
 
     private menu = createRef<Menu>();
+    private root = createRef<HTMLDivElement>();
     private optionObserver?: MutationObserver;
 
     get values() {
@@ -219,9 +161,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     private handleSearch = ({ currentTarget: { value } }: ChangeEvent<HTMLInputElement>) =>
         (this.query = value);
 
-    private handleClick = (event: MouseEvent<HTMLDivElement>) => {
-        this.componentProps.onClick?.(event);
-
+    private handleOptionSelect = (event: MouseEvent<HTMLDivElement>) => {
         const { target, defaultPrevented } = event;
         if (defaultPrevented || this.componentProps.disabled || !(target instanceof Element))
             return;
@@ -230,14 +170,47 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         if (!option || option.disabled || option.getAttribute('aria-disabled') === 'true') return;
 
         const next = option.dataset.bsValue ?? '';
+        const type = this.componentProps.multiple && this.values.includes(next) ? 'remove' : 'add';
+        const root = this.root.current;
+        if (!root) return;
+
+        const before = dispatchLifecycle(
+            root,
+            `${type}.bs.combobox`,
+            this.componentProps[type === 'add' ? 'onAdd' : 'onRemove'],
+            { value: next, item: option }
+        );
+        if (before.defaultPrevented) return event.preventDefault();
+
         const value = this.componentProps.multiple
             ? this.values.includes(next)
                 ? this.values.filter(item => item !== next)
                 : [...this.values, next]
             : next;
-        this.componentProps.onChange?.(value);
-
         if (this.componentProps.value === undefined) this.setCurrent(value);
+
+        const change = dispatchLifecycle(root, 'change.bs.combobox', undefined, {
+            value,
+            item: option
+        });
+        this.componentProps.onChange?.(value, change);
+    };
+
+    private handleMenuLifecycle = (event: MenuLifecycleEvent) => {
+        const root = this.root.current;
+        if (!root) return;
+
+        const [type] = event.type.split('.');
+        const callback =
+            type === 'show'
+                ? this.componentProps.onShow
+                : type === 'shown'
+                  ? this.componentProps.onShown
+                  : type === 'hide'
+                    ? this.componentProps.onHide
+                    : this.componentProps.onHidden;
+        const forwarded = dispatchLifecycle(root, `${type}.bs.combobox`, callback, {});
+        if (forwarded.defaultPrevented) event.preventDefault();
     };
 
     private normalize = (value: string) => {
@@ -254,7 +227,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         );
 
     private renderChild = (child: ReactNode): ReactNode => {
-        if (!isValidElement<{ children?: ReactNode }>(child)) return child;
+        if (!isValidElement<PropsWithChildren>(child)) return child;
 
         if (child.type === ComboboxOption) {
             const option = child as ReactElement<ComboboxOptionProps>;
@@ -299,7 +272,13 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             disabled,
             multiple,
             onChange: _onChange,
-            onClick: _onClick,
+            onAdd: _onAdd,
+            onRemove: _onRemove,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
+            onClick,
             menuClassName,
             children,
             controlSize,
@@ -320,7 +299,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         const noResults = this.visibleOptionCount === 0;
 
         return (
-            <Root {...props} className={classNames('combobox', className)}>
+            <Root {...props} ref={this.root} className={classNames('combobox', className)}>
                 <Menu
                     ref={this.menu}
                     className="w-100"
@@ -357,7 +336,12 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
                     }}
                     autoClose={!multiple}
                     menuClassName={classNames(menuClassName, 'combobox-menu')}
-                    onClick={this.handleClick}
+                    onClick={onClick}
+                    onItemSelect={this.handleOptionSelect}
+                    onShow={this.handleMenuLifecycle}
+                    onShown={this.handleMenuLifecycle}
+                    onHide={this.handleMenuLifecycle}
+                    onHidden={this.handleMenuLifecycle}
                 >
                     {search && (
                         <div className="combobox-search">

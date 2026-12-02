@@ -1,5 +1,6 @@
 'use client';
 
+import Swipe from 'bootstrap/js/src/util/swipe.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -42,7 +43,7 @@ DrawerFooter.displayName = 'DrawerFooter';
 
 export interface DrawerProps extends Omit<
     DialogProps,
-    'dialog' | 'onClose' | 'title' | 'animation' | 'fullscreen'
+    'dialog' | 'onClose' | 'title' | 'animation' | 'fullscreen' | 'lifecycleName' | 'onDialogCancel'
 > {
     title?: ReactNode;
     placement?: DrawerPlacement;
@@ -79,11 +80,20 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
     @observable accessor expanded = false;
 
     dialog = createRef<Dialog<ElementType>>();
+    header = createRef<HTMLDivElement>();
     media?: MediaQueryList;
+    swipe?: Swipe;
     dismissed = false;
+    pendingBreakpoint = false;
 
     componentDidMount() {
         this.observeBreakpoint();
+        this.swipe = new Swipe(this.header.current, {
+            leftCallback: () => this.handleSwipe('left'),
+            rightCallback: () => this.handleSwipe('right'),
+            upCallback: () => this.handleSwipe('up'),
+            downCallback: () => this.handleSwipe('down')
+        });
     }
 
     componentDidUpdate({ responsive, open }: DrawerProps) {
@@ -94,6 +104,7 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
 
     componentWillUnmount() {
         this.media?.removeEventListener('change', this.handleBreakpoint);
+        this.swipe?.dispose();
     }
 
     observeBreakpoint = () => {
@@ -108,16 +119,52 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
     };
 
     @action
-    handleBreakpoint = () => (this.expanded = this.media?.matches ?? false);
+    handleBreakpoint = () => {
+        const expanded = this.media?.matches ?? false;
+        const dialog = this.dialog.current;
 
-    handleDismiss = () => {
-        this.componentProps.onDismiss?.();
+        if (expanded && !this.expanded && dialog?.open) {
+            this.pendingBreakpoint = true;
+            if (!dialog.close()) this.pendingBreakpoint = false;
 
-        this.dismissed = true;
-        this.dialog.current?.close();
+            return;
+        }
+        this.expanded = expanded;
     };
 
+    handleSwipe = (direction: 'left' | 'right' | 'up' | 'down') => {
+        const element = this.dialog.current?.element.current;
+        if (!element?.open || this.expanded || element.classList.contains('hiding')) return;
+
+        const { placement = 'end' } = this.componentProps;
+        const rtl = getComputedStyle(element).direction === 'rtl';
+        const dismissDirection =
+            placement === 'top'
+                ? 'up'
+                : placement === 'bottom'
+                  ? 'down'
+                  : (placement === 'end') !== rtl
+                    ? 'right'
+                    : 'left';
+        if (direction === dismissDirection) this.handleDismiss();
+    };
+
+    handleDismiss = () => {
+        this.dismissed = true;
+
+        if (this.dialog.current?.close()) this.componentProps.onDismiss?.();
+        else this.dismissed = false;
+    };
+
+    @action
     handleClose = () => {
+        if (this.pendingBreakpoint) {
+            this.pendingBreakpoint = false;
+
+            if (this.media?.matches) this.expanded = true;
+
+            return;
+        }
         if (!this.dismissed && !this.expanded) this.componentProps.onDismiss?.();
 
         this.dismissed = false;
@@ -150,11 +197,12 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
                 as={this.componentProps.as}
                 {...props}
                 ref={this.dialog}
-                open={this.expanded || open}
-                modal={this.expanded ? false : (modal ?? !(scroll && backdrop === false))}
+                open={!this.expanded && open}
+                modal={modal ?? !(scroll && backdrop === false)}
                 scroll={scroll}
                 backdrop={backdrop}
                 dialog={false}
+                lifecycleName="drawer"
                 tabIndex={-1}
                 aria-label={typeof title === 'string' ? title : props['aria-label']}
                 className={classNames(
@@ -170,7 +218,7 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
                 )}
                 onClose={this.handleClose}
             >
-                <DrawerHeader>
+                <DrawerHeader ref={this.header}>
                     <DrawerTitle>{title}</DrawerTitle>
                     <CloseButton onClick={this.handleDismiss} />
                 </DrawerHeader>

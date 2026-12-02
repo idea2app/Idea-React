@@ -1,5 +1,9 @@
 'use client';
 
+import {
+    executeAfterTransition,
+    getTransitionDurationFromElement
+} from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
@@ -21,6 +25,7 @@ import { uniqueID } from 'web-utility';
 
 import { Popover } from '../Base/Popover';
 import { Tooltip } from '../Base/Tooltip';
+import { dispatchLifecycle, LifecycleCallback } from '../Helper/Lifecycle';
 import {
     FloatingOptions,
     FloatingPosition,
@@ -46,6 +51,13 @@ export interface OverlayBoxProps extends Omit<
     trigger?: OverlayTrigger | OverlayTrigger[];
     delay?: number | { show: number; hide: number };
     overlayClassName?: string;
+    onShow?: LifecycleCallback;
+    onShown?: LifecycleCallback;
+    onHide?: LifecycleCallback;
+    onHidden?: LifecycleCallback;
+    onInserted?: LifecycleCallback;
+    // The trigger must be a single element so it can receive aria-describedby.
+    // eslint-disable-next-line no-restricted-syntax
     children: ReactElement<{ 'aria-describedby'?: string }>;
 }
 
@@ -62,15 +74,45 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
     static displayName = 'OverlayBox';
 
     @observable accessor open = false;
+    @observable accessor closing = false;
 
     id = uniqueID();
     root = createRef<HTMLSpanElement>();
     overlay = createRef<HTMLDivElement>();
     position = new FloatingPosition();
     timer?: ReturnType<typeof setTimeout>;
+    cancelTransition?: () => void;
+    pendingLifecycle?: { open: boolean; inserted: boolean; name: 'tooltip' | 'popover' };
+    pendingHidden?: 'tooltip' | 'popover';
 
     @action
-    setOpen = (open: boolean) => (this.open = open);
+    setOpen = (open: boolean) => {
+        if (open === this.open) return;
+
+        const trigger = this.root.current?.firstElementChild;
+        if (!(trigger instanceof Element)) return;
+
+        const name = this.componentProps.detail == null ? 'tooltip' : 'popover';
+        const callback = open ? this.componentProps.onShow : this.componentProps.onHide;
+        const event = dispatchLifecycle(
+            trigger,
+            `${open ? 'show' : 'hide'}.bs.${name}`,
+            callback,
+            {}
+        );
+        if (event.defaultPrevented) return;
+
+        this.pendingLifecycle = { open, inserted: open && !this.closing, name };
+        this.pendingHidden = undefined;
+        this.closing = !open;
+        this.open = open;
+    };
+
+    @action
+    finishHide = (name: 'tooltip' | 'popover') => {
+        this.pendingHidden = name;
+        this.closing = false;
+    };
 
     hide = () => {
         clearTimeout(this.timer);
@@ -91,6 +133,7 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
     componentWillUnmount() {
         document.removeEventListener('pointerdown', this.handleOutside);
         clearTimeout(this.timer);
+        this.cancelTransition?.();
         this.position.dispose();
     }
 
@@ -109,7 +152,12 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
             container
         } = props;
 
-        if (!open) return position.dispose();
+        if (!open && !this.closing) {
+            position.dispose();
+            this.notifyHidden();
+
+            return;
+        }
         if (!root.current || !overlay.current) return;
         if (
             position.element !== overlay.current ||
@@ -128,6 +176,50 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
                 flip
             });
         else position.update();
+
+        this.scheduleLifecycle(root.current, overlay.current);
+    }
+
+    notifyHidden() {
+        const name = this.pendingHidden;
+        if (!name) return;
+
+        const trigger = this.root.current?.firstElementChild;
+
+        this.pendingHidden = undefined;
+
+        if (trigger instanceof Element)
+            dispatchLifecycle(trigger, `hidden.bs.${name}`, this.componentProps.onHidden, {});
+    }
+
+    scheduleLifecycle(root: HTMLElement, element: HTMLElement) {
+        const pending = this.pendingLifecycle;
+        const trigger = root.firstElementChild;
+        if (!pending || !(trigger instanceof Element)) return;
+
+        this.pendingLifecycle = undefined;
+        this.cancelTransition?.();
+
+        if (pending.inserted)
+            dispatchLifecycle(
+                trigger,
+                `inserted.bs.${pending.name}`,
+                this.componentProps.onInserted,
+                {}
+            );
+        this.cancelTransition = executeAfterTransition(
+            () => this.finishLifecycle(trigger, pending),
+            element,
+            getTransitionDurationFromElement(element) > 0
+        );
+    }
+
+    finishLifecycle(trigger: Element, pending: NonNullable<OverlayBox['pendingLifecycle']>) {
+        if (this.open !== pending.open || !trigger.isConnected) return;
+
+        if (pending.open)
+            dispatchLifecycle(trigger, `shown.bs.${pending.name}`, this.componentProps.onShown, {});
+        else this.finishHide(pending.name);
     }
 
     contains = (target: EventTarget | null) =>
@@ -227,6 +319,11 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
             onBlur: _onBlur,
             onClick: _onClick,
             onKeyDown: _onKeyDown,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
+            onInserted: _onInserted,
             ...props
         } = this.componentProps;
         const id = this.open ? this.id : undefined;
@@ -242,6 +339,8 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
                     style={{ ...this.position.style }}
                     arrowStyle={{ ...this.position.arrowStyle }}
                     className={overlayClass}
+                    show={this.open}
+                    hidden={false}
                     title={title}
                     placement={direction}
                 >
@@ -254,20 +353,23 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
                     style={{ ...this.position.style }}
                     arrowStyle={{ ...this.position.arrowStyle }}
                     className={overlayClass}
+                    show={this.open}
+                    hidden={false}
                     placement={direction}
                 >
                     {title}
                 </Tooltip>
             );
         const target =
-            this.open && container
+            (this.open || this.closing) && container
                 ? typeof container === 'string'
                     ? document.querySelector<HTMLElement>(container)
                     : typeof container === 'function'
                       ? container()
                       : container
                 : undefined;
-        if (this.open && container && !target) throw new Error('Overlay container was not found');
+        if ((this.open || this.closing) && container && !target)
+            throw new Error('Overlay container was not found');
 
         const trigger = isValidElement(children)
             ? cloneElement(children, {
@@ -291,7 +393,7 @@ export class OverlayBox<T extends ElementType | undefined = 'span'> extends Comp
             >
                 {trigger}
 
-                {this.open && (target ? createPortal(overlay, target) : overlay)}
+                {(this.open || this.closing) && (target ? createPortal(overlay, target) : overlay)}
             </Root>
         );
     }

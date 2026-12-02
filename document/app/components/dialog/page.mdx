@@ -31,7 +31,14 @@ Key features of the native dialog:
 - **Built-in backdrop** using the `::backdrop` pseudo-element (modal only); set `backdrop: "static"` to lock clicks outside, or `backdrop: false` to hide it.
 - **Escape key handling** closes the dialog by default; set `keyboard: false` to disable.
 - **Accessibility** — focus is trapped inside modal dialogs and returned to the trigger on close, with native `<dialog>` ARIA semantics.
-- **Animated open and close** — circumvent browser restrictions by using a `.hiding` class to keep dialogs in the top layer during close so the exit transition (including `::backdrop`) are animated properly.
+- **Animated open and close** — the component keeps dialogs in the top layer during the exit transition, including the `::backdrop` animation.
+
+Modal dialogs lock page scrolling and compensate for the scrollbar space that disappears. Full-width fixed page elements outside dialogs also need compensation:
+
+- Elements already using `.fixed-top` or `.fixed-bottom`, such as a fixed navbar, are handled automatically.
+- For a custom full-width fixed element, add `.is-fixed` to that page element so it is included. These classes are not required on `Dialog`.
+
+Original styles are restored when the last dialog or drawer closes.
 
 The animation effect of this component is dependent on the `prefers-reduced-motion` media query.
 
@@ -286,14 +293,15 @@ Use `modal={false}` to create a non-modal `Dialog`.
 
 ## Optional sizes
 
-Dialogs have three optional sizes, available via the `size` prop on `Dialog`. These sizes kick in at certain breakpoints to avoid horizontal scrollbars on narrower viewports.
+Dialogs have four optional sizes, available via the `size` prop on `Dialog`. These sizes kick in at certain breakpoints to avoid horizontal scrollbars on narrower viewports.
 
-| Size        | Prop        | Dialog max-width |
-| ----------- | ----------- | ---------------- |
-| Small       | `size="sm"` | `280px`          |
-| Default     | —           | `500px`          |
-| Large       | `size="lg"` | `800px`          |
-| Extra large | `size="xl"` | `1140px`         |
+| Size              | Prop         | Dialog max-width |
+| ----------------- | ------------ | ---------------- |
+| Small             | `size="sm"`  | `280px`          |
+| Default           | —            | `500px`          |
+| Large             | `size="lg"`  | `800px`          |
+| Extra large       | `size="xl"`  | `1140px`         |
+| Extra extra large | `size="2xl"` | `1440px`         |
 
 <CodeExample source="document/component/Document/DialogDemo.tsx">
     <div className="d-flex flex-wrap gap-3">
@@ -310,6 +318,10 @@ Dialogs have three optional sizes, available via the `size` prop on `Dialog`. Th
             accessibility and focus management.
         </DialogDemo>
         <DialogDemo label="XL dialog" title="XL dialog" saveLabel="Save changes" size="xl">
+            This is a native dialog element. It uses the browser’s built-in modal behavior for
+            accessibility and focus management.
+        </DialogDemo>
+        <DialogDemo label="2XL dialog" title="2XL dialog" saveLabel="Save changes" size="2xl">
             This is a native dialog element. It uses the browser’s built-in modal behavior for
             accessibility and focus management.
         </DialogDemo>
@@ -440,6 +452,8 @@ Control `Dialog` with `open`; update application state from `onClose`. The wrapp
 ### Events
 
 Native `onCancel` and `onClose` callbacks are forwarded. `onClose` runs when the native dialog closes, including after an animated close.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive lifecycle events. Call `preventDefault()` in `onShow` or `onHide` to cancel the change. `onHidePrevented` reports static-backdrop and disabled-keyboard attempts, and `onDialogCancel` receives the Bootstrap cancel event.
 
 </DocumentLayout>
 

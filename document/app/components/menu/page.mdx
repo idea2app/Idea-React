@@ -3,7 +3,7 @@ import { ButtonGroup } from '../../../../source/Base/ButtonGroup';
 import { Icon } from '../../../../source/Extension/Icon';
 import { Container } from '../../../../source/Layout/Grid';
 import { Navbar, NavbarBrand, NavbarNav } from '../../../../source/Base/Navbar';
-import { Checkbox, FormControl, FormField, FormLabel } from '../../../../source/Form';
+import { Checkbox, Form, FormControl, FormField, FormLabel } from '../../../../source/Form';
 import {
     Menu,
     MenuItem,
@@ -39,6 +39,8 @@ Toggle menus with buttons whenever possible. Here’s an example using an Idea R
 </CodeExample>
 
 Menus are toggleable, contextual overlays for displaying lists of links and more. They’re made interactive by the `Menu` wrapper. Positioning updates when the viewport or trigger geometry changes. They’re toggled by clicking, not by hovering; this is [an intentional design decision][1].
+
+Use `container` to render the menu in another element: pass `true` for the document body, a selector, an element, or a function returning an element. Tab navigation remains anchored to the toggle. An invalid container raises an error.
 
 ## Examples
 
@@ -229,11 +231,7 @@ action.
 We use utility classes to display menus in our docs examples, but they’re not required for your own use.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem>Action</MenuItem>
         <MenuItem>Another action</MenuItem>
         <MenuItem>Something else here</MenuItem>
@@ -243,11 +241,7 @@ We use utility classes to display menus in our docs examples, but they’re not 
 You can also create non-interactive menu items with `MenuText`. Feel free to style further with custom CSS or text utilities.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuText>Menu item text</MenuText>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
@@ -260,11 +254,7 @@ You can also create non-interactive menu items with `MenuText`. Feel free to sty
 Pass `active` to `MenuItem` to style them as the active selection. To convey the active state to assistive technologies, use the `aria-current` attribute — using the `page` value for the current page, or `true` for the current item in a set.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem href="#active">Regular link</MenuItem>
         <MenuItem active href="#active">
             Active link
@@ -278,11 +268,7 @@ Pass `active` to `MenuItem` to style them as the active selection. To convey the
 Pass `disabled` to `MenuItem` to style them as disabled.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem href="#disabled">Regular link</MenuItem>
         <MenuItem disabled href="#disabled">
             Disabled link
@@ -296,15 +282,22 @@ Pass `disabled` to `MenuItem` to style them as disabled.
 You can use the `theme` prop to apply a theme color to a menu item.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem theme="primary">Primary action</MenuItem>
-        <MenuItem theme="success">Success action</MenuItem>
-        <MenuItem theme="danger">Delete</MenuItem>
-    </MenuPanel>
+    <div className="d-flex flex-wrap gap-3">
+        {[false, true].map(active => (
+            <MenuPanel
+                key={active + ''}
+                className="position-static max-w-100"
+                style={{ width: 'fit-content' }}
+                show
+            >
+                {['primary', 'secondary', 'success', 'danger'].map(theme => (
+                    <MenuItem key={theme} href="#variants" {...{ theme, active }}>
+                        {theme.charAt(0).toUpperCase() + theme.slice(1)} link
+                    </MenuItem>
+                ))}
+            </MenuPanel>
+        ))}
+    </div>
 </CodeExample>
 
 ### Icons
@@ -312,18 +305,14 @@ You can use the `theme` prop to apply a theme color to a menu item.
 Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Icon`][3] component.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem>
-            <MenuItemIcon name="pencil" />
-            Edit
-        </MenuItem>
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem>
             <MenuItemIcon name="copy" />
-            Duplicate
+            Copy
+        </MenuItem>
+        <MenuItem>
+            <MenuItemIcon name="scissors" />
+            Cut
         </MenuItem>
         <MenuDivider />
         <MenuItem theme="danger">
@@ -338,21 +327,16 @@ Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Ic
 Use `MenuItemContent` for a flex column layout and `MenuItemDescription` for secondary text below the main label.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem>
-            <MenuItemIcon name="person" />
             <MenuItemContent>
-                Profile<MenuItemDescription>View your profile and settings</MenuItemDescription>
+                Publish now
+                <MenuItemDescription>Make this page visible immediately</MenuItemDescription>
             </MenuItemContent>
         </MenuItem>
         <MenuItem>
-            <MenuItemIcon name="gear" />
             <MenuItemContent>
-                Settings<MenuItemDescription>Manage your preferences</MenuItemDescription>
+                Schedule<MenuItemDescription>Set a future publish date</MenuItemDescription>
             </MenuItemContent>
         </MenuItem>
     </MenuPanel>
@@ -363,18 +347,38 @@ Use `MenuItemContent` for a flex column layout and `MenuItemDescription` for sec
 Pass `selected` to `MenuItem` to indicate the current selection.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem selected>
-            <MenuItemCheck />
-            Selected option
-        </MenuItem>
-        <MenuItem>Another option</MenuItem>
-        <MenuItem>Something else</MenuItem>
-    </MenuPanel>
+    <div className="d-flex flex-wrap gap-3">
+        <Menu label="Select status">
+            <MenuItem selected>
+                <MenuItemContent>
+                    Selected menu item
+                    <MenuItemDescription>Currently visible to users</MenuItemDescription>
+                </MenuItemContent>
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem>
+                <MenuItemContent>
+                    Default menu item
+                    <MenuItemDescription>Not yet published</MenuItemDescription>
+                </MenuItemContent>
+                <MenuItemCheck />
+            </MenuItem>
+        </Menu>
+        <Menu label="Select status">
+            <MenuItem>
+                Default menu item
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem selected>
+                Selected menu item
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem>
+                Default menu item
+                <MenuItemCheck />
+            </MenuItem>
+        </Menu>
+    </div>
 </CodeExample>
 
 ## Menu content
@@ -384,13 +388,10 @@ Pass `selected` to `MenuItem` to indicate the current selection.
 Add a header to label sections of actions in any menu.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuHeader>Menu header</MenuHeader>
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem href="#menu-items">Action</MenuItem>
+        <MenuItem href="#menu-items">Another action</MenuItem>
+        <MenuHeader>Menu header</MenuHeader>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuItem href="#menu-items">Something else here</MenuItem>
     </MenuPanel>
@@ -401,11 +402,7 @@ Add a header to label sections of actions in any menu.
 Separate groups of related menu items with a divider.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuItem href="#menu-items">Something else here</MenuItem>
@@ -420,9 +417,9 @@ Place any freeform text within a menu with text and use [margin][4] and [padding
 
 <CodeExample>
     <MenuPanel
-        show
         className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
+        style={{ width: 'fit-content', ...{ '--bs-menu-min-width': 'min(240px, 100%)' } }}
+        show
     >
         <div className="p-3 text-body-secondary">
             <p>Some example text that’s free-flowing within the menu.</p>
@@ -441,25 +438,33 @@ Put a form within a menu, or make it into a menu, and use [margin][4] and [paddi
         className="position-static max-w-100"
         style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
     >
-        <form className="p-3">
-            <FormField className="mb-3">
+        <Form className="d-flex flex-column gap-3 p-3">
+            <div>
                 <FormLabel htmlFor="menuEmail">Email address</FormLabel>
                 <FormControl id="menuEmail" type="email" placeholder="email@example.com" />
-            </FormField>
-            <FormField className="mb-3">
+            </div>
+            <div>
                 <FormLabel htmlFor="menuPassword">Password</FormLabel>
                 <FormControl id="menuPassword" type="password" placeholder="Password" />
+            </div>
+            <FormField>
+                <Checkbox id="menuCheck" />
+                <FormLabel htmlFor="menuCheck" plain>
+                    Example new checkbox
+                </FormLabel>
             </FormField>
-            <FormLabel className="mb-3">
-                <Checkbox /> Remember me
-            </FormLabel>
-            <Button type="submit" variant="solid" theme="primary">
-                Sign in
-            </Button>
-        </form>
-        <MenuDivider />
-        <MenuItem href="#forms">New around here? Sign up</MenuItem>
-        <MenuItem href="#forms">Forgot password?</MenuItem>
+            <Stack gap={2}>
+                <Button type="submit" variant="solid" theme="primary">
+                    Sign in
+                </Button>
+                <a className="theme-secondary" href="#forms">
+                    New around here? Sign up
+                </a>
+                <a className="theme-secondary" href="#forms">
+                    Forgot password?
+                </a>
+            </Stack>
+        </Form>
     </MenuPanel>
 </CodeExample>
 
@@ -468,7 +473,25 @@ Put a form within a menu, or make it into a menu, and use [margin][4] and [paddi
 Assign `--bs-menu-max-height` and `--bs-menu-overflow-y` custom properties to constrain the menu height and enable scrolling.
 
 <CodeExample>
+    <MenuPanel
+        className="position-static"
+        style={{ '--bs-menu-max-height': '145px', '--bs-menu-overflow-y': 'auto' }}
+        show
+    >
+        {Array.from({ length: 8 }, (_, index) => (
+            <MenuItem key={index}>Item {index + 1}</MenuItem>
+        ))}
+    </MenuPanel>
+</CodeExample>
+
+You can also pass `scrollable` to make the menu scrollable. This assumes a generally safe maximum height of `80dvh` and sets the overflow for you.
+
+<CodeExample>
     <Menu label="Scrollable menu" scrollable>
+        <MenuSubmenu label="Scrollable submenu">
+            <MenuItem>Nested action</MenuItem>
+            <MenuItem>Another nested action</MenuItem>
+        </MenuSubmenu>
         <MenuItem href="#scrollable-menus">Item 1</MenuItem>
         <MenuItem href="#scrollable-menus">Item 2</MenuItem>
         <MenuItem href="#scrollable-menus">Item 3</MenuItem>
@@ -492,11 +515,9 @@ Assign `--bs-menu-max-height` and `--bs-menu-overflow-y` custom properties to co
     </Menu>
 </CodeExample>
 
-You can also pass `scrollable` to make the menu scrollable. This assumes a generally safe maximum height of `80dvh` and sets the overflow for you.
-
 ## Submenus
 
-Create nested menus with `MenuSubmenu`. Submenus support hover and click activation, keyboard navigation, and viewport-aware positioning. Submenus currently fly out to the side; the upstream small-screen stacked layout and back button are not exposed by the React wrapper.
+Create nested menus with `MenuSubmenu`. Submenus support hover and click activation, keyboard navigation, and viewport-aware positioning. Below `576px`, or inside a scrolling menu, select a submenu to show it in place of its parent. Select **Back** to return.
 
 Pass a `label` and nested menu items to `MenuSubmenu`; it renders and wires the trigger and panel.
 
@@ -515,7 +536,7 @@ Pass a `label` and nested menu items to `MenuSubmenu`; it renders and wires the 
 
 ### Nested
 
-Submenus can be nested to multiple levels. Each level opens to the side and flips direction when there’s not enough viewport space.
+Submenus can be nested to multiple levels. At `576px` and above, menus that do not scroll open each level to the side and flip when there is not enough viewport space.
 
 <CodeExample>
     <Menu label="Menu button">
@@ -553,7 +574,7 @@ Use `offset` to change the location of the menu. A number sets the distance from
 
 By default, the menu is closed when clicking inside or outside the menu. You can use the `autoClose` option to change this behavior of the menu.
 
-Regardless of the `autoClose` setting, pressing <kbd>Esc</kbd> while focus is within the menu (its toggle or items) closes the menu and returns focus to the toggle.
+Regardless of the `autoClose` setting, pressing <kbd>Esc</kbd> closes the current submenu or menu and returns focus to its trigger.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
@@ -590,15 +611,15 @@ Submenu triggers are an exception. `MenuSubmenu` adds `aria-haspopup="true"` to 
 
 ### Keyboard navigation
 
-Menus include built-in keyboard support for navigating menu items. Submenu arrow keys remain physical directions in both LTR and RTL; the wrapper does not implement upstream RTL key reversal.
+Menus include built-in keyboard support for navigating menu items. Native form controls retain their editing keys.
 
 | Key               | Action                                |
 | ----------------- | ------------------------------------- |
 | `↓` / `↑`         | Navigate to next/previous menu item   |
-| `→`               | Enter submenu                         |
-| `←`               | Exit submenu and return to parent     |
+| `→`               | Enter submenu (exit in RTL)           |
+| `←`               | Exit submenu (enter in RTL)           |
 | `Enter` / `Space` | Activate focused item or open submenu |
-| `Esc`             | Close the menu                        |
+| `Esc`             | Close the current submenu or menu     |
 | `Home` / `End`    | Jump to first/last menu item          |
 | [`Tab`][8]        | Move focus and close the menu         |
 
@@ -631,6 +652,8 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 ### Events
 
 `onOpenChange(open)` receives the menu’s new visibility state.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive the corresponding Bootstrap-compatible event from the trigger. Call `preventDefault()` in `onShow` or `onHide` to cancel the change. The event includes `relatedTarget`, and close events caused by a selection click include `clickEvent`.
 
 </DocumentLayout>
 

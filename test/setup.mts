@@ -11,11 +11,13 @@ for (const key of [
     'document',
     'navigator',
     'Event',
+    'InputEvent',
     'Element',
     'HTMLElement',
     'HTMLButtonElement',
     'HTMLDialogElement',
     'Node',
+    'ShadowRoot',
     'MutationObserver',
     'getComputedStyle'
 ] as const) {

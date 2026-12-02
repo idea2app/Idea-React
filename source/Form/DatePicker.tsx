@@ -1,6 +1,6 @@
 'use client';
 
-import Datepicker, { type DatepickerConfig } from 'bootstrap/js/src/datepicker.js';
+import type { DatepickerConfig, default as Datepicker } from 'bootstrap/js/src/datepicker.js';
 import classNames from 'classnames';
 import { ComponentPropsWithoutRef, forwardRef, Ref } from 'react';
 
@@ -11,6 +11,7 @@ import { FormPlugin } from './Plugin';
 import { FormValidationProps } from './Primitives';
 
 export type DatePickerOptions = Partial<DatepickerConfig>;
+export type DatePickerChangeEvent = Event & { dates: string[]; event: globalThis.MouseEvent };
 
 interface DatePickerSettings {
     options?: DatePickerOptions;
@@ -21,7 +22,13 @@ interface DatePickerSettings {
     firstWeekday?: DatepickerConfig['firstWeekday'];
     placement?: DatepickerConfig['placement'];
     datepickerTheme?: string;
-    onDatesChange?: (dates: string[]) => unknown;
+    onDatesChange?: (dates: string[], event: DatePickerChangeEvent) => unknown;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => unknown;
+    onShow?: (event: Event) => unknown;
+    onShown?: (event: Event) => unknown;
+    onHide?: (event: Event) => unknown;
+    onHidden?: (event: Event) => unknown;
 }
 
 export type DatePickerProps = Omit<ComponentPropsWithoutRef<'input'>, 'type'> &
@@ -36,7 +43,17 @@ export type DatePickerButtonProps = Extract<ButtonProps, { href?: never }> &
     DatePickerSettings & {
         leadingIcon?: string;
     };
-export type DatePickerInlineProps = ComponentPropsWithoutRef<'div'> & DatePickerSettings;
+export type DatePickerInlineProps = ComponentPropsWithoutRef<'div'> &
+    Omit<
+        DatePickerSettings,
+        'open' | 'onOpenChange' | 'onShow' | 'onShown' | 'onHide' | 'onHidden'
+    >;
+
+interface DatePickerInstance {
+    dispose(): void;
+    show?: Datepicker['show'];
+    hide?: Datepicker['hide'];
+}
 
 interface DatePickerComponentProps extends DatePickerProps, AsProps {
     kind?: 'input' | 'button' | 'div';
@@ -47,9 +64,12 @@ interface DatePickerComponentProps extends DatePickerProps, AsProps {
 
 class DatePickerComponent extends FormPlugin<
     DatePickerComponentProps,
-    Pick<Datepicker, 'dispose'>,
+    DatePickerInstance,
     HTMLElement
 > {
+    private syncingOpen = false;
+    private pendingOpenRequest?: boolean;
+
     protected configurationChanged = (previous: DatePickerComponentProps) =>
         previous.options !== this.props.options ||
         previous.enhanced !== this.props.enhanced ||
@@ -67,7 +87,7 @@ class DatePickerComponent extends FormPlugin<
         const { enhanced, kind = 'input' } = this.props;
         if (!enhanced && kind === 'input') return () => ({ dispose: () => undefined });
 
-        const { ReactDatepicker } = await import('./DatePickerPlugin');
+        const { default: Datepicker } = await import('bootstrap/js/src/datepicker.js');
         const {
             options,
             inline,
@@ -95,12 +115,25 @@ class DatePickerComponent extends FormPlugin<
 
         return (element: HTMLElement) => {
             const children = [...element.childNodes];
-            const instance = ReactDatepicker.getOrCreateInstance(element, config);
+            const instance = Datepicker.getOrCreateInstance(element, config);
+            // Enable delegated triggers only after Bootstrap has received the React options.
+            element.setAttribute('data-bs-toggle', 'datepicker');
             element.addEventListener('change.bs.datepicker', this.handleDatesChange);
+            element.addEventListener('show.bs.datepicker', this.handleVisibility);
+            element.addEventListener('hide.bs.datepicker', this.handleVisibility);
+            element.addEventListener('shown.bs.datepicker', this.handleShown);
+            element.addEventListener('hidden.bs.datepicker', this.handleHidden);
 
             return {
+                show: () => instance.show(),
+                hide: () => instance.hide(),
                 dispose: () => {
+                    element.removeAttribute('data-bs-toggle');
                     element.removeEventListener('change.bs.datepicker', this.handleDatesChange);
+                    element.removeEventListener('show.bs.datepicker', this.handleVisibility);
+                    element.removeEventListener('hide.bs.datepicker', this.handleVisibility);
+                    element.removeEventListener('shown.bs.datepicker', this.handleShown);
+                    element.removeEventListener('hidden.bs.datepicker', this.handleHidden);
                     instance.dispose();
                     if (this.props.kind === 'div') element.replaceChildren(...children);
                 }
@@ -109,7 +142,54 @@ class DatePickerComponent extends FormPlugin<
     };
 
     private handleDatesChange = (event: Event) =>
-        this.props.onDatesChange?.((event as Event & { dates: string[] }).dates);
+        this.props.onDatesChange?.(
+            (event as DatePickerChangeEvent).dates,
+            event as DatePickerChangeEvent
+        );
+
+    private handleVisibility = (event: Event) => {
+        const open = event.type === 'show.bs.datepicker';
+        if (open) this.props.onShow?.(event);
+        else this.props.onHide?.(event);
+
+        if (event.defaultPrevented) return;
+        if (this.syncingOpen) return;
+
+        if (this.props.open !== undefined) {
+            event.preventDefault();
+            if (this.pendingOpenRequest === open) return;
+
+            this.pendingOpenRequest = open;
+            queueMicrotask(() => (this.pendingOpenRequest = undefined));
+        }
+        this.props.onOpenChange?.(open);
+    };
+
+    private handleShown = (event: Event) => this.props.onShown?.(event);
+    private handleHidden = (event: Event) => this.props.onHidden?.(event);
+
+    protected updatePlugin() {
+        const { instance } = this;
+        if (!instance || this.props.open === undefined) return;
+
+        queueMicrotask(() => {
+            const element = this.element.current;
+            const { open } = this.props;
+
+            if (this.instance !== instance || !element || open === undefined) return;
+            if (open === (element.getAttribute('aria-expanded') === 'true')) return;
+
+            const operation = open ? instance.show : instance.hide;
+            if (!operation) throw new Error('Popup visibility requires an enhanced date picker');
+
+            this.syncingOpen = true;
+            try {
+                void operation();
+            } finally {
+                this.syncingOpen = false;
+            }
+        });
+    }
 
     private setRef = (element: HTMLElement | null) => {
         this.element.current = element;
@@ -135,6 +215,12 @@ class DatePickerComponent extends FormPlugin<
             placement,
             datepickerTheme,
             onDatesChange: _onDatesChange,
+            open,
+            onOpenChange: _onOpenChange,
+            onShow: _onShow,
+            onShown: _onShown,
+            onHide: _onHide,
+            onHidden: _onHidden,
             ghost,
             controlSize,
             validation,
@@ -144,9 +230,16 @@ class DatePickerComponent extends FormPlugin<
             forwardedRef: _forwardedRef,
             ...props
         } = this.props;
+
+        if (
+            open !== undefined &&
+            (kind === 'div' || (inline ?? _options?.inline) || (!enhanced && kind === 'input'))
+        )
+            throw new Error('Popup visibility requires an enhanced, non-inline date picker');
+
         const Root = as ?? (kind === 'div' ? 'div' : 'input');
         const attributes = {
-            'data-bs-toggle': enhanced || kind !== 'input' ? 'datepicker' : undefined,
+            'data-bs-toggle': undefined,
             'data-bs-inline': inline || kind === 'div' || undefined,
             'data-bs-selection-mode': selectionMode,
             'data-bs-display-months-count': displayMonthsCount,
@@ -220,6 +313,12 @@ export const DatePickerButton: PolymorphicComponent<
                 placement,
                 datepickerTheme,
                 onDatesChange,
+                open,
+                onOpenChange,
+                onShow,
+                onShown,
+                onHide,
+                onHidden,
                 leadingIcon,
                 ...hostProps
             },
@@ -240,7 +339,13 @@ export const DatePickerButton: PolymorphicComponent<
                     firstWeekday,
                     placement,
                     datepickerTheme,
-                    onDatesChange
+                    onDatesChange,
+                    open,
+                    onOpenChange,
+                    onShow,
+                    onShown,
+                    onHide,
+                    onHidden
                 }}
             />
         )

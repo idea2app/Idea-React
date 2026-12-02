@@ -224,6 +224,10 @@ Create a `Toast` model and mount its `Component` to establish the live region be
 
 `open(message)` returns a promise that resolves when that notification closes. Call `close(id)` to dismiss an individual notification.
 
+### Events
+
+When controlling a `ToastItem` with `show`, use `onShow`, `onShown`, `onHide`, and `onHidden` to observe its lifecycle. `onShow` and `onHide` can cancel a change with `preventDefault()`.
+
 </DocumentLayout>
 
 [1]: ../../extensions/icon/

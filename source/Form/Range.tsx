@@ -9,13 +9,15 @@ import { AsProps, polymorphic } from '../Helper/Polymorphic';
 import { FormPlugin } from './Plugin';
 import { FormValidationProps } from './Primitives';
 
+export type FormRangeEvent = Event & { value: number };
+
 export type FormRangeProps = Omit<ComponentPropsWithoutRef<'input'>, 'type'> &
     FormValidationProps & {
         bubble?: boolean;
         theme?: ComponentTheme;
         formatter?: (value: number) => string;
         wrapperClassName?: string;
-        onValueChange?: (value: number) => unknown;
+        onValueChange?: (value: number, event: FormRangeEvent) => unknown;
     };
 
 interface FormRangeComponentProps extends FormRangeProps, AsProps {
@@ -49,7 +51,7 @@ class FormRangeComponent extends FormPlugin<FormRangeComponentProps, Range> {
     }
 
     private handleValueChange = (event: Event) =>
-        this.props.onValueChange?.((event as Event & { value: number }).value);
+        this.props.onValueChange?.((event as FormRangeEvent).value, event as FormRangeEvent);
 
     private forwardRef = (element: HTMLElement | null) => {
         const { forwardedRef } = this.props;

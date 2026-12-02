@@ -1,3 +1,4 @@
+import { Button } from '../../../../source/Base/Button';
 import { Card } from '../../../../source/Base/Card';
 import { Collapse, CollapseToggle } from '../../../../source/Base/Collapse';
 import { Row, Col } from '../../../../source/Layout/Grid';
@@ -157,6 +158,26 @@ Conversely, multiple triggers can show and hide the same element if they each re
 
 </CodeExample>
 
+## Hash links
+
+Set `hash` on a `Collapse` with an `id` to open it when the URL fragment matches. A normal in-page
+link opens the target on navigation or page load. Use `scroll-margin-block-start` when a fixed
+header would cover it.
+
+<CodeExample>
+    <p className="d-inline-flex gap-1">
+        <Button as="a" href="#collapseHashExample" variant="outline" theme="primary">
+            Open via hash link
+        </Button>
+        <CollapseToggle target="#collapseHashExample" variant="solid" theme="primary">
+            Toggle
+        </CollapseToggle>
+    </p>
+    <Collapse id="collapseHashExample" hash>
+        <Card body>Visiting this fragment opens the panel and scrolls it into view.</Card>
+    </Collapse>
+</CodeExample>
+
 ## Accessibility
 
 `CollapseToggle` keeps `aria-expanded` and `aria-controls` synchronized with the targeted `Collapse`.
@@ -200,6 +221,8 @@ and cleanup are automatic.
 | `defaultOpen` | boolean | `false` | Initial visibility of an uncontrolled collapse.                                        |
 | `open`        | boolean | —       | Controlled visibility.                                                                 |
 | `horizontal`  | boolean | `false` | Animate inline size rather than block size.                                            |
+| `instant`     | boolean | `false` | Skip the collapse transition.                                                          |
+| `hash`        | boolean | `false` | Open when the URL fragment matches the collapse ID.                                    |
 | `parent`      | string  | —       | Parent selector for accordion-like behavior: opening one collapse closes its siblings. |
 
 Set `parent` on the collapsible area, not on its trigger. For native details-based disclosure groups, see [Accordion][6].
@@ -207,6 +230,8 @@ Set `parent` on the collapsible area, not on its trigger. For native details-bas
 ### Events
 
 Use `onOpenChange(open)` to respond to visibility changes, or to update the state backing a controlled `open` prop.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive the lifecycle event. Call `preventDefault()` in `onShow` or `onHide` to cancel the change; a canceled controlled change retains the previous state.
 
 </DocumentLayout>
 

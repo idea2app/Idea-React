@@ -1,3 +1,4 @@
+import { Alert } from '../../../../source/Base/Alert';
 import { Button } from '../../../../source/Base/Button';
 import { Drawer } from '../../../../source/Base/Drawer';
 import { DrawerDemo } from '../../../component/Document/DrawerDemo';
@@ -20,7 +21,7 @@ Drawer builds on the native `<dialog>` element and our Dialog component to manag
 - **Modal by default** — opens with `showModal()`, a backdrop, and focus trapping. Set `scroll: true` and `backdrop: false` to open as a non-modal drawer with `show()`: body scrolling stays on, and focus is not trapped.
 - **Built-in backdrop** via `::backdrop` (modal only) closes the drawer on click; set `backdrop: "static"` to lock clicks outside, or `backdrop: false` to hide it.
 - **Escape key handling** closes the drawer by default; set `keyboard: false` to disable.
-- **Dismissal** — the close button, Escape, and backdrop click close the drawer. The React wrapper does not currently implement the upstream swipe-to-dismiss gesture.
+- **Dismissal** — the close button, Escape, backdrop click, or a swipe on the header toward the drawer's edge closes the drawer. Body gestures remain available for scrolling.
 - **Responsive placement** — `responsive="sm"`, `responsive="md"`, and up stay drawer-like below their breakpoint and collapse inline above it, making drawers useful as responsive navbars.
 - **Coordinate open drawers** through application state if only one should be shown at a time; the React wrapper does not use Bootstrap’s data API.
 - **Animated open and close** — drawer slides back out to its placement-specific off-screen position on close, with the `::backdrop` fading alongside it when opened modally. When authoring custom CSS, qualify your `[open]` rules with `:not(.hiding)` so the exit transition can fall through to the base state; pass `animation="instant"` to skip animations.
@@ -154,11 +155,19 @@ By default, drawers animate with a slide on open and close. To disable animation
 
 Change the appearance of drawers with utilities to better match them to different contexts like dark navbars. Here we pass `theme="dark"` to `Drawer`, and it makes all nested elements within use dark mode.
 
-<CodeExample source="document/component/Document/DrawerDemo.tsx">
-    <DrawerDemo label="Toggle dark drawer" title="Dark drawer" placement="start" theme="dark">
-        Some text as placeholder. In real life you can have the elements you have chosen. Like text,
-        images, lists, etc.
-    </DrawerDemo>
+<CodeExample>
+    <Drawer
+        className="position-static"
+        title="Drawer"
+        placement="start"
+        theme="dark"
+        modal={false}
+        scroll
+        backdrop={false}
+        open
+    >
+        <p>Place drawer content here.</p>
+    </Drawer>
 </CodeExample>
 
 ## Translucent drawer
@@ -179,12 +188,12 @@ Pass `translucent` to the drawer panel to blur and saturate the background. This
 
 ## Sheet
 
-Pass `sheet` to render the panel flush against the viewport edge. The sheet variant removes the drawer’s inset, border, border-radius, and box-shadow, so it sits edge-to-edge like a traditional offcanvas. It works with any placement.
+Pass `sheet` with `placement="bottom"` for a mobile bottom sheet. It spans the viewport on small screens and is centered with a maximum width on larger screens.
 
 <CodeExample source="document/component/Document/DrawerDemo.tsx">
     <DrawerDemo label="Toggle sheet" title="Drawer sheet" placement="bottom" sheet>
-        Some text as placeholder. In real life you can have the elements you have chosen. Like text,
-        images, lists, etc.
+        Resize your browser to see this mobile bottom sheet become a centered bottom sheet on larger
+        screens.
     </DrawerDemo>
 </CodeExample>
 
@@ -195,14 +204,17 @@ Responsive drawers hide content outside the viewport from a specified breakpoint
 To make a responsive drawer, set the `responsive` breakpoint prop. The wrapper wires its close button without an explicit target.
 
 <CodeExample source="document/component/Document/DrawerDemo.tsx">
+    <Alert theme="info" className="d-none lg:d-flex mb-3">
+        <p>Resize your browser to show the responsive drawer toggle.</p>
+    </Alert>
     <DrawerDemo
-        label="Toggle responsive drawer"
+        label="Toggle drawer"
         title="Responsive drawer"
         placement="end"
         responsive="lg"
+        toggleClassName="lg:d-none"
     >
-        This drawer becomes inline content above the lg breakpoint. Resize the browser to see the
-        change.
+        <p className="mb-0">This is content within a responsive drawer.</p>
     </DrawerDemo>
 </CodeExample>
 
@@ -250,11 +262,33 @@ Try the top, right, bottom, and fullscreen examples out below.
 
 Pass optional `footer` content for action buttons or other content at the bottom of the drawer.
 
-<CodeExample source="document/component/Document/DrawerDemo.tsx">
-    <DrawerDemo label="Toggle drawer with footer" title="Drawer with footer" placement="end" footer>
-        Some text as placeholder. In real life you can have the elements you have chosen. Like text,
-        images, lists, etc.
-    </DrawerDemo>
+<CodeExample>
+    <Drawer
+        id="drawerFooterExample"
+        title="Drawer with footer"
+        className="position-static"
+        placement="start"
+        scroll
+        modal={false}
+        backdrop={false}
+        open
+        footer={
+            <>
+                <Button
+                    variant="solid"
+                    theme="secondary"
+                    {...{ commandfor: 'drawerFooterExample', command: 'close' }}
+                >
+                    Close
+                </Button>
+                <Button variant="solid" theme="primary">
+                    Save changes
+                </Button>
+            </>
+        }
+    >
+        <p>Content for the drawer goes here. The footer will stick to the bottom.</p>
+    </Drawer>
 </CodeExample>
 
 ## Accessibility
@@ -288,6 +322,8 @@ Control `open` with React state and keep it synchronized through `onDismiss`. Na
 ### Events
 
 `onDismiss()` runs when the drawer is dismissed by its close button, Escape, or a backdrop click. Use it to update the controlled `open` value.
+
+`onShow`, `onShown`, `onHide`, and `onHidden` receive drawer lifecycle events; `onShow` and `onHide` can cancel their operation. `onHidePrevented` reports static-backdrop and disabled-keyboard attempts.
 
 </DocumentLayout>
 

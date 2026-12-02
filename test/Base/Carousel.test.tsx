@@ -131,6 +131,43 @@ it('renders carousel slides, controls, indicators, and accessible slide state', 
     );
 });
 
+it('allows slide cancellation and reports fade completion with slide details', () => {
+    const cancel = mock.fn((event: Event) => event.preventDefault());
+    const slid = mock.fn();
+    const { container, rerender } = render(
+        <Carousel fade onSlide={cancel} onSlid={slid}>
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Second</CarouselSlide>
+        </Carousel>
+    );
+    const root = screen.getByRole('region');
+    const next = screen.getByRole('button', { name: 'Next' });
+    const second = screen.getByText('Second');
+    fireEvent.click(next);
+
+    assert.equal(cancel.mock.calls[0].arguments[0].target, root);
+    assert.equal(second.getAttribute('aria-hidden'), 'true');
+    assert.equal(slid.mock.callCount(), 0);
+
+    rerender(
+        <Carousel fade onSlid={slid}>
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Second</CarouselSlide>
+        </Carousel>
+    );
+    second.style.transitionDuration = '1s';
+    second.style.transitionDelay = '0s';
+    fireEvent.click(next);
+    assert.equal(slid.mock.callCount(), 0);
+    fireEvent.transitionEnd(second);
+
+    const [event] = slid.mock.calls[0].arguments;
+    assert.equal(event.relatedTarget, container.querySelectorAll('.carousel-item')[1]);
+    assert.equal(event.from, 0);
+    assert.equal(event.to, 1);
+    assert.equal(event.direction, 'left');
+});
+
 it('renders safely during server-side rendering', () => {
     const markup = renderToStaticMarkup(
         <Carousel aria-label="Server carousel">
@@ -275,6 +312,42 @@ it('moves focus to the opposite control when stop-at-ends disables the focused b
 
     assert.equal(previous.disabled, true);
     assert.equal(document.activeElement, next);
+});
+
+it('blurs a disabled control if the opposite control cannot receive focus', t => {
+    render(
+        <Carousel ends="stop">
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Last</CarouselSlide>
+        </Carousel>
+    );
+    const next = screen.getByRole<HTMLButtonElement>('button', { name: 'Next' });
+    const previous = screen.getByRole<HTMLButtonElement>('button', { name: 'Previous' });
+
+    t.mock.method(previous, 'focus', () => undefined);
+    const blur = t.mock.method(next, 'blur');
+    next.focus();
+
+    fireEvent.click(next);
+
+    assert.equal(next.disabled, true);
+    assert.equal(blur.mock.callCount(), 1);
+});
+
+it('reverses arrow navigation in right-to-left layouts', () => {
+    const { container } = render(
+        <Carousel ends="stop" style={{ direction: 'rtl' }} fade>
+            <CarouselSlide>First</CarouselSlide>
+            <CarouselSlide>Last</CarouselSlide>
+        </Carousel>
+    );
+    const carousel = container.firstElementChild!;
+
+    fireEvent.keyDown(carousel, { key: 'ArrowLeft' });
+    assert.equal(screen.getByText('Last').getAttribute('aria-hidden'), 'false');
+
+    fireEvent.keyDown(carousel, { key: 'ArrowRight' });
+    assert.equal(screen.getByText('First').getAttribute('aria-hidden'), 'false');
 });
 
 it('preserves one slide boundary and metadata for lazy client-component references', async () => {

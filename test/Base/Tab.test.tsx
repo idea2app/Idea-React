@@ -5,7 +5,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { createRef } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Tab, Tabs } from '../../source/Base/Tab';
+import { Tab, TabLifecycleEvent, Tabs } from '../../source/Base/Tab';
 
 const tabs = [
     <Tab key="home" eventKey="home" label="Home">
@@ -27,6 +27,63 @@ it('renders tab semantics safely during server-side rendering', () => {
 
     assert.match(markup, /role="tablist"/);
     assert.match(markup, /role="tabpanel"/);
+});
+
+it('activates only opted-in, enabled tab panes on initial hash and hash changes', () => {
+    window.history.replaceState(null, '', '#hash-tabs-panel-profile');
+    const onChange = mock.fn();
+    const { unmount } = render(
+        <Tabs id="hash-tabs" onChange={onChange}>
+            <Tab eventKey="home" label="Home" hash>
+                Home panel
+            </Tab>
+            <Tab eventKey="profile" label="Profile" hash>
+                Profile panel
+            </Tab>
+            <Tab eventKey="disabled" label="Disabled" hash disabled>
+                Disabled panel
+            </Tab>
+        </Tabs>
+    );
+    assert.equal(
+        screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
+        'true'
+    );
+    window.history.replaceState(null, '', '#hash-tabs-panel-disabled');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(
+        screen.getByRole('tab', { name: 'Profile' }).getAttribute('aria-selected'),
+        'true'
+    );
+    window.history.replaceState(null, '', '#hash-tabs-panel-home');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(screen.getByRole('tab', { name: 'Home' }).getAttribute('aria-selected'), 'true');
+
+    unmount();
+    window.history.replaceState(null, '', '#hash-tabs-panel-profile');
+    fireEvent(window, new Event('hashchange'));
+
+    assert.equal(onChange.mock.callCount(), 2);
+    window.history.replaceState(null, '', window.location.pathname);
+});
+
+it('matches encoded tab panel IDs in URL fragments', () => {
+    window.history.replaceState(null, '', '#encoded-panel-spaced%2520key');
+    render(
+        <Tabs id="encoded">
+            <Tab eventKey="first" label="First">
+                First
+            </Tab>
+            <Tab eventKey="spaced key" label="Second" hash>
+                Second
+            </Tab>
+        </Tabs>
+    );
+    assert.equal(screen.getByRole('tab', { name: 'Second' }).getAttribute('aria-selected'), 'true');
+
+    window.history.replaceState(null, '', window.location.pathname);
 });
 
 it('forwards Nav styling to the tablist without leaking props onto the wrapper', () => {
@@ -159,6 +216,63 @@ it('supports list-group styling, instant panes, and controlled selection', () =>
         </Tabs>
     );
     assert.equal(screen.getByRole('tabpanel', { name: 'Contact' }).hidden, false);
+});
+
+it('emits ordered, cancelable tab events with related targets and waits for the incoming pane', () => {
+    const events: string[] = [];
+    const shown = mock.fn();
+    const hide = mock.fn((event: Event) => {
+        events.push('hide');
+        event.preventDefault();
+    });
+    const show = mock.fn(() => events.push('show'));
+    const hidden = mock.fn((_event: TabLifecycleEvent) => events.push('hidden'));
+    const { rerender } = render(
+        <Tabs id="event-tabs" onHide={hide} onShow={show} onHidden={hidden} onShown={shown}>
+            {tabs}
+        </Tabs>
+    );
+    const home = screen.getByRole('tab', { name: 'Home' });
+    const profile = screen.getByRole('tab', { name: 'Profile' });
+    fireEvent.click(profile);
+
+    assert.deepEqual(events, ['hide', 'show']);
+    assert.equal(hide.mock.calls[0].arguments[0].target, home);
+    assert.equal(home.getAttribute('aria-selected'), 'true');
+
+    events.length = 0;
+    rerender(
+        <Tabs id="event-tabs" onShow={show} onHidden={hidden} onShown={shown}>
+            {tabs}
+        </Tabs>
+    );
+    const pane = document.getElementById('event-tabs-panel-profile')!;
+    pane.style.transitionDuration = '1s';
+    pane.style.transitionDelay = '0s';
+    fireEvent.click(profile);
+
+    assert.deepEqual(events, ['show', 'hidden']);
+    assert.equal(hidden.mock.calls[0].arguments[0].target, home);
+    assert.equal(shown.mock.callCount(), 0);
+    fireEvent.transitionEnd(pane);
+    assert.equal(shown.mock.calls[0].arguments[0].target, profile);
+    assert.equal(shown.mock.calls[0].arguments[0].relatedTarget, home);
+});
+
+it('retains the active controlled tab when a prop-driven show is canceled', () => {
+    const show = mock.fn((event: Event) => event.preventDefault());
+    const { rerender } = render(
+        <Tabs id="controlled-events" activeKey="home" onShow={show}>
+            {tabs}
+        </Tabs>
+    );
+    rerender(
+        <Tabs id="controlled-events" activeKey="profile" onShow={show}>
+            {tabs}
+        </Tabs>
+    );
+    assert.equal(show.mock.callCount(), 1);
+    assert.equal(screen.getByRole('tab', { name: 'Home' }).getAttribute('aria-selected'), 'true');
 });
 
 it('preserves panel props, refs and rich children without leaking tab metadata', () => {

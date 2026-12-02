@@ -35,7 +35,7 @@ import styles from './style.module.less';
             <p>
                 Set the number of columns on <code>Row</code> to create an evenly divided grid.
             </p>
-            <Row md={3} className="mb-3 text-center">
+            <Row xs={1} md={3} className="mb-3 text-center">
                 {Array.from({ length: 3 }, (_, index) => (<Col key={index} className={styles['themed-grid-col']}>
                         One of three auto-sized columns
                     </Col>))}
@@ -66,7 +66,10 @@ import styles from './style.module.less';
             </Row>
 
             <h2 className="mt-4">Full width, single column</h2>
-            <p className="fg-warning">A column defaults to full width when no responsive span is set.</p>
+            <p>A span of 12 fills the row.</p>
+            <Row className="mb-3 text-center">
+                <Col xs={12} className={styles['themed-grid-col']}>12 columns</Col>
+            </Row>
 
             <hr className="my-4"/>
 
@@ -120,6 +123,10 @@ import styles from './style.module.less';
             <hr className="my-4"/>
 
             <h2 className="mt-4">Gutters</h2>
+            <p>
+                Gutters use native CSS gaps. Use <code>{'g-*'}</code>, <code>{'gx-*'}</code>, and{' '}
+                <code>{'gy-*'}</code> rather than <code>{'gap-*'}</code> so column widths account for the gap.
+            </p>
             <p>
                 Set horizontal gutter utilities in <code>Row</code>'s <code>className</code>.
             </p>

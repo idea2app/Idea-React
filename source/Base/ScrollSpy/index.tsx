@@ -2,19 +2,20 @@
 
 import classNames from 'classnames';
 import { observer } from 'mobx-react';
-import { Component, ComponentPropsWithRef, createRef, ElementType, ReactNode } from 'react';
+import { Component, ComponentPropsWithRef, createRef, ElementType, PropsWithChildren } from 'react';
 import { createPortal } from 'react-dom';
 
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
 import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { ScrollSpyModel } from './model';
 
-export interface ScrollSpyProps extends Omit<
-    ComponentPropsWithRef<'div'>,
-    'onChange' | 'children'
-> {
-    children: ReactNode;
+export interface ScrollSpyProps
+    extends
+        Omit<ComponentPropsWithRef<'div'>, 'onChange' | 'children'>,
+        Required<PropsWithChildren> {
     debug?: boolean;
     onActiveChange?: (id: string) => unknown;
+    onActivate?: LifecycleCallback<ScrollSpyActivateEvent>;
     rootMargin?: string | null;
     scrollRoot?: 'self' | 'window';
     smoothScroll?: boolean;
@@ -22,6 +23,8 @@ export interface ScrollSpyProps extends Omit<
     threshold?: number[];
     topMargin?: string;
 }
+
+export type ScrollSpyActivateEvent = Event & { relatedTarget: HTMLAnchorElement };
 
 interface ScrollSpyEntry {
     id: string;
@@ -302,10 +305,14 @@ export class ScrollSpy<T extends ElementType | undefined = 'div'> extends Compon
 
         this.store.setActiveId(current.id);
         this.componentProps.onActiveChange?.(current.id);
+
+        dispatchLifecycle(root, 'activate.bs.scrollspy', this.componentProps.onActivate, {
+            relatedTarget: current.link
+        });
     };
 
     renderDebug = () => {
-        const guides = this.store.guides;
+        const { guides } = this.store;
         if (!this.componentProps.debug || !guides) return null;
 
         const { top, left, width, height, line, atBottom } = guides;
@@ -345,6 +352,7 @@ export class ScrollSpy<T extends ElementType | undefined = 'div'> extends Compon
             className,
             debug: _debug,
             onActiveChange: _onActiveChange,
+            onActivate: _onActivate,
             onClick: _onClick,
             onKeyDown: _onKeyDown,
             rootMargin: _rootMargin,

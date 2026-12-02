@@ -1,5 +1,9 @@
 'use client';
 
+import {
+    executeAfterTransition,
+    getTransitionDurationFromElement
+} from 'bootstrap/js/src/util/index.js';
 import classNames from 'classnames';
 import { action, observable, reaction } from 'mobx';
 import { observer } from 'mobx-react';
@@ -20,36 +24,20 @@ import {
 } from 'react';
 
 import { Icon } from '../../Extension/Icon';
-import { polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
+import { PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { Button } from '../Button';
 import {
     CarouselEnds,
     CarouselModel,
     CarouselModelOptions,
+    CarouselSlideChange,
     FadeCarouselModel,
     ScrollCarouselModel
 } from './model';
 import { CarouselScroll } from './scroll';
+import { CarouselSlide, CarouselSlideProps } from './static';
 import styles from './style.module.css';
-
-export interface CarouselSlideProps extends ComponentPropsWithRef<'div'> {
-    interval?: number;
-    active?: boolean;
-}
-
-export const CarouselSlide = polymorphic<CarouselSlideProps>(
-    ({ as: Root = 'div', interval, active, className, children, ...props }) => (
-        <Root
-            {...props}
-            className={classNames('carousel-item', { active }, className)}
-            data-bs-interval={interval}
-        >
-            {children}
-        </Root>
-    )
-);
-
-CarouselSlide.displayName = 'CarouselSlide';
 
 export interface CarouselProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange'> {
     auto?: boolean;
@@ -71,9 +59,18 @@ export interface CarouselProps extends Omit<ComponentPropsWithRef<'div'>, 'onCha
     itemsPeek?: string | number;
     keyboard?: boolean;
     onChange?: (index: number) => unknown;
+    onSlide?: LifecycleCallback<CarouselSlideEvent>;
+    onSlid?: LifecycleCallback<CarouselSlideEvent>;
     pause?: boolean | 'hover';
     playPause?: boolean;
 }
+
+export type CarouselSlideEvent = Event & {
+    relatedTarget: HTMLElement;
+    direction: 'left' | 'right';
+    from: number;
+    to: number;
+};
 
 @observer
 export class Carousel<T extends ElementType | undefined = 'div'> extends Component<
@@ -92,6 +89,8 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
     @observable accessor store: CarouselModel = this.createStore();
 
     private stopMotion?: () => void;
+    private cancelFadeTransition?: () => void;
+    private scheduledSlide?: CarouselSlideChange;
 
     componentDidMount() {
         this.stopMotion = reaction(() => this.store.motion, this.scroller.apply);
@@ -105,22 +104,50 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
 
     componentDidUpdate() {
         this.updateStore();
+        this.scheduleSlide();
+        this.restoreControlFocus();
+    }
 
+    private scheduleSlide() {
+        const slide = this.store.pendingSlide;
+
+        if (!slide || slide === this.scheduledSlide || (!this.store.fade && this.store.motion))
+            return;
+
+        this.scheduledSlide = slide;
+        this.cancelFadeTransition?.();
+
+        const element = this.track.current?.children.item(slide.to);
+        if (!element) return;
+
+        this.cancelFadeTransition = executeAfterTransition(
+            () => {
+                if (this.store.pendingSlide === slide) this.store.finishSlide();
+            },
+            element,
+            this.store.fade && getTransitionDurationFromElement(element) > 0
+        );
+    }
+
+    private restoreControlFocus() {
         const focused = document.activeElement;
         if (
-            focused instanceof HTMLButtonElement &&
-            focused.disabled &&
-            this.root.current?.contains(focused)
-        ) {
-            const action = focused.dataset.carouselAction === 'next' ? 'previous' : 'next';
-            this.root.current
-                .querySelector<HTMLButtonElement>(`[data-carousel-action="${action}"]`)
-                ?.focus();
-        }
+            !(focused instanceof HTMLButtonElement) ||
+            !focused.disabled ||
+            !this.root.current?.contains(focused)
+        )
+            return;
+
+        const action = focused.dataset.carouselAction === 'next' ? 'previous' : 'next';
+        this.root.current
+            .querySelector<HTMLButtonElement>(`[data-carousel-action="${action}"]`)
+            ?.focus();
+        if (document.activeElement === focused) focused.blur();
     }
 
     componentWillUnmount() {
         this.stopMotion?.();
+        this.cancelFadeTransition?.();
         document.removeEventListener('visibilitychange', this.handleVisibilityChange);
         this.scroller.dispose();
         this.store.dispose();
@@ -137,8 +164,41 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
                 : interval
         );
 
-        return { intervals, ends, onChange };
+        return {
+            intervals,
+            ends,
+            onChange,
+            onBeforeSlide: this.handleBeforeSlide,
+            onSlid: this.handleSlid
+        };
     }
+
+    private slideEvent(type: 'slide' | 'slid', slide: CarouselSlideChange) {
+        const root = this.root.current;
+        const target = this.track.current?.children.item(slide.to);
+
+        if (!root || !(target instanceof HTMLElement)) return;
+
+        const rtl = getComputedStyle(root).direction === 'rtl';
+        const direction = (slide.direction === 1) !== rtl ? 'left' : 'right';
+
+        return dispatchLifecycle(
+            root,
+            `${type}.bs.carousel`,
+            this.props[type === 'slide' ? 'onSlide' : 'onSlid'],
+            {
+                relatedTarget: target,
+                direction,
+                from: slide.from,
+                to: slide.to
+            }
+        );
+    }
+
+    private handleBeforeSlide = (slide: CarouselSlideChange) =>
+        !this.slideEvent('slide', slide)?.defaultPrevented;
+
+    private handleSlid = (slide: CarouselSlideChange) => this.slideEvent('slid', slide);
 
     private createStore() {
         return this.props.fade
@@ -223,13 +283,14 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
         )
             return;
 
-        if (event.key === 'ArrowLeft') {
-            event.preventDefault();
-            this.store.previous(true);
-        } else if (event.key === 'ArrowRight') {
-            event.preventDefault();
-            this.store.next(true);
-        }
+        if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+
+        event.preventDefault();
+
+        const rtl = getComputedStyle(event.currentTarget).direction === 'rtl';
+
+        if ((event.key === 'ArrowRight') !== rtl) this.store.next(true);
+        else this.store.previous(true);
     };
 
     handleClick = (event: MouseEvent<HTMLDivElement>) => {
@@ -396,6 +457,8 @@ export class Carousel<T extends ElementType | undefined = 'div'> extends Compone
             itemsPeek,
             keyboard: _keyboard,
             onChange: _onChange,
+            onSlide: _onSlide,
+            onSlid: _onSlid,
             onClick: _onClick,
             onPointerDown: _onPointerDown,
             onWheel: _onWheel,

@@ -124,17 +124,22 @@ Associate a [`FormLabel`][2] with the input and add help text with `aria-describ
 
 `OTPInput` initializes and disposes the plugin automatically. Pass options as props. Use `onValueChange` for edits and `onComplete` when all slots are filled.
 
+Both callbacks receive the original plugin event as their second argument.
+
+Pass `minLength` to enforce a minimum code length, or `pattern` to provide a custom validation rule.
+
 ### Options
 
 Pass options directly as `OTPInput` props:
 
-| Name        | Type        | Default     | Description                                                                                            |
-| ----------- | ----------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `length`    | number      | Required    | Number of slots.                                                                                       |
-| `type`      | string      | `'numeric'` | Allowed characters: `numeric`, `alphanumeric`, or `alpha`. Sets `inputmode` and `pattern` accordingly. |
-| `mask`      | boolean     | `false`     | If `true`, slots display a dot (`•`) instead of the entered character.                                 |
-| `groups`    | array, null | `null`      | Group sizes used to insert separators (e.g. `[3, 3]`).                                                 |
-| `separator` | string      | `'·'`       | Character rendered between groups.                                                                     |
+| Name               | Type        | Default     | Description                                                                                            |
+| ------------------ | ----------- | ----------- | ------------------------------------------------------------------------------------------------------ |
+| `length`           | number      | Required    | Number of slots.                                                                                       |
+| `type`             | string      | `'numeric'` | Allowed characters: `numeric`, `alphanumeric`, or `alpha`. Sets `inputmode` and `pattern` accordingly. |
+| `mask`             | boolean     | `false`     | If `true`, slots display a dot (`•`) instead of the entered character.                                 |
+| `groups`           | array, null | `null`      | Group sizes used to insert separators (e.g. `[3, 3]`).                                                 |
+| `separator`        | string      | `'·'`       | Character rendered between groups.                                                                     |
+| `pasteTransformer` | function    | —           | Transform pasted text before filtering and applying the length limit.                                  |
 
 ## Accessibility
 

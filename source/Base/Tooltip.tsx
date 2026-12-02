@@ -29,7 +29,7 @@ export const Tooltip = polymorphic<TooltipProps>(
                 className
             )}
             role={role}
-            hidden={!show}
+            hidden={props.hidden ?? !show}
             data-bs-placement={placement}
         >
             <div

@@ -42,8 +42,6 @@ import {
     ChipDismiss,
     ChipIcon,
     ChipImage,
-    ChipInput,
-    ChipInputLabel,
     ClickBoundary,
     CloseButton,
     CodeBlock,
@@ -433,8 +431,6 @@ const examples: [string, ReactElement][] = [
     ],
     ['ChipImage', <ChipImage as={Target} payload={payload} data-example="polymorphic" />],
     ['ChipDismiss', <ChipDismiss as={Target} payload={payload} data-example="polymorphic" />],
-    ['ChipInputLabel', <ChipInputLabel as={Target} payload={payload} data-example="polymorphic" />],
-    ['ChipInput', <ChipInput as={Target} payload={payload} data-example="polymorphic" />],
     [
         'ComboboxOption',
         <ComboboxOption value="option" as={Target} payload={payload} data-example="polymorphic" />
