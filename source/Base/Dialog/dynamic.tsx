@@ -8,7 +8,6 @@ import { lockScroll, unlockScroll } from 'bootstrap/js/src/util/scroll-lock.js';
 import classNames from 'classnames';
 import {
     Component,
-    ComponentPropsWithRef,
     createRef,
     DialogHTMLAttributes,
     ElementType,
@@ -18,7 +17,7 @@ import {
 } from 'react';
 
 import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
-import { AsProps, polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { Breakpoint } from '../../Layout/Grid';
 
 const transitionMilliseconds = (value: string) =>
@@ -46,34 +45,6 @@ export interface DialogProps extends Omit<DialogHTMLAttributes<HTMLDialogElement
 }
 
 export type DialogShowEvent = Event & { relatedTarget: HTMLElement | undefined };
-
-export const DialogHeader = polymorphic<ComponentPropsWithRef<'div'>>(
-    ({ as: Root = 'div', className, ...props }) => (
-        <Root {...props} className={classNames('dialog-header', className)} />
-    )
-);
-DialogHeader.displayName = 'DialogHeader';
-
-export const DialogTitle = polymorphic<ComponentPropsWithRef<'h1'>>(
-    ({ as: Root = 'h1', className, ...props }) => (
-        <Root {...props} className={classNames('dialog-title', className)} />
-    )
-);
-DialogTitle.displayName = 'DialogTitle';
-
-export const DialogBody = polymorphic<ComponentPropsWithRef<'div'>>(
-    ({ as: Root = 'div', className, ...props }) => (
-        <Root {...props} className={classNames('dialog-body', className)} />
-    )
-);
-DialogBody.displayName = 'DialogBody';
-
-export const DialogFooter = polymorphic<ComponentPropsWithRef<'div'>>(
-    ({ as: Root = 'div', className, ...props }) => (
-        <Root {...props} className={classNames('dialog-footer', className)} />
-    )
-);
-DialogFooter.displayName = 'DialogFooter';
 
 export class Dialog<T extends ElementType | undefined = 'dialog'> extends Component<
     PolymorphicClassProps<T, DialogProps>

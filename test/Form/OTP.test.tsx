@@ -106,9 +106,7 @@ it('renders grouped masked slots, sanitizes paste and notifies completion', asyn
     assert.ok(changed.mock.callCount() > 0);
     assert.equal(changed.mock.calls[0].arguments[1].type, 'input.bs.otpInput');
     assert.ok(wrapper.classList.contains('is-invalid'));
-
     unmount();
-
     assert.equal(Plugin.getInstance(wrapper), null);
 });
 

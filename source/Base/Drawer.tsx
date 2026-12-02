@@ -161,9 +161,7 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
         if (this.pendingBreakpoint) {
             this.pendingBreakpoint = false;
 
-            if (this.media?.matches) {
-                this.expanded = true;
-            }
+            if (this.media?.matches) this.expanded = true;
 
             return;
         }

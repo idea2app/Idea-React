@@ -18,9 +18,7 @@ export class ResizableExample extends Component<PropsWithChildren> {
     observer?: ResizeObserver;
 
     @action
-    setWidth = ([entry]: ResizeObserverEntry[]) => {
-        this.width = entry.contentRect.width;
-    };
+    setWidth = ([entry]: ResizeObserverEntry[]) => (this.width = entry.contentRect.width);
 
     componentDidMount() {
         this.observer = new ResizeObserver(this.setWidth);
@@ -33,9 +31,15 @@ export class ResizableExample extends Component<PropsWithChildren> {
 
     render() {
         return (
-            <div className={styles.example}>
-                <div ref={this.resizer} className={styles.resizer} />
-                <div className={styles.content} style={{ width: this.width }}>
+            <div className="position-relative">
+                <div
+                    ref={this.resizer}
+                    className={`${styles.resizer} border border-1 w-100 max-w-100 overflow-auto`}
+                />
+                <div
+                    className="position-absolute top-0 start-0 w-100"
+                    style={{ width: this.width }}
+                >
                     {this.props.children}
                 </div>
             </div>

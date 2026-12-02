@@ -7,7 +7,6 @@ import { ButtonCombobox as Combobox, ComboboxGroup, ComboboxOption } from '../..
 
 it('updates the controlled value when an option is selected', () => {
     const changed = mock.fn();
-
     render(
         <Combobox name="country" value="" placeholder="Choose a country" onChange={changed}>
             <ComboboxOption value="ca">Canada</ComboboxOption>
@@ -39,9 +38,9 @@ it('forwards menu lifecycle events and prevents canceled option additions', () =
     fireEvent.click(screen.getByRole('button'));
     assert.equal(show.mock.calls[0].arguments[0].target, root);
     assert.equal(show.mock.calls[0].arguments[0].type, 'show.bs.combobox');
+
     const option = screen.getByRole('option');
     fireEvent.click(option);
-
     assert.equal(add.mock.calls[0].arguments[0].target, root);
     assert.equal(changed.mock.callCount(), 0);
     assert.equal(screen.getByRole('button').getAttribute('aria-expanded'), 'true');

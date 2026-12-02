@@ -1,5 +1,5 @@
-import { Button } from '../../../../source/Base/Button';
 import { Alert } from '../../../../source/Base/Alert';
+import { Button } from '../../../../source/Base/Button';
 import { Drawer } from '../../../../source/Base/Drawer';
 import { DrawerDemo } from '../../../component/Document/DrawerDemo';
 import { DrawerTriggersGuideDemo } from '../../../component/Document/OverlayGuideDemo';
@@ -157,14 +157,14 @@ Change the appearance of drawers with utilities to better match them to differen
 
 <CodeExample>
     <Drawer
+        className="position-static"
         title="Drawer"
         placement="start"
         theme="dark"
-        className="position-static"
-        open
         modal={false}
         scroll
         backdrop={false}
+        open
     >
         <p>Place drawer content here.</p>
     </Drawer>
@@ -266,12 +266,12 @@ Pass optional `footer` content for action buttons or other content at the bottom
     <Drawer
         id="drawerFooterExample"
         title="Drawer with footer"
-        placement="start"
         className="position-static"
-        open
-        modal={false}
+        placement="start"
         scroll
+        modal={false}
         backdrop={false}
+        open
         footer={
             <>
                 <Button

@@ -17,33 +17,14 @@ import {
     ElementType,
     isValidElement,
     KeyboardEvent,
-    MouseEvent,
-    ReactNode
+    MouseEvent
 } from 'react';
 
-import { dispatchLifecycle, LifecycleCallback } from '../Helper/Lifecycle';
-import { AsProps, polymorphic, PolymorphicClassProps } from '../Helper/Polymorphic';
-import { ListGroup, ListGroupItem } from './ListGroup';
-import { Nav, NavLink, NavProps } from './Nav';
-
-export interface TabProps extends ComponentPropsWithRef<'div'> {
-    eventKey: string;
-    label: ReactNode;
-    disabled?: boolean;
-    hash?: boolean;
-}
-
-export const Tab = polymorphic<TabProps>(
-    ({
-        as: Root = 'div',
-        eventKey: _eventKey,
-        label: _label,
-        disabled: _disabled,
-        hash,
-        ...props
-    }) => <Root {...props} data-bs-hash={hash ? '' : undefined} />
-);
-Tab.displayName = 'Tab';
+import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
+import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { ListGroup, ListGroupItem } from '../ListGroup';
+import { Nav, NavLink, NavProps } from '../Nav';
+import { TabProps } from './static';
 
 export interface TabsProps
     extends

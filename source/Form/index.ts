@@ -2,7 +2,6 @@ export * from './Adorn';
 export * from './Checkbox';
 export * from './Chip';
 export * from './Combobox';
-export * from './Combobox/editor';
 export * from './Control';
 export * from './DatePicker';
 export * from './Feedback';

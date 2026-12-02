@@ -92,8 +92,8 @@ export class DocumentSearch extends Component<DocumentSearchProps> {
                         <li key={href}>
                             <ListGroupItem
                                 href={href}
-                                action
                                 className={`d-grid gap-1 rounded-5 p-4 text-wrap text-decoration-none ${styles.resultItem}`}
+                                action
                                 onClick={this.close}
                             >
                                 <strong>{title}</strong>

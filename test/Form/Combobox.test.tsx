@@ -297,7 +297,6 @@ it('commits editable choices and submits repeated values without splitting comma
         ['art,music', 'design']
     );
     assert.ok(screen.getByRole('button', { name: 'Remove Art and music' }));
-
     unmount();
     assert.equal(container.querySelector('.chip'), null);
 });
@@ -381,7 +380,6 @@ it('binds an existing field and preserves it when disposed', async () => {
     );
     const existing = container.querySelector<HTMLInputElement>('#existing')!;
     await waitFor(() => assert.equal(existing.value, 'editor'));
-
     unmount();
     assert.equal(existing.value, 'editor');
 });

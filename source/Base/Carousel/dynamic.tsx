@@ -25,7 +25,7 @@ import {
 
 import { Icon } from '../../Extension/Icon';
 import { dispatchLifecycle, LifecycleCallback } from '../../Helper/Lifecycle';
-import { polymorphic, PolymorphicClassProps } from '../../Helper/Polymorphic';
+import { PolymorphicClassProps } from '../../Helper/Polymorphic';
 import { Button } from '../Button';
 import {
     CarouselEnds,
@@ -36,26 +36,8 @@ import {
     ScrollCarouselModel
 } from './model';
 import { CarouselScroll } from './scroll';
+import { CarouselSlide, CarouselSlideProps } from './static';
 import styles from './style.module.css';
-
-export interface CarouselSlideProps extends ComponentPropsWithRef<'div'> {
-    interval?: number;
-    active?: boolean;
-}
-
-export const CarouselSlide = polymorphic<CarouselSlideProps>(
-    ({ as: Root = 'div', interval, active, className, children, ...props }) => (
-        <Root
-            {...props}
-            className={classNames('carousel-item', { active }, className)}
-            data-bs-interval={interval}
-        >
-            {children}
-        </Root>
-    )
-);
-
-CarouselSlide.displayName = 'CarouselSlide';
 
 export interface CarouselProps extends Omit<ComponentPropsWithRef<'div'>, 'onChange'> {
     auto?: boolean;

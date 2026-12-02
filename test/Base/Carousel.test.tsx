@@ -344,11 +344,9 @@ it('reverses arrow navigation in right-to-left layouts', () => {
     const carousel = container.firstElementChild!;
 
     fireEvent.keyDown(carousel, { key: 'ArrowLeft' });
-
     assert.equal(screen.getByText('Last').getAttribute('aria-hidden'), 'false');
 
     fireEvent.keyDown(carousel, { key: 'ArrowRight' });
-
     assert.equal(screen.getByText('First').getAttribute('aria-hidden'), 'false');
 });
 

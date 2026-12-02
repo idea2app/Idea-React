@@ -288,7 +288,6 @@ it('restores controlled button visibility after reconfiguration and rapid change
     fireEvent.click(button);
     assert.equal(changed.mock.calls[0].arguments[0], false);
     assert.equal(button.getAttribute('aria-expanded'), 'true');
-
     unmount();
     await setTimeout(0);
     assert.equal(Plugin.getInstance(button), null);

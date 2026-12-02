@@ -3,13 +3,11 @@
 import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
 import { Component, MouseEvent } from 'react';
+import { formatDate } from 'web-utility';
 
 import { Button } from '../../../../source/Base/Button';
 import { DatePickerButton } from '../../../../source/Form/DatePicker';
 import { FormLabel } from '../../../../source/Form/Primitives';
-
-const localDate = (date: Date) =>
-    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
 
 @observer
 export class DatePresets extends Component {
@@ -26,7 +24,7 @@ export class DatePresets extends Component {
         const end = new Date();
         const start = new Date(end);
         start.setDate(end.getDate() - Number(currentTarget.value) + 1);
-        this.dates = [localDate(start), localDate(end)];
+        this.dates = [formatDate(start, 'YYYY-MM-DD'), formatDate(end, 'YYYY-MM-DD')];
         this.version++;
     };
 
