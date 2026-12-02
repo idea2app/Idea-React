@@ -11,6 +11,7 @@ export interface DrawerDemoProps extends Omit<DrawerProps, 'footer'> {
     label: ReactNode;
     title: string;
     footer?: boolean;
+    toggleClassName?: string;
 }
 
 @observer
@@ -22,7 +23,7 @@ export class DrawerDemo extends Component<DrawerDemoProps> {
     hide = action(() => (this.open = false));
 
     render() {
-        const { label, footer, children } = this.props;
+        const { label, footer, children, toggleClassName, ...drawerProps } = this.props;
         const footerNode = footer && (
             <>
                 <Button variant="solid" theme="secondary" onClick={this.hide}>
@@ -36,10 +37,15 @@ export class DrawerDemo extends Component<DrawerDemoProps> {
 
         return (
             <>
-                <Button variant="solid" theme="primary" onClick={this.show}>
+                <Button
+                    className={toggleClassName}
+                    variant="solid"
+                    theme="primary"
+                    onClick={this.show}
+                >
                     {label}
                 </Button>
-                <Drawer {...this.props} footer={footerNode} open={this.open} onDismiss={this.hide}>
+                <Drawer {...drawerProps} footer={footerNode} open={this.open} onDismiss={this.hide}>
                     {children}
                 </Drawer>
             </>

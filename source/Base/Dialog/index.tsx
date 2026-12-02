@@ -94,7 +94,6 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
     focusFrame?: number;
     cancelShowTransition?: () => void;
     unmounting = false;
-    suppressNextShow = false;
 
     get open() {
         return this.element.current?.open ?? false;
@@ -133,8 +132,7 @@ export class Dialog<T extends ElementType | undefined = 'dialog'> extends Compon
         const relatedTarget =
             document.activeElement instanceof HTMLElement ? document.activeElement : undefined;
         const name = this.componentProps.lifecycleName ?? 'dialog';
-        const suppressLifecycle = this.switchingMode || this.suppressNextShow;
-        this.suppressNextShow = false;
+        const suppressLifecycle = this.switchingMode;
 
         if (!suppressLifecycle) {
             const event = dispatchLifecycle(

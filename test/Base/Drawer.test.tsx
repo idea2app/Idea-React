@@ -128,7 +128,7 @@ it('switches responsive drawers between inline content and a closed mobile panel
     const drawer = container.querySelector('dialog')!;
 
     assert.equal(drawer.className, 'lg:drawer drawer-end');
-    assert.equal(drawer.open, true);
+    assert.equal(drawer.open, false);
 
     matches = false;
     act(() => listener?.());
@@ -170,6 +170,11 @@ it('keeps an open modal drawer when responsive dismissal is canceled', t => {
     fireEvent(element, new Event('close'));
 
     assert.equal(hidden.mock.callCount(), 1);
+    assert.equal(element.open, false);
+
+    matches = false;
+    act(() => listener?.());
+
     assert.equal(element.open, true);
 });
 

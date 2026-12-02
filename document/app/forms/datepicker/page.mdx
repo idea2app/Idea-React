@@ -11,8 +11,10 @@ import {
     FormText
 } from '../../../../source/Form';
 import { Button } from '../../../../source/Base/Button';
+import { Icon } from '../../../../source/Extension/Icon';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
+import { DatePresets } from './DatePresets';
 
 <DocumentLayout active="datepicker" upstreamPath="forms/datepicker/">
 
@@ -25,17 +27,15 @@ A flexible calendar and date picker popover with support for input or button tog
 The Bootstrap Datepicker is a wrapper around [Vanilla Calendar Pro][1] that provides a consistent, accessible date selection experience. It supports light/dark themes, input binding, and flexible configuration via React props.
 
 <CodeExample>
-    <FormLabel htmlFor="datepicker1">Datepicker</FormLabel>
-    <DatePicker
-        id="datepicker1"
-        autoComplete="off"
-        placeholder="Choose date…"
-        enhanced
-        className="w-12"
-    />
+    <DatePickerButton
+        leadingIcon="calendar-week"
+        theme="primary"
+        variant="solid"
+        aria-label="Appointment date"
+    >
+        Choose a date…
+    </DatePickerButton>
 </CodeExample>
-
-The example applies a width utility through `className` so the input can accommodate the date format and suggest the expected type of input.
 
 ## How it works
 
@@ -164,6 +164,107 @@ For selecting date ranges that span multiple months, combine `selectionMode="mul
         displayMonthsCount={2}
         selectedDates={['2026-06-25', '2026-07-08']}
     />
+</CodeExample>
+
+### Date presets
+
+Use `selectedDates` to apply common ranges calculated in the local time zone.
+
+<CodeExample source="document/app/forms/datepicker/DatePresets.tsx">
+    <DatePresets />
+</CodeExample>
+
+### Input with calendar button
+
+Use `FormAdornment` with a separate button to open the calendar while keeping the input editable.
+
+<CodeExample>
+    <FormField>
+        <FormLabel htmlFor="datepickerToggleInput">Departure date</FormLabel>
+        <FormAdornment as="div" className="w-12">
+            <DatePicker
+                id="datepickerToggleInput"
+                name="departure"
+                autoComplete="off"
+                placeholder="DD/MM/YYYY"
+                aria-describedby="datepickerToggleHelp"
+                enhanced
+                ghost
+                options={{ toggleElement: '#datepickerToggleButton', showOnFocus: false, locale: 'en-GB' }}
+            />
+            <Button id="datepickerToggleButton" type="button" icon aria-label="Choose departure date">
+                <Icon name="calendar-week" aria-hidden="true" />
+            </Button>
+        </FormAdornment>
+        <FormText id="datepickerToggleHelp">Enter DD/MM/YYYY, or use the calendar button.</FormText>
+    </FormField>
+</CodeExample>
+
+### Date of birth
+
+Set a minimum date and disable future dates. Use the calendar heading to choose a month or year.
+
+<CodeExample>
+    <FormField>
+        <FormLabel htmlFor="datepickerBirthday">Date of birth</FormLabel>
+        <FormAdornment as="div" className="w-12">
+            <DatePicker
+                id="datepickerBirthday"
+                name="birthday"
+                min="1900-01-01"
+                autoComplete="bday"
+                placeholder="DD/MM/YYYY"
+                aria-describedby="datepickerBirthdayHelp"
+                enhanced
+                ghost
+                options={{
+                    toggleElement: '#datepickerBirthdayButton',
+                    showOnFocus: false,
+                    locale: 'en-GB',
+                    vcpOptions: { disableDatesFuture: true }
+                }}
+            />
+            <Button id="datepickerBirthdayButton" type="button" icon aria-label="Choose date of birth">
+                <Icon name="calendar-week" aria-hidden="true" />
+            </Button>
+        </FormAdornment>
+        <FormText id="datepickerBirthdayHelp">Enter DD/MM/YYYY. Use the calendar heading to move across years.</FormText>
+    </FormField>
+</CodeExample>
+
+### Input
+
+An enhanced input can open the calendar on focus. Use a native date input when the browser's calendar meets your needs.
+
+<CodeExample>
+    <FormField>
+        <FormLabel htmlFor="datepickerInput">Appointment date</FormLabel>
+        <DatePicker
+            id="datepickerInput"
+            autoComplete="off"
+            placeholder="MM/DD/YYYY"
+            aria-describedby="datepickerInputHelp"
+            enhanced
+            className="w-12"
+            options={{ locale: 'en-US' }}
+        />
+        <FormText id="datepickerInputHelp">Enter a date or choose one from the calendar.</FormText>
+    </FormField>
+</CodeExample>
+
+## Sizing
+
+Set `controlSize` to change the input size.
+
+<CodeExample>
+    <FormField className="w-12">
+        <FormLabel htmlFor="datepickerSmall">Small</FormLabel>
+        <DatePicker id="datepickerSmall" autoComplete="off" placeholder="Choose date…" enhanced controlSize="sm" />
+        <FormLabel htmlFor="datepickerDefault">Default</FormLabel>
+        <DatePicker id="datepickerDefault" autoComplete="off" placeholder="Choose date…" enhanced />
+        <FormLabel htmlFor="datepickerLarge">Large</FormLabel>
+        <DatePicker id="datepickerLarge" autoComplete="off" placeholder="Choose date…" enhanced controlSize="lg" />
+    </FormField>
 </CodeExample>
 
 ## Options
@@ -371,6 +472,31 @@ Use `datepickerTheme` to set the datepicker popup’s theme independently of the
 For popup calendars, pass `open` and update it from `onOpenChange` to control visibility. Without `open`, the input or button keeps its usual interaction. These props apply to enhanced inputs and buttons, not native or inline calendars.
 
 `onShow`, `onShown`, `onHide`, and `onHidden` receive the plugin's popup lifecycle events. Call `preventDefault()` in `onShow` or `onHide` to cancel the operation. `onDatesChange` also receives the plugin event as its second argument.
+
+### Form submission
+
+Give the enhanced input a `name` and an ISO initial value. The displayed date is localized, while the submitted value uses `YYYY-MM-DD`. Reset restores the initial selection.
+
+<CodeExample>
+    <Form>
+        <FormField className="w-12">
+            <FormLabel htmlFor="datepickerSubmit">Departure date</FormLabel>
+            <DatePicker
+                id="datepickerSubmit"
+                name="departure"
+                defaultValue="2026-10-05"
+                autoComplete="off"
+                enhanced
+            />
+        </FormField>
+        <div className="d-flex gap-2 mt-3">
+            <Button type="submit" theme="primary" variant="solid">Submit</Button>
+            <Button type="reset" theme="secondary" variant="outline">Reset</Button>
+        </div>
+    </Form>
+</CodeExample>
+
+Multiple dates and ranges submit comma-separated ISO dates. Disabled fields are omitted. Validate submitted dates on your server.
 
 ### Options
 

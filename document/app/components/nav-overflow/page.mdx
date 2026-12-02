@@ -6,6 +6,7 @@ import { NavOverflow } from '../../../../source/Base/NavOverflow';
 import { Icon } from '../../../../source/Extension/Icon';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { CodeExample } from '../../../component/Document/Example';
+import { ResizableExample } from './ResizableExample';
 
 <DocumentLayout active="nav-overflow" upstreamPath="components/nav-overflow/">
 
@@ -31,9 +32,10 @@ Here’s what you need to know before getting started:
 
 ## Examples
 
-Wrap the links in `<NavOverflow id="…">`. When items don’t fit, they’ll automatically move to a "More" menu. Resize the browser to see how nav items automatically move to the "More" menu as space becomes limited.
+Wrap the links in `<NavOverflow id="…">`. When items don’t fit, they’ll automatically move to a "More" menu. Drag the bottom-right corner of the container to change its width.
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-7" variant="pills">
         <NavLink active aria-current="page" href="#">
             {'Home'}
@@ -53,14 +55,15 @@ Wrap the links in `<NavOverflow id="…">`. When items don’t fit, they’ll au
 
         <NavLink href="#">{'Help'}</NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ### With tabs
 
 The overflow pattern works seamlessly with tabbed navigation:
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-6" variant="tabs">
         <NavLink active aria-current="page" href="#">
             {'Overview'}
@@ -78,12 +81,13 @@ The overflow pattern works seamlessly with tabbed navigation:
 
         <NavLink href="#">{'Related'}</NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ### With underline
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-5" variant="underline">
         <NavLink active aria-current="page" href="#">
             {'Home'}
@@ -99,14 +103,15 @@ The overflow pattern works seamlessly with tabbed navigation:
 
         <NavLink href="#">{'Contact'}</NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ### Keep items visible
 
 Pass `className="nav-overflow-keep"` to any item that should never be moved to the overflow menu. These items remain visible regardless of available space—useful for high-priority items like "Home" or action buttons.
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-4" variant="pills">
         <NavLink active aria-current="page" href="#" className="nav-overflow-keep">
             {'Home'}
@@ -126,14 +131,15 @@ Pass `className="nav-overflow-keep"` to any item that should never be moved to t
             {'Contact'}
         </NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ### With disabled items
 
 Disabled states are preserved when items move to the overflow menu:
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-3" variant="pills">
         <NavLink active aria-current="page" href="#">
             {'Active'}
@@ -151,14 +157,15 @@ Disabled states are preserved when items move to the overflow menu:
 
         <NavLink href="#">{'Even more'}</NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ### In a navbar
 
 The nav overflow pattern can also be used within a [navbar][4] for horizontal navigation that adapts to available space:
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <Navbar expand className="bg-1">
         <Container fluid>
             <NavbarBrand href="#">{'Brand'}</NavbarBrand>
@@ -178,14 +185,15 @@ The nav overflow pattern can also be used within a [navbar][4] for horizontal na
             </NavOverflow>
         </Container>
     </Navbar>
-
+    </ResizableExample>
 </CodeExample>
 
 ### With menus
 
 A nav item that already hosts a [menu][5] becomes a submenu of the overflow menu. Its nested submenus stay intact.
 
-<CodeExample>
+<CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
+    <ResizableExample>
     <NavOverflow id="overflow-example-1" variant="pills">
         <NavLink active aria-current="page" href="#">
             {'Home'}
@@ -221,7 +229,7 @@ A nav item that already hosts a [menu][5] becomes a submenu of the overflow menu
 
         <NavLink href="#">{'Help'}</NavLink>
     </NavOverflow>
-
+    </ResizableExample>
 </CodeExample>
 
 ## Customizing the toggle

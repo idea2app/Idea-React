@@ -3,7 +3,7 @@ import { ButtonGroup } from '../../../../source/Base/ButtonGroup';
 import { Icon } from '../../../../source/Extension/Icon';
 import { Container } from '../../../../source/Layout/Grid';
 import { Navbar, NavbarBrand, NavbarNav } from '../../../../source/Base/Navbar';
-import { Checkbox, FormControl, FormField, FormLabel } from '../../../../source/Form';
+import { Checkbox, Form, FormControl, FormField, FormLabel } from '../../../../source/Form';
 import {
     Menu,
     MenuItem,
@@ -231,11 +231,7 @@ action.
 We use utility classes to display menus in our docs examples, but they’re not required for your own use.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem>Action</MenuItem>
         <MenuItem>Another action</MenuItem>
         <MenuItem>Something else here</MenuItem>
@@ -245,11 +241,7 @@ We use utility classes to display menus in our docs examples, but they’re not 
 You can also create non-interactive menu items with `MenuText`. Feel free to style further with custom CSS or text utilities.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuText>Menu item text</MenuText>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
@@ -262,11 +254,7 @@ You can also create non-interactive menu items with `MenuText`. Feel free to sty
 Pass `active` to `MenuItem` to style them as the active selection. To convey the active state to assistive technologies, use the `aria-current` attribute — using the `page` value for the current page, or `true` for the current item in a set.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem href="#active">Regular link</MenuItem>
         <MenuItem active href="#active">
             Active link
@@ -280,11 +268,7 @@ Pass `active` to `MenuItem` to style them as the active selection. To convey the
 Pass `disabled` to `MenuItem` to style them as disabled.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem href="#disabled">Regular link</MenuItem>
         <MenuItem disabled href="#disabled">
             Disabled link
@@ -298,15 +282,22 @@ Pass `disabled` to `MenuItem` to style them as disabled.
 You can use the `theme` prop to apply a theme color to a menu item.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem theme="primary">Primary action</MenuItem>
-        <MenuItem theme="success">Success action</MenuItem>
-        <MenuItem theme="danger">Delete</MenuItem>
-    </MenuPanel>
+    <div className="d-flex flex-wrap gap-3">
+        {[false, true].map(active => (
+            <MenuPanel
+                key={String(active)}
+                show
+                className="position-static max-w-100"
+                style={{ width: 'fit-content' }}
+            >
+                {['primary', 'secondary', 'success', 'danger'].map(theme => (
+                    <MenuItem key={theme} href="#variants" {...{ theme, active }}>
+                        {theme.charAt(0).toUpperCase() + theme.slice(1)} link
+                    </MenuItem>
+                ))}
+            </MenuPanel>
+        ))}
+    </div>
 </CodeExample>
 
 ### Icons
@@ -314,18 +305,14 @@ You can use the `theme` prop to apply a theme color to a menu item.
 Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Icon`][3] component.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem>
-            <MenuItemIcon name="pencil" />
-            Edit
-        </MenuItem>
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem>
             <MenuItemIcon name="copy" />
-            Duplicate
+            Copy
+        </MenuItem>
+        <MenuItem>
+            <MenuItemIcon name="scissors" />
+            Cut
         </MenuItem>
         <MenuDivider />
         <MenuItem theme="danger">
@@ -340,21 +327,16 @@ Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Ic
 Use `MenuItemContent` for a flex column layout and `MenuItemDescription` for secondary text below the main label.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem>
-            <MenuItemIcon name="person" />
             <MenuItemContent>
-                Profile<MenuItemDescription>View your profile and settings</MenuItemDescription>
+                Publish now
+                <MenuItemDescription>Make this page visible immediately</MenuItemDescription>
             </MenuItemContent>
         </MenuItem>
         <MenuItem>
-            <MenuItemIcon name="gear" />
             <MenuItemContent>
-                Settings<MenuItemDescription>Manage your preferences</MenuItemDescription>
+                Schedule<MenuItemDescription>Set a future publish date</MenuItemDescription>
             </MenuItemContent>
         </MenuItem>
     </MenuPanel>
@@ -365,18 +347,38 @@ Use `MenuItemContent` for a flex column layout and `MenuItemDescription` for sec
 Pass `selected` to `MenuItem` to indicate the current selection.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuItem selected>
-            <MenuItemCheck />
-            Selected option
-        </MenuItem>
-        <MenuItem>Another option</MenuItem>
-        <MenuItem>Something else</MenuItem>
-    </MenuPanel>
+    <div className="d-flex flex-wrap gap-3">
+        <Menu label="Select status">
+            <MenuItem selected>
+                <MenuItemContent>
+                    Selected menu item
+                    <MenuItemDescription>Currently visible to users</MenuItemDescription>
+                </MenuItemContent>
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem>
+                <MenuItemContent>
+                    Default menu item
+                    <MenuItemDescription>Not yet published</MenuItemDescription>
+                </MenuItemContent>
+                <MenuItemCheck />
+            </MenuItem>
+        </Menu>
+        <Menu label="Select status">
+            <MenuItem>
+                Default menu item
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem selected>
+                Selected menu item
+                <MenuItemCheck />
+            </MenuItem>
+            <MenuItem>
+                Default menu item
+                <MenuItemCheck />
+            </MenuItem>
+        </Menu>
+    </div>
 </CodeExample>
 
 ## Menu content
@@ -386,13 +388,10 @@ Pass `selected` to `MenuItem` to indicate the current selection.
 Add a header to label sections of actions in any menu.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
-        <MenuHeader>Menu header</MenuHeader>
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem href="#menu-items">Action</MenuItem>
+        <MenuItem href="#menu-items">Another action</MenuItem>
+        <MenuHeader>Menu header</MenuHeader>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuItem href="#menu-items">Something else here</MenuItem>
     </MenuPanel>
@@ -403,11 +402,7 @@ Add a header to label sections of actions in any menu.
 Separate groups of related menu items with a divider.
 
 <CodeExample>
-    <MenuPanel
-        show
-        className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
-    >
+    <MenuPanel show className="position-static max-w-100" style={{ width: 'fit-content' }}>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuItem href="#menu-items">Something else here</MenuItem>
@@ -424,7 +419,7 @@ Place any freeform text within a menu with text and use [margin][4] and [padding
     <MenuPanel
         show
         className="position-static max-w-100"
-        style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
+        style={{ width: 'fit-content', ...{ '--bs-menu-min-width': 'min(240px, 100%)' } }}
     >
         <div className="p-3 text-body-secondary">
             <p>Some example text that’s free-flowing within the menu.</p>
@@ -443,31 +438,53 @@ Put a form within a menu, or make it into a menu, and use [margin][4] and [paddi
         className="position-static max-w-100"
         style={{ width: 300, ...{ '--bs-menu-min-width': 'min(300px, 100%)' } }}
     >
-        <form className="p-3">
-            <FormField className="mb-3">
+        <Form className="d-flex flex-column gap-3 p-3">
+            <div>
                 <FormLabel htmlFor="menuEmail">Email address</FormLabel>
                 <FormControl id="menuEmail" type="email" placeholder="email@example.com" />
-            </FormField>
-            <FormField className="mb-3">
+            </div>
+            <div>
                 <FormLabel htmlFor="menuPassword">Password</FormLabel>
                 <FormControl id="menuPassword" type="password" placeholder="Password" />
+            </div>
+            <FormField>
+                <Checkbox id="menuCheck" />
+                <FormLabel htmlFor="menuCheck" plain>
+                    Example new checkbox
+                </FormLabel>
             </FormField>
-            <FormLabel className="mb-3">
-                <Checkbox /> Remember me
-            </FormLabel>
-            <Button type="submit" variant="solid" theme="primary">
-                Sign in
-            </Button>
-        </form>
-        <MenuDivider />
-        <MenuItem href="#forms">New around here? Sign up</MenuItem>
-        <MenuItem href="#forms">Forgot password?</MenuItem>
+            <div className="vstack gap-2">
+                <Button type="submit" variant="solid" theme="primary">
+                    Sign in
+                </Button>
+                <a className="theme-secondary" href="#forms">
+                    New around here? Sign up
+                </a>
+                <a className="theme-secondary" href="#forms">
+                    Forgot password?
+                </a>
+            </div>
+        </Form>
     </MenuPanel>
 </CodeExample>
 
 ## Scrollable menus
 
 Assign `--bs-menu-max-height` and `--bs-menu-overflow-y` custom properties to constrain the menu height and enable scrolling.
+
+<CodeExample>
+    <MenuPanel
+        show
+        className="position-static"
+        style={{ '--bs-menu-max-height': '145px', '--bs-menu-overflow-y': 'auto' }}
+    >
+        {Array.from({ length: 8 }, (_, index) => (
+            <MenuItem key={index}>Item {index + 1}</MenuItem>
+        ))}
+    </MenuPanel>
+</CodeExample>
+
+You can also pass `scrollable` to make the menu scrollable. This assumes a generally safe maximum height of `80dvh` and sets the overflow for you.
 
 <CodeExample>
     <Menu label="Scrollable menu" scrollable>
@@ -497,8 +514,6 @@ Assign `--bs-menu-max-height` and `--bs-menu-overflow-y` custom properties to co
         <MenuItem href="#scrollable-menus">Item 20</MenuItem>
     </Menu>
 </CodeExample>
-
-You can also pass `scrollable` to make the menu scrollable. This assumes a generally safe maximum height of `80dvh` and sets the overflow for you.
 
 ## Submenus
 

@@ -6,12 +6,7 @@ import { ChangeEvent, Component, createRef } from 'react';
 import { Button } from '../../../../source/Base/Button';
 import { CloseButton } from '../../../../source/Base/CloseButton';
 import { Dialog } from '../../../../source/Base/Dialog';
-import {
-    MenuItem,
-    MenuItemContent,
-    MenuItemDescription,
-    MenuPanel
-} from '../../../../source/Base/Menu';
+import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
 import { Placeholder } from '../../../../source/Base/Placeholder';
 import { Icon } from '../../../../source/Extension/Icon';
 import { FormAdornment, FormAdornmentIcon, FormGhost } from '../../../../source/Form';
@@ -92,28 +87,21 @@ export class DocumentSearch extends Component<DocumentSearchProps> {
             </div>
         ) : (
             <>
-                <MenuPanel
-                    as="ul"
-                    className="position-static w-100 list-unstyled my-5"
-                    aria-label="Search results"
-                    show
-                >
+                <ListGroup as="ul" className="gap-2 my-5 list-unstyled" aria-label="Search results">
                     {results.map(({ href, title, description }) => (
                         <li key={href}>
-                            <MenuItem
+                            <ListGroupItem
                                 href={href}
-                                variant={false}
+                                action
                                 className={`d-grid gap-1 rounded-5 p-4 text-wrap text-decoration-none ${styles.resultItem}`}
                                 onClick={this.close}
                             >
-                                <MenuItemContent as="strong">{title}</MenuItemContent>
-                                <MenuItemDescription className="fg-2 text-sm">
-                                    {description}
-                                </MenuItemDescription>
-                            </MenuItem>
+                                <strong>{title}</strong>
+                                <small className="fg-2 text-sm text-truncate">{description}</small>
+                            </ListGroupItem>
                         </li>
                     ))}
-                </MenuPanel>
+                </ListGroup>
                 {!results.length && <p role="status">No results found.</p>}
             </>
         );

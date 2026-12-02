@@ -39,6 +39,21 @@ Use `Chip` for each chip. It renders a `span` by default; set `as="button"` when
     </div>
 </CodeExample>
 
+### Interactive chips
+
+Use a button for an action or a link for navigation. Interactive chips have hover and keyboard focus feedback.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-2">
+        <Chip as="button" theme="success">
+            Action chip
+        </Chip>
+        <Chip as="a" href="#chip-input" theme="danger">
+            Link chip
+        </Chip>
+    </div>
+</CodeExample>
+
 ### Themed chips
 
 Set `theme` to color your chips. Chips are subtle by default as this allows for a clear, themed active state.

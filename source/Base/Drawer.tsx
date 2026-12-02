@@ -162,7 +162,6 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
             this.pendingBreakpoint = false;
 
             if (this.media?.matches) {
-                if (this.dialog.current) this.dialog.current.suppressNextShow = true;
                 this.expanded = true;
             }
 
@@ -200,8 +199,8 @@ export class Drawer<T extends ElementType | undefined = 'dialog'> extends Compon
                 as={this.componentProps.as}
                 {...props}
                 ref={this.dialog}
-                open={this.expanded || open}
-                modal={this.expanded ? false : (modal ?? !(scroll && backdrop === false))}
+                open={!this.expanded && open}
+                modal={modal ?? !(scroll && backdrop === false)}
                 scroll={scroll}
                 backdrop={backdrop}
                 dialog={false}
