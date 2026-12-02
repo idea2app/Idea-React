@@ -1,8 +1,8 @@
 import classNames from 'classnames';
 import { ComponentProps, FC } from 'react';
 
-import { Stack } from '../../../../source/Base/Stack';
 import { Chip, ChipIcon } from '../../../../source/Form/Chip';
+import { Stack } from '../../../../source/Helper/Stack';
 import { site } from '../../../app/site';
 
 const upstreamTitle = 'Bootstrap documentation';

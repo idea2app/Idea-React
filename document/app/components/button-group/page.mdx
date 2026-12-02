@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import { Button } from '../../../../source/Base/Button';
 import { ButtonGroup, ButtonToolbar } from '../../../../source/Base/ButtonGroup';
 import { ToggleButton } from '../../../../source/Base/ToggleButton';
@@ -296,7 +297,7 @@ Feel free to mix input groups with button groups in your toolbars. As in the exa
 need spacing utilities through `className` to lay them out.
 
 <CodeExample>
-    <div className="d-flex gap-3 flex-column">
+    <Stack gap={3}>
         <ButtonToolbar role="toolbar" aria-label="Toolbar with button groups">
             <ButtonGroup role="group" aria-label="First group">
                 <Button variant="outline" theme="secondary">
@@ -351,7 +352,7 @@ need spacing utilities through `className` to lay them out.
                 />
             </InputGroup>
         </ButtonToolbar>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Sizing
@@ -359,7 +360,7 @@ need spacing utilities through `className` to lay them out.
 Set the `size` prop on `ButtonGroup` to resize its buttons together. Set it on each group independently when nesting multiple groups.
 
 <CodeExample>
-    <div className="d-flex gap-3 flex-column align-items-start">
+    <Stack gap={3} className="align-items-start">
         <ButtonGroup size="lg" role="group" aria-label="Large button group">
             <Button variant="outline" theme="primary">
                 Left
@@ -404,7 +405,7 @@ Set the `size` prop on `ButtonGroup` to resize its buttons together. Set it on e
                 Right
             </Button>
         </ButtonGroup>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Nesting

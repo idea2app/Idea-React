@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import { Ratio } from '../../../../source/Layout/Ratio';
 
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -39,13 +40,13 @@ export const ratios = [
     { aspectRatio: '21x9', label: '21×9', width: 'w-100' }
 ];
 
-<div className="d-flex flex-column align-items-start gap-3">
+<Stack gap={3} className="align-items-start">
     {ratios.map(({ aspectRatio, label, width }) => (
         <Ratio key={aspectRatio} aspectRatio={aspectRatio} className={`${width} border rounded`}>
             {label}
         </Ratio>
     ))}
-</div>
+</Stack>
 
 ## Custom ratios
 

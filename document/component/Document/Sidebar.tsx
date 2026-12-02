@@ -2,8 +2,8 @@ import classNames from 'classnames';
 import { FC } from 'react';
 
 import { Nav, NavItem, NavLink } from '../../../source/Base/Nav';
-import { Stack } from '../../../source/Base/Stack';
 import { Icon } from '../../../source/Extension/Icon';
+import { Stack } from '../../../source/Helper/Stack';
 import nextConfig from '../../next.config.ts';
 import * as style from './style.module.less';
 
@@ -130,6 +130,18 @@ export const documentGroups: NavGroup[] = [
         itemHref: 'layout/',
         slug: 'layout',
         items: [{ label: 'Grid', slug: 'grid' }]
+    },
+    {
+        label: 'Helpers',
+        icon: 'tools',
+        iconClassName: 'fg-info',
+        href: 'helpers/stacks/',
+        itemHref: 'helpers/',
+        slug: 'helpers',
+        items: [
+            { label: 'Icon link', slug: 'icon-link' },
+            { label: 'Stacks', slug: 'stacks' }
+        ]
     },
     {
         label: 'Utilities',

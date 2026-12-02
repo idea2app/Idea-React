@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import { Button } from '../../../../source/Base/Button';
 import { Nav, NavItem, NavLink } from '../../../../source/Base/Nav';
 import { Icon } from '../../../../source/Extension/Icon';
@@ -113,22 +114,22 @@ export const footerSections = [
         <form>
           <h5>Subscribe to our newsletter</h5>
           <p>Monthly digest of what's new and exciting from us.</p>
-          <div className="d-flex flex-column sm:flex-row w-100 gap-2">
+          <Stack gap={2} className="sm:flex-row w-100">
             <label htmlFor="newsletter1" className="visually-hidden">Email address</label>
             <FormControl id="newsletter1" type="email" placeholder="Email address" />
             <Button variant="solid" theme="primary">Subscribe</Button>
-          </div>
+          </Stack>
         </form>
       </Col>
     </Row>
 
-    <div className="d-flex flex-column sm:flex-row justify-content-between py-4 my-4 border-top">
+    <Stack className="sm:flex-row justify-content-between py-4 my-4 border-top">
       <p>&copy; {new Date().getFullYear()} Company, Inc. All rights reserved.</p>
       <ul className="list-unstyled d-flex">
         <li className="ms-3"><a className="theme-inverse" href="#" aria-label="Instagram"><Icon name="instagram" size={1.5} /></a></li>
         <li className="ms-3"><a className="theme-inverse" href="#" aria-label="Facebook"><Icon name="facebook" size={1.5} /></a></li>
       </ul>
-    </div>
+    </Stack>
 
   </footer>
 </Container>

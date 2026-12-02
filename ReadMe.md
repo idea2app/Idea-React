@@ -62,6 +62,12 @@ A **[React][1] advanced components library** based on [TypeScript][2] & [Bootstr
 1. [Images](source/Content/Image.tsx)
 2. [Tables](source/Content/Tables.tsx)
 
+### Helper components
+
+1. [Icon Link](source/Helper/IconLink.tsx)
+2. [Stack](source/Helper/Stack.tsx)
+3. [Vertical Rule](source/Helper/VerticalRule.tsx)
+
 ### Form components
 
 1. [Form, Fieldset, Field, Group, Field Content & Label](source/Form/Primitives.tsx)
