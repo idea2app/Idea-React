@@ -1,0 +1,52 @@
+import { Stack } from '../../../../source/Helper/Stack';
+import { VerticalRule } from '../../../../source/Helper/VerticalRule';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="vertical-rule" upstreamPath="helpers/vertical-rule/">
+
+# Vertical rule
+
+Use `VerticalRule` to add vertical dividers to a layout.
+
+## How it works
+
+- The divider uses the border width and color provided by Bootstrap's CSS variables.
+- It has a minimum height of `1em` and stretches within flex layouts.
+- Customize its appearance with CSS variables or utilities.
+
+## Example
+
+<CodeExample>
+    <VerticalRule />
+</CodeExample>
+
+Vertical rules stretch to the height of their flex container:
+
+<CodeExample>
+    <div className="d-flex" style={{ height: 200 }}>
+        <VerticalRule />
+    </div>
+</CodeExample>
+
+## With stacks
+
+Use a vertical rule between items in a horizontal [stack][1].
+
+<CodeExample>
+    <Stack direction="horizontal" gap={3}>
+        <div className="p-2">First item</div>
+        <div className="p-2 ms-auto">Second item</div>
+        <VerticalRule />
+        <div className="p-2">Third item</div>
+    </Stack>
+</CodeExample>
+
+## CSS
+
+Set `--bs-vr-border-width` to change the width. When it is not set, the divider uses
+`--bs-border-width`.
+
+</DocumentLayout>
+
+[1]: ../stacks/

@@ -79,6 +79,30 @@ When `defaultValue` or a controlled `value` is set, [`FormLabel`][2] automatical
     </FormFloatingLabel>
 </CodeExample>
 
+Place validation feedback after the `FormFloatingLabel` inside a `FormField`, and associate the
+message with the input.
+
+<CodeExample>
+    <FormField>
+        <FormFloatingLabel>
+            <FormLabel htmlFor="floatingInputInvalidFeedback" plain>
+                Email address
+            </FormLabel>
+            <FormControl
+                type="email"
+                id="floatingInputInvalidFeedback"
+                placeholder="name@example.com"
+                defaultValue="test@"
+                validation="invalid"
+                aria-describedby="floatingInputInvalidFeedbackText"
+            />
+        </FormFloatingLabel>
+        <FormFeedback id="floatingInputInvalidFeedbackText">
+            Enter a valid email address.
+        </FormFeedback>
+    </FormField>
+</CodeExample>
+
 ## Textareas
 
 By default, [`FormTextArea`][1] has the same height as [`FormControl`][1].

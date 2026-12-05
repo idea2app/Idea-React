@@ -1,0 +1,108 @@
+import { Stack } from '../../../../source/Helper/Stack';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="colors" upstreamPath="utilities/colors/">
+
+# Colors
+
+Do not convey meaning through color alone. Verify contrast for the chosen foreground and background.
+
+## Colors
+
+Use `fg-{color}` or `fg-emphasis-{color}` for theme-aware text. Use [link utilities][1] for
+links with hover and focus states.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {[
+            'primary',
+            'accent',
+            'success',
+            'danger',
+            'warning',
+            'info',
+            'inverse',
+            'secondary'
+        ].flatMap(color => [
+            <div key={color} className={`fg-${color}`}>{`fg-${color}`}</div>,
+            <div
+                key={`${color}-emphasis`}
+                className={`fg-emphasis-${color}`}
+            >{`fg-emphasis-${color}`}</div>
+        ])}
+        {['body', '1', '2', '3', '4'].map(color => (
+            <div key={color} className={`fg-${color}`}>{`fg-${color}`}</div>
+        ))}
+        <div className="fg-black bg-white">fg-black</div>
+        <div className="fg-white bg-black">fg-white</div>
+    </Stack>
+</CodeExample>
+
+## Opacity
+
+`fg-opacity-10` through `fg-opacity-100` mix the text color with transparent.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {[100, 90, 80, 70, 60, 50, 40, 30, 20, 10].map(value => (
+            <div
+                key={value}
+                className={`fg-primary fg-opacity-${value}`}
+            >{`${value}% primary text`}</div>
+        ))}
+    </Stack>
+</CodeExample>
+
+## Contrast colors
+
+`fg-contrast-{color}` selects the foreground intended for the corresponding solid background.
+It can also be combined with opacity utilities.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {['primary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse', 'secondary'].map(
+            color => (
+                <div
+                    key={color}
+                    className={`p-2 bg-${color} fg-contrast-${color}`}
+                >{`fg-contrast-${color}`}</div>
+            )
+        )}
+        {[100, 90, 80, 70, 60, 50, 40, 30, 20, 10].map(value => (
+            <div
+                key={value}
+                className={`p-2 bg-primary fg-contrast-primary fg-opacity-${value}`}
+            >{`${value}% contrast text`}</div>
+        ))}
+    </Stack>
+</CodeExample>
+
+## Reset color
+
+`fg-reset` makes text or a link inherit its parent's color.
+
+<CodeExample>
+    <p className="fg-danger">
+        {'Danger text with a '}
+        <a href="#content">normal link</a>
+        {' and a '}
+        <a href="#content" className="fg-reset">
+            reset link
+        </a>
+        .
+    </p>
+</CodeExample>
+
+## Specificity
+
+If another selector overrides a color utility, apply it to a suitable nested element or adjust
+the competing selector.
+
+## CSS
+
+The utilities set `--bs-fg` and `color`; opacity utilities mix the color with transparent.
+
+</DocumentLayout>
+
+[1]: /utilities/link/

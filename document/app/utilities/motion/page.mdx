@@ -5,6 +5,7 @@ import { Spinner } from '../../../../source/Base/Spinner';
 import { FormControl } from '../../../../source/Form/Control';
 
 import { DocumentLayout } from '../../../component/Document/Layout';
+import * as style from './style.module.less';
 
 <DocumentLayout active="motion" upstreamPath="utilities/motion/">
 
@@ -107,7 +108,7 @@ Override the fade duration and easing with the Bootstrap CSS tokens:
 }
 ```
 
-<Fade in className="custom-fade">
+<Fade in className={style.customFade}>
     <div className="p-3 border rounded">A slower fade transition.</div>
 </Fade>
 

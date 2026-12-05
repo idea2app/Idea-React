@@ -1,0 +1,74 @@
+import { Stack } from '../../../../source/Helper/Stack';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="border-color" upstreamPath="utilities/border-color/">
+
+# Border color
+
+## Colors
+
+Use `border-{color}` or `border-subtle-{color}` with a border utility. Theme colors adapt to
+light and dark modes. Additional colors include `bg`, `body`, `muted`, `subtle`, `emphasized`,
+`black`, and `white`.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {['primary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse', 'secondary'].map(
+            color => (
+                <div key={color} className={`border border-5 border-${color} p-2`}>
+                    {color}
+                </div>
+            )
+        )}
+        {['primary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse', 'secondary'].map(
+            color => (
+                <div
+                    key={color}
+                    className={`border border-5 border-subtle-${color} p-2`}
+                >{`${color} subtle`}</div>
+            )
+        )}
+        {['bg', 'body', 'muted', 'subtle', 'emphasized', 'black', 'white'].map(color => (
+            <div key={color} className={`border border-5 border-${color} p-2`}>
+                {color}
+            </div>
+        ))}
+    </Stack>
+</CodeExample>
+
+## Nested elements
+
+Border colors use the non-inheriting `--bs-bc` variable, so a parent's color utility does not
+recolor nested borders.
+
+<CodeExample>
+    <div className="p-3 border border-danger rounded-5">
+        Parent with a danger border
+        <div className="border p-3 mt-3">Nested default border</div>
+    </div>
+</CodeExample>
+
+## Opacity
+
+Apply `border-opacity-10` through `border-opacity-100` to the same element as the border color.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {[100, 90, 80, 70, 60, 50, 40, 30, 20, 10].map(value => (
+            <div
+                key={value}
+                className={`border border-5 border-primary border-opacity-${value} p-2`}
+            >
+                {`${value}% opacity`}
+            </div>
+        ))}
+    </Stack>
+</CodeExample>
+
+## CSS
+
+Border color utilities set `--bs-bc` and `border-color`; opacity utilities mix the color with
+transparent. Override `--bs-border-color` to change the inherited default border color instead.
+
+</DocumentLayout>

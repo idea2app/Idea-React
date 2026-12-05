@@ -1,0 +1,41 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="align-items" upstreamPath="utilities/align-items/">
+
+# Align items
+
+## Overview
+
+Use `align-items` utilities on flex containers to align children on the cross axis: vertical
+for rows and horizontal for columns. Values are `start`, `end`, `center`, `baseline`, and
+`stretch`.
+
+## Basic usage
+
+<CodeExample>
+    {['start', 'end', 'center', 'baseline', 'stretch'].map(value => (
+        <div
+            key={value}
+            className={`d-flex align-items-${value} mb-3 bg-2`}
+            style={{ height: '100px' }}
+        >
+            {['Align', 'Items', value].map(item => (
+                <div key={item} className="p-2 theme-primary theme-contrast">
+                    {item}
+                </div>
+            ))}
+        </div>
+    ))}
+</CodeExample>
+
+## Responsive
+
+Add a breakpoint prefix, for example `md:align-items-center`, to apply a value at that
+viewport width and above.
+
+## CSS
+
+These utilities set `align-items`.
+
+</DocumentLayout>

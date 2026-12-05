@@ -1,0 +1,35 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="user-select" upstreamPath="utilities/user-select/">
+
+# User select
+
+## Overview
+
+Control how users select an element's text with `user-select-*` utilities.
+
+## Basic usage
+
+<CodeExample>
+    <p className="user-select-all">Click to select this entire paragraph.</p>
+    <p className="user-select-auto">This paragraph has the default selection behavior.</p>
+    <p className="user-select-text">This paragraph allows text selection.</p>
+    <p className="user-select-none">This paragraph cannot be selected.</p>
+</CodeExample>
+
+## Use cases
+
+- `user-select-all` is useful for identifiers or snippets users may copy in full.
+- `user-select-auto` restores the browser's default behavior.
+- `user-select-text` allows selection, including inside an ancestor that disables it.
+- `user-select-none` prevents selection, which can be useful for decorative content.
+
+Use `user-select-none` cautiously: it can interfere with accessibility and copying. Keep
+important content accessible.
+
+## CSS
+
+These utilities set `user-select`.
+
+</DocumentLayout>

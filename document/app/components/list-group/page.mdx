@@ -1,6 +1,6 @@
 import { Stack } from '../../../../source/Helper/Stack';
 import { Badge } from '../../../../source/Base/Badge';
-import { FormField, Checkbox, Radio, FormCheck } from '../../../../source/Form';
+import { FormField, Checkbox, Radio } from '../../../../source/Form';
 import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { CodeExample } from '../../../component/Document/Example';
@@ -488,12 +488,12 @@ Place [`Checkbox`][4] and [`Radio`][5] components inside list group items and cu
 
 </CodeExample>
 
-Apply the `stretched-link` utility through the item's `className` when the entire item should be clickable.
+Apply the `stretched-link` utility through the label's `className` when the entire item should be clickable.
 
 <CodeExample>
     <ListGroup>
         <ListGroupItem>
-            <FormField>
+            <FormField className="position-static">
                 <Checkbox value="" id="firstCheckboxStretched" />
 
                 <label htmlFor="firstCheckboxStretched" className="stretched-link">
@@ -503,7 +503,7 @@ Apply the `stretched-link` utility through the item's `className` when the entir
         </ListGroupItem>
 
         <ListGroupItem>
-            <FormField>
+            <FormField className="position-static">
                 <Checkbox value="" id="secondCheckboxStretched" />
 
                 <label htmlFor="secondCheckboxStretched" className="stretched-link">
@@ -513,7 +513,7 @@ Apply the `stretched-link` utility through the item's `className` when the entir
         </ListGroupItem>
 
         <ListGroupItem>
-            <FormField>
+            <FormField className="position-static">
                 <Checkbox value="" id="thirdCheckboxStretched" />
 
                 <label htmlFor="thirdCheckboxStretched" className="stretched-link">
@@ -522,27 +522,6 @@ Apply the `stretched-link` utility through the item's `className` when the entir
             </FormField>
         </ListGroupItem>
     </ListGroup>
-
-</CodeExample>
-
-Use the `checkable` and `radio` props for the corresponding list group variants. Add `listGroup` to [`FormCheck`][4] to apply the input styling used by checkable groups.
-
-<CodeExample>
-    <Stack gap={3}>
-        <ListGroup as="div" checkable>
-            <FormCheck listGroup type="radio" name="checkableList" id="checkableListOne" />
-            <ListGroupItem as="label" htmlFor="checkableListOne">
-                {'First option'}
-            </ListGroupItem>
-        </ListGroup>
-
-        <ListGroup as="div" radio>
-            <FormCheck type="radio" name="radioList" id="radioListOne" />
-            <ListGroupItem as="label" htmlFor="radioListOne">
-                {'First option'}
-            </ListGroupItem>
-        </ListGroup>
-    </Stack>
 
 </CodeExample>
 

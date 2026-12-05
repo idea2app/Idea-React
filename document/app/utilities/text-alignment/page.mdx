@@ -1,0 +1,34 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="text-alignment" upstreamPath="utilities/text-alignment/">
+
+# Text alignment
+
+## Alignment
+
+Use `text-start`, `text-center`, or `text-end` to align text.
+
+<CodeExample>
+    <p className="text-start">Start aligned text.</p>
+    <p className="text-center">Center aligned text.</p>
+    <p className="text-end">End aligned text.</p>
+    {['sm', 'md', 'lg', 'xl', '2xl'].map(breakpoint => (
+        <p key={breakpoint} className={`${breakpoint}:text-end`}>
+            {`End aligned at ${breakpoint} and above.`}
+        </p>
+    ))}
+</CodeExample>
+
+Bootstrap does not provide justified-text utilities: uneven word spacing can make justified
+text harder to read.
+
+## Responsive
+
+Each alignment supports breakpoint prefixes, such as `md:text-center`.
+
+## CSS
+
+The utilities set `text-align`; start and end follow text direction.
+
+</DocumentLayout>

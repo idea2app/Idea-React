@@ -1,0 +1,76 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="border-radius" upstreamPath="utilities/border-radius/">
+
+# Border radius
+
+## Radius
+
+Round all corners or a specific side.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-3">
+        {['rounded', 'rounded-top', 'rounded-end', 'rounded-bottom', 'rounded-start'].map(value => (
+            <div key={value} className={`${value} p-3 theme-primary theme-contrast`}>
+                {value}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+### Sizes
+
+Numeric sizes range from `0` to `9`; `circle` and `pill` are also available.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-3">
+        {['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', 'circle', 'pill'].map(value => (
+            <div key={value} className={`rounded-${value} p-3 theme-primary theme-contrast`}>
+                {value}
+            </div>
+        ))}
+    </div>
+    <div className="d-flex flex-wrap gap-3 mt-3">
+        {[
+            'rounded-bottom-1',
+            'rounded-start-2',
+            'rounded-end-circle',
+            'rounded-start-pill',
+            'rounded-5 rounded-top-0'
+        ].map(value => (
+            <div key={value} className={`${value} p-3 theme-primary theme-contrast`}>
+                {value}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+## Mixing
+
+Set a size with `rounded-size-*`, then choose the sides to round. The size variable can inherit,
+so nested elements may need their own value.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-3">
+        {[
+            'rounded-size-6 rounded-top',
+            'rounded-size-6 rounded-top rounded-end',
+            'rounded-size-3 rounded-top rounded-bottom',
+            'rounded-size-pill rounded-top',
+            'rounded-6 rounded-bottom-0',
+            'rounded-3 rounded-top'
+        ].map(value => (
+            <div key={value} className={`${value} p-3 theme-primary theme-contrast`}>
+                {value}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+## CSS
+
+Radius tokens use `--bs-radius-*`. The `--bs-rounded-size` variable controls side radius
+utilities and can also be set directly.
+
+</DocumentLayout>

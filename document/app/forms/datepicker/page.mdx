@@ -15,6 +15,7 @@ import { Icon } from '../../../../source/Extension/Icon';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { DatePresets } from './DatePresets';
+import { CalendarActions } from './CalendarActions';
 
 <DocumentLayout active="datepicker" upstreamPath="forms/datepicker/">
 
@@ -467,6 +468,23 @@ Use `datepickerTheme` to set the datepicker popup’s theme independently of the
     />
 </CodeExample>
 
+## Shadow DOM
+
+The enhanced picker initializes its Bootstrap instance directly, and its calendar stays in the
+trigger's shadow root. Load the Bootstrap and datepicker styles inside that root: document-level
+styles do not cross the shadow boundary.
+
+## Accessibility
+
+Associate a label with each input and give icon-only calendar buttons an accessible name.
+
+- Use arrow keys to navigate by day or week, <kbd>Home</kbd> and <kbd>End</kbd> to move to the
+  start or end of the week, and <kbd>Page Up</kbd> and <kbd>Page Down</kbd> to move by month.
+  Hold <kbd>Shift</kbd> with <kbd>Page Up</kbd> or <kbd>Page Down</kbd> to move by year.
+- <kbd>Escape</kbd> closes the popup and returns focus to its opening control.
+- The popup respects reduced-motion preferences and uses the browser's top layer, including inside
+  dialogs.
+
 ## CSS
 
 ### Variables
@@ -531,6 +549,27 @@ Give the enhanced input a `name` and an ISO initial value. The displayed date is
 </CodeExample>
 
 Multiple dates and ranges submit comma-separated ISO dates. Disabled fields are omitted. Validate submitted dates on your server.
+
+### Advanced configuration
+
+Use `options.vcpOptions` for supported Vanilla Calendar Pro settings not exposed as direct props.
+For example, `vcpOptions.locale` customizes calendar labels while `options.locale` formats dates.
+
+Vanilla Calendar Pro templates such as `layouts` contain trusted HTML and are not sanitized. Do
+not populate them with untrusted content or user-supplied JSON. Use formatter functions for plain
+text.
+
+Bootstrap manages positioning, themes, and lifecycle callbacks. Only the months extension is
+supported; options requiring other extensions are not available.
+
+#### Calendar actions
+
+The calendar can include actions such as **Today** and **Clear**. Both set the selection, close
+the popup, and return focus to the date button.
+
+<CodeExample source="document/app/forms/datepicker/CalendarActions.tsx">
+    <CalendarActions />
+</CodeExample>
 
 ### Options
 

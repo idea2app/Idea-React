@@ -1,0 +1,23 @@
+import { Col, Row } from '../../../../source/Layout/Grid';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="text-truncation" upstreamPath="helpers/text-truncation/">
+
+# Text truncation
+
+Use `text-truncate` to truncate a long line with an ellipsis. It requires a block or inline-block
+element with a constrained width.
+
+<CodeExample>
+    <Row>
+        <Col xs={2} className="text-truncate">
+            This text is quite long, and will be truncated once displayed.
+        </Col>
+    </Row>
+    <span className="d-inline-block text-truncate" style={{ maxWidth: 150 }}>
+        This text is quite long, and will be truncated once displayed.
+    </span>
+</CodeExample>
+
+</DocumentLayout>

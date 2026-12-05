@@ -4,8 +4,7 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 # Install
 
-Install Idea React from an NPM ecosystem package manager and load Bootstrap's CSS from either
-[jsDelivr][1] or [unpkg][2].
+Install Idea React from an NPM ecosystem package manager and load Bootstrap's CSS from [unpkg][1].
 
 ## Install
 
@@ -23,8 +22,9 @@ yarn add idea-react@next react react-dom mobx mobx-react
 bun add idea-react@next react react-dom mobx mobx-react
 ```
 
-The current prerelease is published on the `next` dist-tag. After a stable release, install
-`idea-react` without `@next`. React and React DOM render the components; MobX and MobX React are
+The Bootstrap 6-compatible release is published on the `next` dist-tag. Without `@next`, the
+package manager installs the latest stable Idea React release instead. React and React DOM render
+the components; MobX and MobX React are
 required by stateful components. `CodeBlock` and `LiveTSX` also require the
 `react-element-to-jsx-string` peer dependency.
 
@@ -43,14 +43,9 @@ export const SaveButton: FC = () => (
 
 ## CDN
 
-Use the version-pinned Bootstrap stylesheet from either supported CDN provider. Bootstrap's CSS
+Use the version-pinned Bootstrap stylesheet from unpkg. Bootstrap's CSS
 provides the design tokens and styles used by Idea React; the component package's stylesheet adds
 its own component styles. Bootstrap's JavaScript bundle is not required.
-
-| Provider      | Stylesheet               |
-| ------------- | ------------------------ |
-| [jsDelivr][1] | [`bootstrap.min.css`][3] |
-| [unpkg][2]    | [`bootstrap.min.css`][4] |
 
 Add Bootstrap, Bootstrap Icons, and Idea React styles to the document `<head>`:
 
@@ -63,13 +58,8 @@ Add Bootstrap, Bootstrap Icons, and Idea React styles to the document `<head>`:
 <link rel="stylesheet" href="https://unpkg.com/idea-react@next/dist/index.css" />
 ```
 
-Keep the Bootstrap CSS version aligned with the version supported by Idea React. If you choose
-jsDelivr instead, use the same Bootstrap version and change the stylesheet URL to the jsDelivr
-entry in the table.
+Keep the Bootstrap CSS version aligned with the version supported by Idea React.
 
 </DocumentLayout>
 
-[1]: https://www.jsdelivr.com/
-[2]: https://unpkg.com/
-[3]: https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css
-[4]: https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css
+[1]: https://unpkg.com/

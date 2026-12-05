@@ -1,0 +1,31 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="opacity" upstreamPath="utilities/opacity/">
+
+# Opacity
+
+The `opacity` property controls an element's transparency: `1` is fully opaque, `0.5` is
+half visible, and `0` is fully transparent. Use `opacity-{value}` utilities:
+
+<CodeExample>
+    <div className="d-flex flex-wrap">
+        {[100, 75, 50, 25, 0].map(value => (
+            <div
+                key={value}
+                className={`opacity-${value} p-3 m-2 theme-primary theme-contrast fw-bold rounded`}
+            >
+                {value}%
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+Opacity applies to the whole element, including its content. A transparent element can
+still receive focus or pointer events; do not use opacity alone to hide interactive content.
+
+## CSS
+
+The utilities set `opacity` to the corresponding fraction.
+
+</DocumentLayout>

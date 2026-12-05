@@ -1,0 +1,71 @@
+import { Image } from '../../../../source/Content/Image';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="object-fit" upstreamPath="utilities/object-fit/">
+
+# Object fit
+
+## How it works
+
+Responsive `object-fit-*` utilities control how a replaced element, such as an image or video,
+fits its box. Values are `contain`, `cover`, `fill`, `scale` (scale down), and `none`.
+
+## Examples
+
+<CodeExample>
+    <div className="d-flex gap-3 overflow-x-auto" tabIndex={0} aria-label="Object fit examples">
+        {['contain', 'cover', 'fill', 'scale', 'none'].map(value => (
+            <Image
+                key={value}
+                src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg"
+                alt={`Object fit ${value}`}
+                width={140}
+                height={120}
+                className={`object-fit-${value} border rounded flex-shrink-0`}
+            />
+        ))}
+    </div>
+</CodeExample>
+
+## Responsive
+
+Prefix the class with a breakpoint, such as `md:object-fit-contain`, to apply it at that width
+and above. Combine different values to change the fit across viewport sizes.
+
+<CodeExample>
+    <div
+        className="d-flex gap-3 overflow-x-auto"
+        tabIndex={0}
+        aria-label="Responsive object fit examples"
+    >
+        {['sm', 'md', 'lg', 'xl', '2xl'].map(breakpoint => (
+            <Image
+                key={breakpoint}
+                src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg"
+                alt={`Contain from ${breakpoint}`}
+                width={140}
+                height={80}
+                className={`${breakpoint}:object-fit-contain border rounded flex-shrink-0`}
+            />
+        ))}
+    </div>
+</CodeExample>
+
+## Video
+
+The same utilities work with video elements:
+
+```html
+<video src="..." class="object-fit-contain" autoplay muted></video>
+<video src="..." class="object-fit-cover" autoplay muted></video>
+<video src="..." class="object-fit-fill" autoplay muted></video>
+<video src="..." class="object-fit-scale" autoplay muted></video>
+<video src="..." class="object-fit-none" autoplay muted></video>
+```
+
+## CSS
+
+These utilities set `object-fit`.
+
+</DocumentLayout>

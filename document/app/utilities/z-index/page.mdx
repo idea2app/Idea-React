@@ -1,0 +1,54 @@
+import { Alert } from '../../../../source/Base/Alert';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="utilities/z-index" upstreamPath="utilities/z-index/">
+
+# Z-index
+
+## Example
+
+Use z-index utilities to control the stacking of positioned elements.
+
+### Low-level stack
+
+The low-level utilities range from `z-n1` to `z-3` and are useful for overlapping elements
+within a component.
+
+<CodeExample>
+    <div className="position-relative" style={{ height: '14rem', isolation: 'isolate' }}>
+        {['n1', '0', '1', '2', '3'].map((value, index) => (
+            <Alert
+                key={value}
+                theme={index % 2 ? 'primary' : 'secondary'}
+                className={`position-absolute z-${value} p-4`}
+                style={{ top: `${index * 2}rem`, left: `${index * 2}rem` }}
+            >
+                {`z-${value}`}
+            </Alert>
+        ))}
+    </div>
+</CodeExample>
+
+### Component stack
+
+Named utilities such as `z-menu`, `z-sticky`, `z-fixed`, `z-drawer`, `z-dialog`, `z-popover`,
+`z-tooltip`, and `z-toast` use the component scale documented in [Layout: Z-index][1].
+
+## Overlays
+
+Overlays have coordinated layer values. Native top-layer elements also follow browser top-layer
+ordering, rather than ordinary z-index stacking.
+
+## Component approach
+
+Small z-index values can bring hovered, focused, or active items above their overlapping siblings
+in components such as button groups and list groups.
+
+## CSS
+
+The utilities set `z-index`; the named classes use the corresponding component-scale values.
+
+</DocumentLayout>
+
+[1]: /layout/z-index/

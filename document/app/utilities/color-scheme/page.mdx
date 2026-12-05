@@ -1,0 +1,65 @@
+import { DatePicker } from '../../../../source/Form/DatePicker';
+import { FormLabel } from '../../../../source/Form/Primitives';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="color-scheme" upstreamPath="utilities/color-scheme/">
+
+# Color scheme
+
+The CSS `color-scheme` property controls how the browser paints native controls, scrollbars,
+and embedded documents. Bootstrap sets it on the root and on theme scopes.
+
+## Light and dark
+
+Use `color-scheme-light` or `color-scheme-dark` on an individual element. This example forces
+a light native date control inside a dark theme.
+
+<CodeExample>
+    <div className="p-3 bg-body fg-body" data-bs-theme="dark">
+        <FormLabel htmlFor="scheme-dark-date">Dark picker (inherited)</FormLabel>
+        <DatePicker id="scheme-dark-date" className="mb-3" />
+        <FormLabel htmlFor="scheme-light-date">Light picker</FormLabel>
+        <DatePicker id="scheme-light-date" className="color-scheme-light" />
+    </div>
+</CodeExample>
+
+Apply the class to the element that needs it, not a wrapper. Bootstrap colors use `light-dark()`
+and therefore follow the used color scheme of descendants; a wrapper can produce unreadable
+color combinations. The utility does not change shadow strength. Use `data-bs-theme` to switch
+an entire subtree.
+
+## Follow the system preference
+
+`color-scheme-auto` supports both light and dark, following the user's system preference even
+inside a forced theme. The same warning about descendant colors applies.
+
+```html
+<iframe class="color-scheme-auto" src="..."></iframe>
+```
+
+## Third-party embeds
+
+Embedded documents follow the system preference, not the parent page's `data-bs-theme`.
+[Reboot][1] sets `light dark` on iframes to keep their canvas transparent. For an embed
+without dark-mode support, `color-scheme-light` can prevent a white browser canvas in dark mode:
+
+```html
+<iframe class="color-scheme-light" src="..."></iframe>
+```
+
+Safari and Firefox can apply this value to the embedded document itself, forcing a light theme.
+Use it only when the embed has no dark mode.
+
+## Add more values
+
+CSS also supports values such as `normal` and `only light`. Use CSS directly if needed;
+these values can disable an embedded document's dark mode.
+
+## CSS
+
+The utilities set `color-scheme` to `light`, `dark`, or `light dark`.
+
+</DocumentLayout>
+
+[1]: /content/reboot/

@@ -1,0 +1,24 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="line-height" upstreamPath="utilities/line-height/">
+
+# Line height
+
+## Line height
+
+Use `lh-*` utilities to change line spacing.
+
+<CodeExample>
+    {['1', 'sm', 'md', 'lg'].map(size => (
+        <p key={size} className={`lh-${size}`}>
+            {`lh-${size}: This paragraph demonstrates how line height affects multiple lines of text. Apply the utility to the element or an appropriate parent.`}
+        </p>
+    ))}
+</CodeExample>
+
+## CSS
+
+`lh-1` sets a unitless line height of `1`; the other utilities use Bootstrap's line-height variables.
+
+</DocumentLayout>

@@ -1,0 +1,287 @@
+import { Blockquote, BlockquoteFooter } from '../../../../source/Content/Blockquote';
+import { Col, Row } from '../../../../source/Layout/Grid';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="typography" upstreamPath="content/typography/">
+
+# Typography
+
+Examples of Bootstrap's global typography, headings, inline text, quotations, and lists.
+
+## Global settings
+
+- Bootstrap uses a native font stack appropriate for the user's operating system.
+- The browser's root font size is respected so visitors can adjust their default text size.
+- `--bs-body-font-family`, `--bs-body-font-size`, and `--bs-body-line-height` control body text.
+- `--bs-link-color` controls links and `--bs-body-bg` controls the page background.
+
+## Headings
+
+HTML headings from `h1` through `h6` are styled by default. The matching heading classes can
+apply the same visual size to another element without changing its semantics.
+
+<CodeExample>
+    {[1, 2, 3, 4, 5, 6].map(level => (
+        <p key={level} className={`h${level}`}>
+            Heading level {level} appearance
+        </p>
+    ))}
+</CodeExample>
+
+Choose heading elements based on the document outline, not only their visual size.
+
+## Global font sizes
+
+Font-size utilities expose the responsive type scale:
+
+<CodeExample>
+    {['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl'].map(size => (
+        <div key={size} className={`fs-${size}`}>
+            Font size {size}
+        </div>
+    ))}
+</CodeExample>
+
+## Inline text elements
+
+Use semantic elements for highlighted, deleted, inserted, and emphasized text:
+
+<CodeExample>
+    <p>
+        Use <mark>highlighted text</mark> for a relevant passage.
+    </p>
+    <p>
+        <del>Deleted text</del>
+    </p>
+    <p>
+        <s>Text that is no longer accurate</s>
+    </p>
+    <p>
+        <ins>Inserted text</ins>
+    </p>
+    <p>
+        <u>Text with a non-textual annotation</u>
+    </p>
+    <p>
+        <small>Fine print</small>
+    </p>
+    <p>
+        <strong>Important text</strong>
+    </p>
+    <p>
+        <em>Emphasized text</em>
+    </p>
+</CodeExample>
+
+Use `mark` for reference, `small` for side comments, `s` for outdated content, and `u` for
+non-textual annotation. Use `b` and `i` for attention or an alternate voice without adding
+importance or emphasis. For visual styling alone, use the corresponding text utilities.
+
+## Text utilities
+
+The [text and typography utilities][1] cover font family, size, style, weight, line height,
+alignment, transformation, decoration, wrapping, and vertical alignment. [Color utilities][2]
+control text color.
+
+## Abbreviations
+
+The `abbr` element displays an explanation on hover and provides it to assistive technologies.
+Use `initialism` for a smaller uppercase abbreviation.
+
+<CodeExample>
+    <p>
+        <abbr title="attribute">attr</abbr>
+    </p>
+    <p>
+        <abbr title="HyperText Markup Language" className="initialism">
+            {'HTML'}
+        </abbr>
+    </p>
+</CodeExample>
+
+## Blockquotes
+
+Use `Blockquote` for quoted blocks. It is a flex container, so flex utilities can adjust
+alignment and spacing.
+
+<CodeExample>
+    <Blockquote>
+        <p>A well-known quote, contained in a blockquote element.</p>
+    </Blockquote>
+</CodeExample>
+
+<CodeExample>
+    <Blockquote>
+        <p>A well-known quote, contained in a blockquote element.</p>
+        <p>A second paragraph can continue the quotation.</p>
+    </Blockquote>
+</CodeExample>
+
+### Sources
+
+Place attribution outside the `blockquote`. Use `Blockquote as="figure"` and a
+`BlockquoteFooter`, with `cite` for the title of the source.
+
+<CodeExample>
+    <Blockquote as="figure">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite title="Source Title">Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+### Nested
+
+<CodeExample>
+    <Blockquote>
+        <p>A well-known quote, contained in a blockquote element.</p>
+        <Blockquote>
+            <p>A nested quotation.</p>
+        </Blockquote>
+    </Blockquote>
+</CodeExample>
+
+### Alignment
+
+Use text and flex utilities to align a quotation:
+
+<CodeExample>
+    <Blockquote as="figure" className="text-center">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite>Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+<CodeExample>
+    <Blockquote as="figure" className="align-items-end">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite>Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+## Lists
+
+### Unstyled
+
+`list-unstyled` removes bullets and the start margin from immediate children only. Nested lists
+keep their default styles unless styled separately.
+
+<CodeExample>
+    <ul className="list-unstyled">
+        {['This is a list.', 'It appears unstyled.', 'It remains a semantic list.'].map(item => (
+            <li key={item}>{item}</li>
+        ))}
+        <li>
+            {'Nested lists:'}
+            <ul>
+                <li>Keep their bullets.</li>
+                <li>Keep their indentation.</li>
+            </ul>
+        </li>
+        <li>Other list items remain unstyled.</li>
+    </ul>
+</CodeExample>
+
+### Inline
+
+Use `list-inline` and `list-inline-item` to display list items inline:
+
+<CodeExample>
+    <ul className="list-inline">
+        {['First item', 'Second item', 'Third item'].map(item => (
+            <li key={item} className="list-inline-item">
+                {item}
+            </li>
+        ))}
+    </ul>
+</CodeExample>
+
+### Description list alignment
+
+Use the [grid components][3] with semantic description-list elements. A truncation utility can
+shorten a long term.
+
+<CodeExample>
+    <Row as="dl">
+        <Col as="dt" sm={3}>
+            {'Description lists'}
+        </Col>
+        <Col as="dd" sm={9}>
+            {'A description list defines terms.'}
+        </Col>
+        <Col as="dt" sm={3}>
+            {'Term'}
+        </Col>
+        <Col as="dd" sm={9}>
+            <p>A definition.</p>
+            <p>More details.</p>
+        </Col>
+        <Col as="dt" sm={3}>
+            {'Another term'}
+        </Col>
+        <Col as="dd" sm={9}>
+            {'A short definition.'}
+        </Col>
+        <Col as="dt" sm={3} className="text-truncate">
+            {'A long term that may be truncated'}
+        </Col>
+        <Col as="dd" sm={9}>
+            {'Truncation helps when space is tight.'}
+        </Col>
+        <Col as="dt" sm={3}>
+            {'Nesting'}
+        </Col>
+        <Col as="dd" sm={9}>
+            <Row as="dl">
+                <Col as="dt" sm={4}>
+                    {'Nested term'}
+                </Col>
+                <Col as="dd" sm={8}>
+                    {'A nested definition.'}
+                </Col>
+            </Row>
+        </Col>
+    </Row>
+</CodeExample>
+
+## Responsive font sizes
+
+Larger type sizes use CSS `clamp()` to scale across viewport sizes.
+
+## CSS
+
+### Variables
+
+Use `--bs-font-size-*` and `--bs-line-height-*` to customize the type scale. For example:
+
+```css
+:root {
+    --bs-font-size-xs: 0.75rem;
+    --bs-font-size-sm: 0.875rem;
+    --bs-font-size-md: 1rem;
+}
+```
+
+Headings, paragraphs, description lists, legends, and blockquotes also expose CSS variables
+for runtime customization.
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/utilities/font-size/
+[2]: https://getbootstrap.com/docs/6.0/utilities/colors/
+[3]: /layout/grid/

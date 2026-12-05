@@ -1,0 +1,79 @@
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody, CardText, CardTitle } from '../../../../source/Base/Card';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+import * as style from './style.module.less';
+
+<DocumentLayout active="hover-lift" upstreamPath="helpers/hover-lift/">
+
+# Hover lift
+
+Raise an element with a subtle transform and shadow on hover, keyboard focus, and open states.
+
+## How it works
+
+Add `hover-lift` to an element to lift it on hover, visible keyboard focus, or when it has the
+`show` state. The effect respects reduced-motion preferences.
+
+## Example
+
+Hover or focus the card to see it lift.
+
+<CodeExample>
+    <Card
+        as="a"
+        href="#example"
+        className="hover-lift text-decoration-none"
+        style={{ maxWidth: '20rem' }}
+    >
+        <CardBody>
+            <CardTitle as="h5">Hover me</CardTitle>
+            <CardText className="mb-0">This card lifts on hover and keyboard focus.</CardText>
+        </CardBody>
+    </Card>
+</CodeExample>
+
+The utility also works with buttons and other elements.
+
+<CodeExample>
+    <Button variant="solid" theme="primary" className="hover-lift">
+        Lift on hover
+    </Button>
+</CodeExample>
+
+## CSS
+
+### Variables
+
+Override `--bs-hover-lift-transform`, `--bs-hover-lift-box-shadow`,
+`--bs-hover-lift-transition-duration`, or `--bs-hover-lift-transition-timing` to customize the effect.
+
+<CodeExample
+    code={`<Card as="a" href="#variables" className="hover-lift text-decoration-none bigger-lift" style={{ maxWidth: '20rem' }}>
+    <CardBody>
+        <CardTitle as="h5">Bigger lift</CardTitle>
+        <CardText className="mb-0">Customized transform and duration.</CardText>
+    </CardBody>
+</Card>`}
+>
+    <Card
+        as="a"
+        href="#variables"
+        className={`hover-lift text-decoration-none ${style.biggerLift}`}
+        style={{ maxWidth: '20rem' }}
+    >
+        <CardBody>
+            <CardTitle as="h5">Bigger lift</CardTitle>
+            <CardText className="mb-0">Customized transform and duration.</CardText>
+        </CardBody>
+    </Card>
+</CodeExample>
+
+```css
+.bigger-lift {
+    --bs-hover-lift-transform: translateY(-0.5rem);
+    --bs-hover-lift-transition-duration: 0.1s;
+}
+```
+
+</DocumentLayout>

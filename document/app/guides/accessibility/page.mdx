@@ -1,0 +1,66 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="accessibility" upstreamPath="getting-started/accessibility/">
+
+# Accessibility
+
+## Overview and limitations
+
+Accessible applications depend on their markup, styles, behavior, and content, not just the
+component library. Test your application against the relevant accessibility requirements.
+
+### Structural markup
+
+Use semantic elements and headings that describe the structure of the page. Associate form
+controls with labels and use native controls where possible.
+
+### Interactive components
+
+Test interactive components with touch, mouse, keyboard, and assistive technologies. Some
+compositions need additional accessible names, ARIA attributes, or application behavior; follow
+each component's documentation.
+
+### Color contrast
+
+Some combinations of Bootstrap's default colors can fall below the WCAG 2.2 contrast ratios:
+4.5:1 for normal text and 3:1 for non-text components. Test the colors in your application and
+adjust them where necessary. Do not rely on color alone to convey meaning.
+
+### Visually hidden content
+
+Use [visually hidden helpers][1] for content intended for assistive technology. For a skip link
+that becomes visible on focus, use `visually-hidden-focusable` by itself, not together with
+`visually-hidden`.
+
+### Reduced motion
+
+Bootstrap respects `prefers-reduced-motion`: most transitions are disabled and meaningful
+animations can be slowed down. Check your own animations with this preference enabled.
+
+### Forced colors
+
+Bootstrap supports `forced-colors`, allowing browser-provided system colors and outlines to
+keep controls visible in high-contrast modes. Test custom styles in that mode as well.
+
+## Additional resources
+
+- [WCAG 2.2][2]
+- [The A11Y Project][3]
+- [MDN accessibility documentation][4]
+- [Color Contrast Analyser][5]
+- [HTML Codesniffer][6]
+- [Accessibility Insights][7]
+- [Deque Axe tools][8]
+- [Introduction to Web Accessibility][9]
+
+</DocumentLayout>
+
+[1]: /helpers/visually-hidden/
+[2]: https://www.w3.org/TR/WCAG/
+[3]: https://www.a11yproject.com/
+[4]: https://developer.mozilla.org/en-US/docs/Web/Accessibility
+[5]: https://www.tpgi.com/color-contrast-checker/
+[6]: https://github.com/squizlabs/HTML_CodeSniffer
+[7]: https://accessibilityinsights.io/
+[8]: https://www.deque.com/axe/
+[9]: https://www.w3.org/WAI/fundamentals/accessibility-intro/

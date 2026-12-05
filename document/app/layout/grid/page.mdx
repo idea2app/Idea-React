@@ -4,7 +4,7 @@ import { Table } from '../../../../source/Content/Tables';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import * as style from '../../../component/Document/style.module.less';
 
-<DocumentLayout active="grid" upstreamPath="layout/grid/">
+<DocumentLayout active="layout/grid" upstreamPath="layout/grid/">
 
 # Grid system
 
@@ -243,14 +243,20 @@ content.
 <div className={style.gridRow}>
     <Container className="text-center">
         <Row className="md:justify-content-center">
-            <Col xs lg={2}>1 of 3</Col>
+            <Col xs lg={2}>
+                1 of 3
+            </Col>
             <Col md="auto">Variable width content</Col>
-            <Col xs lg={2}>3 of 3</Col>
+            <Col xs lg={2}>
+                3 of 3
+            </Col>
         </Row>
         <Row>
             <Col>1 of 3</Col>
             <Col md="auto">Variable width content</Col>
-            <Col xs lg={2}>3 of 3</Col>
+            <Col xs lg={2}>
+                3 of 3
+            </Col>
         </Row>
     </Container>
 </div>
@@ -392,7 +398,9 @@ their natural width.
 <div className={style.gridRow}>
     <Container className="text-center">
         <Row xs={4}>
-            {Array.from({ length: 4 }, (_, index) => <Col key={index}>Column</Col>)}
+            {Array.from({ length: 4 }, (_, index) => (
+                <Col key={index}>Column</Col>
+            ))}
         </Row>
     </Container>
 </div>

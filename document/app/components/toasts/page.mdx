@@ -150,6 +150,12 @@ vertically.
     </ToastContainer>
 </CodeExample>
 
+### Drawers and dialogs
+
+Modal drawers and dialogs appear in the browser's top layer. Place the toast container and its
+toasts inside the open drawer or dialog; increasing a page-level toast's z-index cannot bring it
+above the modal.
+
 ## Accessibility
 
 Toasts are intended to be small interruptions to your visitors or users, so to help those with screen readers and similar assistive technologies, you should wrap your toasts in an [`aria-live` region][2]. Changes to live regions (such as injecting/updating a toast component) are automatically announced by screen readers without needing to move the user’s focus or otherwise interrupt the user. Additionally, include `aria-atomic="true"` to ensure that the entire toast is always announced as a single (atomic) unit, rather than just announcing what was changed (which could lead to problems if you only update part of the toast’s content, or if displaying the same toast content at a later point in time). If the information needed is important for the process, e.g. for a list of errors in a form, then use the [alert component][3] instead of toast.

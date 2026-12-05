@@ -1,0 +1,54 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="css-variables" upstreamPath="getting-started/css-variables/">
+
+# CSS variables
+
+Bootstrap's CSS custom properties allow runtime customization without rebuilding its stylesheet.
+
+## Root variables
+
+Root variables include fonts, colors, spacing, and focus styles. Many colors use `light-dark()`
+to adapt to the selected color mode. Inspect the distributed Bootstrap CSS for the complete
+set of values.
+
+## Component variables
+
+Components expose scoped variables. Override the relevant component variables through an
+application stylesheet or `style`, without attaching a second JavaScript controller. See
+individual component pages for supported variables, such as [Dialog][1] and [Tables][2].
+
+## Prefix
+
+Bootstrap's distributed custom properties use the `--bs-` prefix. Use the prefixed names in
+application CSS and JavaScript.
+
+## Examples
+
+```css
+body {
+    font-family: var(--bs-body-font-family);
+}
+
+a {
+    color: var(--bs-blue-600);
+}
+```
+
+## Focus variables
+
+Variables such as `--bs-focus-ring-width`, `--bs-focus-ring-offset`, and
+`--bs-focus-ring-color` control focus-ring styling. See [Focus ring][3] for examples.
+
+## Grid breakpoints
+
+Bootstrap exposes breakpoint values as CSS variables, but custom properties cannot be used in
+media-query conditions. They can still be read from CSS properties or JavaScript; see
+[Breakpoints][4] for responsive values.
+
+</DocumentLayout>
+
+[1]: /components/dialog/#css
+[2]: /content/tables/
+[3]: /helpers/focus-ring/
+[4]: /layout/breakpoints/

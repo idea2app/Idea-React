@@ -251,6 +251,34 @@ By design, radio toggle button groups can only have one button checked at a time
     </div>
 </CodeExample>
 
+#### Disabled radio group
+
+A disabled radio group still indicates the selected option.
+
+<CodeExample>
+    <ButtonGroup aria-label="Disabled radio toggle button group">
+        <ToggleButton
+            variant="outline"
+            theme="secondary"
+            type="radio"
+            name="btnradio-disabled"
+            defaultChecked
+            disabled
+        >
+            Radio 1
+        </ToggleButton>
+        <ToggleButton
+            variant="outline"
+            theme="secondary"
+            type="radio"
+            name="btnradio-disabled"
+            disabled
+        >
+            Radio 2
+        </ToggleButton>
+    </ButtonGroup>
+</CodeExample>
+
 ## Button toolbar
 
 Combine `ButtonGroup` components inside `ButtonToolbar` for more complex layouts. Pass spacing

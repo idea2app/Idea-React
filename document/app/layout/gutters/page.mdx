@@ -1,0 +1,104 @@
+import { Col, Row } from '../../../../source/Layout/Grid';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="gutters" upstreamPath="layout/gutters/">
+
+# Gutters
+
+Gutters are the responsive gaps between columns in the grid.
+
+## How they work
+
+- Rows use native CSS `gap`; columns do not add gutter padding and rows do not use negative margins.
+- The default horizontal gutter is `1.5rem` and the vertical gutter is `0`. Add padding inside a
+  column when its content needs it.
+- Gutter utilities can be adjusted at each breakpoint.
+
+## Horizontal gutters
+
+Use `gx-*` to control horizontal gaps.
+
+<CodeExample>
+    <Row className="gx-5">
+        <Col>
+            <div className="p-3 bg-2">Custom column padding</div>
+        </Col>
+        <Col>
+            <div className="p-3 bg-2">Custom column padding</div>
+        </Col>
+    </Row>
+</CodeExample>
+
+## Vertical gutters
+
+Use `gy-*` to control gaps between wrapped rows of columns.
+
+<CodeExample>
+    <Row className="gy-5">
+        {[1, 2, 3, 4].map(item => (
+            <Col key={item} xs={6}>
+                <div className="p-3 bg-2">Custom column padding</div>
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+## Horizontal &amp; vertical gutters
+
+Use `g-*` to control both directions.
+
+<CodeExample>
+    <Row className="g-2">
+        {[1, 2, 3, 4].map(item => (
+            <Col key={item} xs={6}>
+                <div className="p-3 bg-2">Custom column padding</div>
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+## Row columns gutters
+
+Combine responsive gutter utilities with the row's column-count props.
+
+<CodeExample>
+    <Row xs={2} lg={5} className="g-2 lg:g-3">
+        {Array.from({ length: 10 }, (_, index) => (
+            <Col key={index}>
+                <div className="p-3 bg-2">Row column</div>
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+## No gutters
+
+Use `g-0` to remove both gaps. Columns still support responsive widths and offsets.
+
+<CodeExample>
+    <Row className="g-0">
+        <Col sm={6} md={8} className="p-3 bg-2">
+            Small 6, medium 8
+        </Col>
+        <Col xs={6} md={4} className="p-3 bg-1">
+            6 columns, medium 4
+        </Col>
+    </Row>
+</CodeExample>
+
+## Column widths and offsets
+
+For a span of `s` columns in an `N`-column row, the width is
+`(row width + horizontal gap) × s / N − horizontal gap`; an offset omits the final subtraction.
+Unnumbered columns share remaining space, and auto columns keep their content width.
+
+Use `g-*`, `gx-*`, or `gy-*` rather than generic `gap-*` utilities so column widths and offsets
+account for the gap.
+
+## Change the gutters
+
+For runtime customization, set `--bs-gutter-x` and `--bs-gutter-y` on the row. Include a length
+unit for zero values, such as `0px`.
+
+</DocumentLayout>

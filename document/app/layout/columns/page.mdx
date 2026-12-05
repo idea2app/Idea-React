@@ -1,0 +1,294 @@
+import { Col, Row } from '../../../../source/Layout/Grid';
+import { Image } from '../../../../source/Content/Image';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="columns" upstreamPath="layout/columns/">
+
+# Columns
+
+Align, reorder, and offset columns in the flexbox grid, or use column widths outside a row.
+Start with the [grid documentation][1].
+
+## How they work
+
+- Columns build on flexbox, so you can change how individual columns or groups of columns behave.
+- Grid content normally belongs inside a column, within a row and a container.
+- Responsive column props are available at all six [breakpoints][2].
+
+## Alignment
+
+Use flexbox utilities to align columns vertically or horizontally.
+
+### Vertical alignment
+
+Set `align-items-*` on a row to align its columns:
+
+<CodeExample>
+    <Row className="align-items-start bg-1" style={{ minHeight: '8rem' }}>
+        {[1, 2, 3].map(item => (
+            <Col key={item} className="p-3 bg-2">
+                One of three columns
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+<CodeExample>
+    <Row className="align-items-center bg-1" style={{ minHeight: '8rem' }}>
+        {[1, 2, 3].map(item => (
+            <Col key={item} className="p-3 bg-2">
+                One of three columns
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+<CodeExample>
+    <Row className="align-items-end bg-1" style={{ minHeight: '8rem' }}>
+        {[1, 2, 3].map(item => (
+            <Col key={item} className="p-3 bg-2">
+                One of three columns
+            </Col>
+        ))}
+    </Row>
+</CodeExample>
+
+Use `align-self-*` to align individual columns:
+
+<CodeExample>
+    <Row className="bg-1" style={{ minHeight: '8rem' }}>
+        <Col className="align-self-start p-3 bg-2">Start</Col>
+        <Col className="align-self-center p-3 bg-2">Center</Col>
+        <Col className="align-self-end p-3 bg-2">End</Col>
+    </Row>
+</CodeExample>
+
+### Horizontal alignment
+
+Use `justify-content-*` to distribute columns across a row:
+
+<CodeExample>
+    {['start', 'center', 'end', 'around', 'between', 'evenly'].map(alignment => (
+        <Row key={alignment} className={`justify-content-${alignment} mb-2`}>
+            <Col xs={4} className="p-3 bg-2">
+                One of two columns
+            </Col>
+            <Col xs={4} className="p-3 bg-2">
+                One of two columns
+            </Col>
+        </Row>
+    ))}
+</CodeExample>
+
+### Column wrapping
+
+When spans in one row exceed twelve columns, the next column wraps to a new line:
+
+<CodeExample>
+    <Row>
+        <Col xs={9} className="p-3 bg-2">
+            9 columns
+        </Col>
+        <Col xs={4} className="p-3 bg-2">
+            4 columns wrap because 9 + 4 exceeds 12
+        </Col>
+        <Col xs={6} className="p-3 bg-2">
+            6 columns continue on the new line
+        </Col>
+    </Row>
+</CodeExample>
+
+### Column breaks
+
+An element with full width forces the following columns onto another line:
+
+<CodeExample>
+    <Row>
+        <Col xs={6} sm={3} className="p-3 bg-2">
+            Column
+        </Col>
+        <Col xs={6} sm={3} className="p-3 bg-2">
+            Column
+        </Col>
+        <div className="w-100" />
+        <Col xs={6} sm={3} className="p-3 bg-2">
+            Column
+        </Col>
+        <Col xs={6} sm={3} className="p-3 bg-2">
+            Column
+        </Col>
+    </Row>
+</CodeExample>
+
+The break occupies its own flex line, so a vertical gutter appears on each side. Use separate
+rows when only one vertical gap is needed. Display utilities can make the break responsive:
+
+<CodeExample>
+    <Row>
+        <Col xs={6} sm={4} className="p-3 bg-2">
+            Column
+        </Col>
+        <Col xs={6} sm={4} className="p-3 bg-2">
+            Column
+        </Col>
+        <div className="w-100 d-none md:d-block" />
+        <Col xs={6} sm={4} className="p-3 bg-2">
+            Column
+        </Col>
+        <Col xs={6} sm={4} className="p-3 bg-2">
+            Column
+        </Col>
+    </Row>
+</CodeExample>
+
+## Reordering
+
+### Order classes
+
+Set the `order` option on a breakpoint prop to change visual order. This does not change DOM
+or keyboard navigation order.
+
+<CodeExample>
+    <Row>
+        <Col className="p-3 bg-2">First in DOM</Col>
+        <Col xs={{ order: 5 }} className="p-3 bg-2">
+            Second in DOM, order 5
+        </Col>
+        <Col xs={{ order: 1 }} className="p-3 bg-2">
+            Third in DOM, order 1
+        </Col>
+    </Row>
+</CodeExample>
+
+Use `first` and `last` alongside numbered orders:
+
+<CodeExample>
+    <Row>
+        <Col xs={{ order: 'last' }} className="p-3 bg-2">
+            First in DOM, ordered last
+        </Col>
+        <Col className="p-3 bg-2">Second in DOM</Col>
+        <Col xs={{ order: 'first' }} className="p-3 bg-2">
+            Third in DOM, ordered first
+        </Col>
+    </Row>
+</CodeExample>
+
+### Offsetting columns
+
+Offsets use grid column widths; margin utilities can create flexible spacing between columns.
+
+#### Offset classes
+
+Set `offset` with a responsive span:
+
+<CodeExample>
+    <Row className="mb-2">
+        <Col md={4} className="p-3 bg-2">
+            4 columns
+        </Col>
+        <Col md={{ span: 4, offset: 4 }} className="p-3 bg-2">
+            4 columns, offset 4
+        </Col>
+    </Row>
+    <Row className="mb-2">
+        <Col md={{ span: 3, offset: 3 }} className="p-3 bg-2">
+            3 columns, offset 3
+        </Col>
+        <Col md={{ span: 3, offset: 3 }} className="p-3 bg-2">
+            3 columns, offset 3
+        </Col>
+    </Row>
+    <Row>
+        <Col md={{ span: 6, offset: 3 }} className="p-3 bg-2">
+            6 columns, offset 3
+        </Col>
+    </Row>
+</CodeExample>
+
+Reset an offset at a larger breakpoint with `offset: 0`:
+
+<CodeExample>
+    <Row className="mb-2">
+        <Col sm={5} md={6} className="p-3 bg-2">
+            5 columns, then 6
+        </Col>
+        <Col sm={{ span: 5, offset: 2 }} md={{ span: 6, offset: 0 }} className="p-3 bg-2">
+            Offset at small, reset at medium
+        </Col>
+    </Row>
+    <Row>
+        <Col sm={6} md={5} lg={6} className="p-3 bg-2">
+            6, 5, then 6 columns
+        </Col>
+        <Col sm={6} md={{ span: 5, offset: 2 }} lg={{ span: 6, offset: 0 }} className="p-3 bg-2">
+            Offset at medium, reset at large
+        </Col>
+    </Row>
+</CodeExample>
+
+#### Margin utilities
+
+Use auto margins to push columns apart:
+
+<CodeExample>
+    <Row className="mb-2">
+        <Col md={4} className="p-3 bg-2">
+            4 columns
+        </Col>
+        <Col md={4} className="ms-auto p-3 bg-2">
+            4 columns, auto start margin
+        </Col>
+    </Row>
+    <Row className="mb-2">
+        <Col md={3} className="md:ms-auto p-3 bg-2">
+            3 columns
+        </Col>
+        <Col md={3} className="md:ms-auto p-3 bg-2">
+            3 columns
+        </Col>
+    </Row>
+    <Row>
+        <Col xs="auto" className="me-auto p-3 bg-2">
+            Auto width
+        </Col>
+        <Col xs="auto" className="p-3 bg-2">
+            Auto width
+        </Col>
+    </Row>
+</CodeExample>
+
+## Standalone column classes
+
+Outside a row, numbered columns retain their percentage widths without adding padding:
+
+<CodeExample>
+    <Col xs={3} className="p-3 mb-2 bg-2">
+        25% width
+    </Col>
+    <Col sm={9} className="p-3 bg-2">
+        75% width from the small breakpoint
+    </Col>
+</CodeExample>
+
+Combine a column width with float utilities for a responsive image. A flow-root wrapper clears
+the float when the text is shorter than the image:
+
+<CodeExample>
+    <div className="d-flow-root">
+        <Image
+            src="https://getbootstrap.com/docs/6.0/assets/img/guides/bootstrap-vite.png"
+            alt="Bootstrap and Vite"
+            fluid
+            className="md:col-6 md:float-end mb-3 md:ms-3"
+        />
+        <p>Text flows around the image when the medium breakpoint is reached.</p>
+        <p>The image and text can adapt to the available space without an enclosing grid row.</p>
+    </div>
+</CodeExample>
+
+</DocumentLayout>
+
+[1]: /layout/grid/
+[2]: /layout/breakpoints/

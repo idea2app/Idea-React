@@ -1,0 +1,95 @@
+import { Menu, MenuItem } from '../../../../source/Base/Menu';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+import * as style from './style.module.less';
+
+<DocumentLayout active="color-modes" upstreamPath="customize/color-modes/">
+
+# Color modes
+
+## Dark mode
+
+Bootstrap supports light and dark modes through `light-dark()` and `color-scheme`. By default,
+the root follows the system preference. Set `data-bs-theme="light"` or `"dark"` on the document
+or a subtree to force a mode.
+
+## Example
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-4">
+        <div data-bs-theme="light" className="p-3 bg-body">
+            <Menu label="Light menu">
+                <MenuItem href="#example">Action</MenuItem>
+            </Menu>
+        </div>
+        <div data-bs-theme="dark" className="p-3 bg-body">
+            <Menu label="Dark menu">
+                <MenuItem href="#example">Action</MenuItem>
+            </Menu>
+        </div>
+    </div>
+</CodeExample>
+
+## How it works
+
+Theme tokens contain both light and dark values using `light-dark()`. The root supports both
+schemes, while `data-bs-theme` sets the used `color-scheme` for its subtree. See
+[Color scheme][1] for control over an individual native element.
+
+## Usage
+
+### Enable dark mode
+
+Set `data-bs-theme="dark"` on `<html>` to force dark mode globally, or on an element to scope
+it to a subtree. Remove the attribute to follow the system preference again.
+
+```html
+<html lang="en" data-bs-theme="dark"></html>
+```
+
+## Custom color modes
+
+Add your own attribute value and override CSS variables. Set `color-scheme` so tokens you do not
+override resolve predictably; dark modes may also need a stronger shadow.
+
+```css
+[data-bs-theme='blue'] {
+    color-scheme: dark;
+    --bs-bg-body: var(--bs-blue-900);
+    --bs-fg-body: var(--bs-blue-100);
+    --bs-shadow-strength: 2.4;
+}
+```
+
+<CodeExample
+    code={`<div data-bs-theme="blue" className="p-5 fg-body bg-body rounded-3">
+    <h2>Example blue theme</h2>
+    <p>Custom theme colors are scoped to this element.</p>
+    <Menu label="Menu"><MenuItem href="#example">Action</MenuItem></Menu>
+</div>`}
+>
+    <div data-bs-theme="blue" className={`${style.blueMode} p-5 fg-body bg-body rounded-3`}>
+        <h2>Example blue theme</h2>
+        <p>Custom theme colors are scoped to this element.</p>
+        <Menu label="Menu">
+            <MenuItem href="#example">Action</MenuItem>
+        </Menu>
+    </div>
+</CodeExample>
+
+## JavaScript
+
+An application can offer a theme selector by updating the root's `data-bs-theme` attribute and
+storing the user's preference. A system-following option should respond to changes in
+`prefers-color-scheme`. The documentation site's [color-mode implementation][2] is an example.
+
+## CSS
+
+Use the [CSS variable guide][3] and component-specific variable references for runtime
+customization. Verify color contrast in every supported mode.
+
+</DocumentLayout>
+
+[1]: /utilities/color-scheme/
+[2]: https://github.com/idea2app/Idea-React/tree/main/document/component/ColorMode
+[3]: /guides/css-variables/

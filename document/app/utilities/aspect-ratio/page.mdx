@@ -2,6 +2,7 @@ import { Stack } from '../../../../source/Helper/Stack';
 import { Ratio } from '../../../../source/Layout/Ratio';
 
 import { DocumentLayout } from '../../../component/Document/Layout';
+import * as style from './style.module.less';
 
 <DocumentLayout active="aspect-ratio" upstreamPath="utilities/aspect-ratio/">
 
@@ -74,7 +75,7 @@ For example, define a breakpoint-specific ratio in your stylesheet:
 
 Apply the class along with `aspectRatio="auto"`:
 
-<Ratio aspectRatio="auto" className="w-25 custom-ratio border rounded">
+<Ratio aspectRatio="auto" className={`w-25 ${style.customRatio} border rounded`}>
     4×3, then 2×1
 </Ratio>
 

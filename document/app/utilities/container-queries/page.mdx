@@ -1,0 +1,49 @@
+import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="container-queries" upstreamPath="utilities/container-queries/">
+
+# Container queries
+
+Use the `contains-*` utilities to establish a [query container][1]. Descendants can then
+respond to that container's size rather than the viewport.
+
+- `contains-inline` queries the inline size, normally the width.
+- `contains-size` queries both inline and block sizes. Give the container an explicit height
+  when using size containment; otherwise, prefer `contains-inline`.
+
+For example, a responsive `ListGroup` can use its surrounding container's width:
+
+<CodeExample>
+    <div className="contains-inline">
+        <ListGroup horizontal="md">
+            {['First', 'Second', 'Third'].map(item => (
+                <ListGroupItem key={item}>{item}</ListGroupItem>
+            ))}
+        </ListGroup>
+    </div>
+</CodeExample>
+
+Card groups also use container queries. See [Breakpoints][2] for query syntax and
+[CSS Grid][3] for a resizable example.
+
+## CSS
+
+The utilities set `container-type`:
+
+```css
+.contains-inline {
+    container-type: inline-size;
+}
+
+.contains-size {
+    container-type: size;
+}
+```
+
+</DocumentLayout>
+
+[1]: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+[2]: /layout/breakpoints/
+[3]: /layout/css-grid/

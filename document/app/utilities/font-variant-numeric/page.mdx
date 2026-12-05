@@ -1,0 +1,27 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="font-variant-numeric" upstreamPath="utilities/font-variant-numeric/">
+
+# Font variant numeric
+
+## Tabular numbers
+
+Use `font-tabular-nums` to give digits the same width without changing font families. This is
+useful for prices, opening hours, timers, or other figures arranged in columns.
+
+<CodeExample>
+    <p className="mb-0">11,111.11</p>
+    <p className="mb-0">99,999.99</p>
+    <p className="font-tabular-nums mb-0">11,111.11</p>
+    <p className="font-tabular-nums mb-0">99,999.99</p>
+</CodeExample>
+
+The effect depends on the selected font. If it does not provide tabular figures, the browser
+uses its default digits.
+
+## CSS
+
+The utility sets `font-variant-numeric: tabular-nums`.
+
+</DocumentLayout>

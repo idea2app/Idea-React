@@ -1,0 +1,49 @@
+import { DirectionDemo } from './DirectionDemo';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="rtl" upstreamPath="customize/rtl/">
+
+# RTL
+
+## How it works
+
+Bootstrap uses CSS logical properties to adapt layout to the document direction. Set `dir="rtl"`
+and the appropriate `lang` on the HTML element; no separate RTL stylesheet is needed.
+Logical start and end correspond to the appropriate physical sides for the writing direction.
+
+### Required HTML
+
+```html
+<html lang="ar" dir="rtl"></html>
+```
+
+### Live demo
+
+Toggle the direction of this page. Its original direction and language are restored when the
+demo unmounts.
+
+<CodeExample source="document/app/guides/rtl/DirectionDemo.tsx">
+    <DirectionDemo />
+</CodeExample>
+
+## Switching directions
+
+Use different `dir` and `lang` values on containers when both directions are needed on one page:
+
+```html
+<div dir="ltr" lang="en">Left-to-right content</div>
+<div dir="rtl" lang="ar">Right-to-left content</div>
+```
+
+## Additional resources
+
+- [MDN: CSS logical properties and values][1]
+- [Logical properties on web.dev][2]
+- [RTL Styling 101][3]
+
+</DocumentLayout>
+
+[1]: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+[2]: https://web.dev/learn/css/logical-properties/
+[3]: https://rtlstyling.com/posts/rtl-styling

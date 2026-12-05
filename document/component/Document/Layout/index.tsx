@@ -16,9 +16,13 @@ export const DocumentLayout: FC<DocumentLayoutProps> = ({ active, upstreamPath, 
     const content = Children.toArray(children);
     const headingIndex = content.findIndex(child => isValidElement(child) && child.type === 'h1');
     const heading = content[headingIndex];
-    const itemGroup = documentGroups.find(({ items }) => items.some(({ slug }) => slug === active));
+    const [groupSlug, itemSlug] = active.includes('/') ? active.split('/', 2) : [undefined, active];
+    const itemGroup = documentGroups.find(
+        ({ slug, items }) =>
+            (!groupSlug || slug === groupSlug) && items.some(({ slug }) => slug === itemSlug)
+    );
     const group = itemGroup ?? documentGroups.find(({ slug }) => slug === active);
-    const path = itemGroup ? `${itemGroup.itemHref}${active}/` : group?.href;
+    const path = itemGroup ? `${itemGroup.itemHref}${itemSlug}/` : group?.href;
     if (!path) throw new Error(`Unknown documentation page: ${active}`);
 
     return (

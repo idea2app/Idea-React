@@ -1,0 +1,48 @@
+import { Table } from '../../../../source/Content/Tables';
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="layout/z-index" upstreamPath="layout/z-index/">
+
+# Z-index
+
+Bootstrap uses a shared `z-index` scale to layer navigation and floating components consistently.
+The default CSS variables are:
+
+<Table responsive>
+    <thead>
+        <tr>
+            <th scope="col">Layer</th>
+            <th scope="col">Variable</th>
+            <th scope="col">Value</th>
+        </tr>
+    </thead>
+    <tbody>
+        {[
+            ['Menu', '--bs-z-menu', 1000],
+            ['Sticky', '--bs-z-sticky', 1010],
+            ['Fixed', '--bs-z-fixed', 1020],
+            ['Drawer', '--bs-z-drawer', 1030],
+            ['Dialog', '--bs-z-dialog', 1040],
+            ['Popover', '--bs-z-popover', 1050],
+            ['Tooltip', '--bs-z-tooltip', 1060],
+            ['Toast', '--bs-z-toast', 1070]
+        ].map(([label, variable, value]) => (
+            <tr key={variable}>
+                <th scope="row">{label}</th>
+                <td>
+                    <code>{variable}</code>
+                </td>
+                <td>{value}</td>
+            </tr>
+        ))}
+    </tbody>
+</Table>
+
+Avoid changing one layer in isolation: a custom scale may require adjusting related layers.
+Native top-layer elements, such as modal dialogs and popovers, are also subject to browser
+top-layer ordering rather than ordinary stacking contexts.
+
+Components with overlapping borders also use small z-index values to bring focused, hovered,
+or active controls in front of their siblings.
+
+</DocumentLayout>

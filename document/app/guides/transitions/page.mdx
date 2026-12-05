@@ -1,0 +1,87 @@
+import { TransitionDemo } from './TransitionDemo';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="transitions" upstreamPath="customize/transitions/">
+
+# Transitions
+
+Customize component motion with CSS variables, or disable it for an individual component.
+
+## How it works
+
+Bootstrap CSS defines the transition and visible state. Idea React manages component state and,
+where supported, reports lifecycle events after the transition finishes. The CSS
+`@starting-style` rule supplies the entering state for elements that were not displayed.
+
+## State classes
+
+The stylesheet uses `show` for visible collapse, menu, popover, toast, and tooltip elements;
+tab panes use `active`. Other components may use `hiding` during exit or a component-specific
+`static` class when a dismissal is refused. Use component props and callbacks rather than
+manually managing these classes on an interactive Idea React component.
+
+## Customize the motion
+
+### Token trio
+
+Animated components expose transition-property, transition-duration, and transition-timing
+variables. The following toast adds a vertical transform while keeping `display` in the
+property list so its exit can finish before it disappears.
+
+<CodeExample source="document/app/guides/transitions/TransitionDemo.tsx">
+    <TransitionDemo />
+</CodeExample>
+
+```css
+.slide {
+    --bs-toast-transition-property: opacity, transform, display;
+    --bs-toast-transition-duration: 0.3s;
+    --bs-toast-transition-timing: ease-out;
+    transform: translateY(1rem);
+}
+
+.slide.show {
+    transform: none;
+}
+
+@starting-style {
+    .slide.show {
+        transform: translateY(1rem);
+    }
+}
+```
+
+Keep the discrete property in the list: toast and menu use `display`, while dialog and drawer
+use `visibility`.
+
+### Size animations
+
+Collapse and accordion animate their size using `interpolate-size`. Browsers that cannot
+interpolate to `auto` still show and hide the content, but without that size animation. Their
+variables use the `--bs-transition-collapse-*` prefix.
+
+### Shared easing
+
+Dialog, drawer, and menu use `--bs-transition-timing-overlay`; override it in the appropriate
+scope to adjust their shared easing.
+
+## Remove the motion
+
+- Use the component's `instant` prop where available, such as on `ToastItem`.
+- Apply `transition-none` to an individual element.
+- Set the relevant duration variable to `0s` for a component or subtree.
+
+Bootstrap respects `prefers-reduced-motion` for its built-in transitions. See
+[Accessibility][1] and [Motion utilities][2].
+
+## Events
+
+Use the component's lifecycle callbacks to respond to the start or end of an operation. Their
+availability and cancellation semantics are documented on each component page; do not assume
+every Idea React component exposes Bootstrap's JavaScript promises.
+
+</DocumentLayout>
+
+[1]: /guides/accessibility/#reduced-motion
+[2]: /utilities/motion/

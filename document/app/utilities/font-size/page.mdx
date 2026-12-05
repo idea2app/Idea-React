@@ -1,0 +1,55 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="font-size" upstreamPath="utilities/font-size/">
+
+# Font size
+
+For heading styles, see [Typography][1].
+
+## Font size
+
+`fs-*` utilities set the font size without changing line height.
+
+<CodeExample>
+    {['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl'].map(size => (
+        <div key={size} className={`fs-${size}`}>{`fs-${size} text`}</div>
+    ))}
+</CodeExample>
+
+## With `line-height`
+
+`text-*` size utilities set both font size and line height.
+
+<CodeExample>
+    {['xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl', '4xl', '5xl', '6xl'].map(size => (
+        <div key={size} className={`text-${size}`}>{`text-${size} text`}</div>
+    ))}
+</CodeExample>
+
+## Responsive `font-size`
+
+The Bootstrap stylesheet used by Idea React keeps `xs`, `sm`, and `md` fixed and uses CSS
+`clamp()` for larger sizes. `clamp()` specifies a minimum, a preferred value that can depend
+on the viewport, and a maximum.
+
+| Size  | `--bs-font-size-*`                         |
+| ----- | ------------------------------------------ |
+| `xs`  | `0.75rem`                                  |
+| `sm`  | `0.875rem`                                 |
+| `md`  | `1rem`                                     |
+| `lg`  | `clamp(1.125rem, 1rem + 0.625vw, 1.25rem)` |
+| `xl`  | `clamp(1.5rem, 1.1rem + 0.75vw, 1.75rem)`  |
+| `2xl` | `clamp(1.75rem, 1.3rem + 1vw, 2rem)`       |
+| `3xl` | `clamp(2rem, 1.5rem + 1.875vw, 2.5rem)`    |
+| `4xl` | `clamp(2.25rem, 1.75rem + 2.5vw, 3rem)`    |
+| `5xl` | `clamp(3rem, 2rem + 5vw, 4rem)`            |
+| `6xl` | `clamp(3.75rem, 2.5rem + 6.25vw, 5rem)`    |
+
+## CSS
+
+The utilities use Bootstrap's font-size and line-height CSS variables.
+
+</DocumentLayout>
+
+[1]: /content/typography/#headings

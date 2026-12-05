@@ -96,6 +96,17 @@ const forms: NavLink[] = [
 const guides: NavLink[] = [
     { label: 'Install', slug: 'install' },
     { label: 'Approach', slug: 'approach' },
+    { label: 'Accessibility', slug: 'accessibility' },
+    { label: 'Browsers and devices', slug: 'browsers-devices' },
+    { label: 'Color', slug: 'color' },
+    { label: 'Color modes', slug: 'color-modes' },
+    { label: 'Component customization', slug: 'components' },
+    { label: 'CSS variables', slug: 'css-variables' },
+    { label: 'JavaScript and React', slug: 'javascript' },
+    { label: 'Optimize', slug: 'optimize' },
+    { label: 'RTL', slug: 'rtl' },
+    { label: 'Theme customization', slug: 'theme' },
+    { label: 'Transitions', slug: 'transitions' },
     { label: 'Migration', slug: 'migration' },
     { label: 'Parcel', slug: 'parcel' },
     { label: 'Vite', slug: 'vite' },
@@ -129,7 +140,16 @@ export const documentGroups: NavGroup[] = [
         href: 'layout/grid/',
         itemHref: 'layout/',
         slug: 'layout',
-        items: [{ label: 'Grid', slug: 'grid' }]
+        items: [
+            { label: 'Breakpoints', slug: 'breakpoints' },
+            { label: 'Columns', slug: 'columns' },
+            { label: 'Containers', slug: 'containers' },
+            { label: 'CSS Grid', slug: 'css-grid' },
+            { label: 'Grid', slug: 'grid' },
+            { label: 'Gutters', slug: 'gutters' },
+            { label: 'Utilities', slug: 'utilities' },
+            { label: 'Z-index', slug: 'z-index' }
+        ]
     },
     {
         label: 'Helpers',
@@ -139,8 +159,15 @@ export const documentGroups: NavGroup[] = [
         itemHref: 'helpers/',
         slug: 'helpers',
         items: [
+            { label: 'Focus ring', slug: 'focus-ring' },
+            { label: 'Hover lift', slug: 'hover-lift' },
             { label: 'Icon link', slug: 'icon-link' },
-            { label: 'Stacks', slug: 'stacks' }
+            { label: 'Position', slug: 'position' },
+            { label: 'Stacks', slug: 'stacks' },
+            { label: 'Stretched link', slug: 'stretched-link' },
+            { label: 'Text truncation', slug: 'text-truncation' },
+            { label: 'Vertical rule', slug: 'vertical-rule' },
+            { label: 'Visually hidden', slug: 'visually-hidden' }
         ]
     },
     {
@@ -151,8 +178,54 @@ export const documentGroups: NavGroup[] = [
         itemHref: 'utilities/',
         slug: 'utilities',
         items: [
+            { label: 'Align content', slug: 'align-content' },
+            { label: 'Align items', slug: 'align-items' },
+            { label: 'Align self', slug: 'align-self' },
             { label: 'Aspect ratio', slug: 'aspect-ratio' },
-            { label: 'Motion', slug: 'motion' }
+            { label: 'Background', slug: 'background' },
+            { label: 'Border', slug: 'border' },
+            { label: 'Border color', slug: 'border-color' },
+            { label: 'Border radius', slug: 'border-radius' },
+            { label: 'Color scheme', slug: 'color-scheme' },
+            { label: 'Colors', slug: 'colors' },
+            { label: 'Container queries', slug: 'container-queries' },
+            { label: 'Display', slug: 'display' },
+            { label: 'Divide', slug: 'divide' },
+            { label: 'Flex', slug: 'flex' },
+            { label: 'Float', slug: 'float' },
+            { label: 'Font family', slug: 'font-family' },
+            { label: 'Font size', slug: 'font-size' },
+            { label: 'Font style', slug: 'font-style' },
+            { label: 'Font variant numeric', slug: 'font-variant-numeric' },
+            { label: 'Font weight', slug: 'font-weight' },
+            { label: 'Gap', slug: 'gap' },
+            { label: 'Grid', slug: 'grid' },
+            { label: 'Height', slug: 'height' },
+            { label: 'Justify content', slug: 'justify-content' },
+            { label: 'Justify items', slug: 'justify-items' },
+            { label: 'Line height', slug: 'line-height' },
+            { label: 'Link', slug: 'link' },
+            { label: 'Margin', slug: 'margin' },
+            { label: 'Motion', slug: 'motion' },
+            { label: 'Object fit', slug: 'object-fit' },
+            { label: 'Opacity', slug: 'opacity' },
+            { label: 'Overflow', slug: 'overflow' },
+            { label: 'Padding', slug: 'padding' },
+            { label: 'Place items', slug: 'place-items' },
+            { label: 'Pointer events', slug: 'pointer-events' },
+            { label: 'Position', slug: 'position' },
+            { label: 'Shadows', slug: 'shadows' },
+            { label: 'Space', slug: 'space' },
+            { label: 'Text alignment', slug: 'text-alignment' },
+            { label: 'Text decoration', slug: 'text-decoration' },
+            { label: 'Text transform', slug: 'text-transform' },
+            { label: 'Text wrapping', slug: 'text-wrapping' },
+            { label: 'Theme', slug: 'theme' },
+            { label: 'User select', slug: 'user-select' },
+            { label: 'Vertical alignment', slug: 'vertical-align' },
+            { label: 'Visibility', slug: 'visibility' },
+            { label: 'Width', slug: 'width' },
+            { label: 'Z-index', slug: 'z-index' }
         ]
     },
     {
@@ -164,7 +237,10 @@ export const documentGroups: NavGroup[] = [
         slug: 'content',
         items: [
             { label: 'Images', slug: 'images' },
-            { label: 'Tables', slug: 'tables' }
+            { label: 'Prose', slug: 'prose' },
+            { label: 'Reboot', slug: 'reboot' },
+            { label: 'Tables', slug: 'tables' },
+            { label: 'Typography', slug: 'typography' }
         ]
     },
     {
@@ -212,7 +288,9 @@ export const Sidebar: FC<SidebarProps> = ({ active }) => (
                     </strong>
                     <Nav as="ul" className="mt-1" vertical>
                         {items.map(({ label, slug }) => {
-                            const current = active === slug || (active === groupSlug && !slug);
+                            const current = active?.includes('/')
+                                ? active === `${groupSlug}/${slug}`
+                                : active === slug || (active === groupSlug && !slug);
 
                             return (
                                 <NavItem key={label}>

@@ -1,0 +1,117 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="color" upstreamPath="customize/color/">
+
+# Color
+
+Bootstrap's palette supplies the raw colors used by theme tokens and components. Check text
+contrast against its actual background, especially when choosing a custom color.
+
+## Colors
+
+Each of the sixteen palette colors has thirteen stops, from the lightest `025` to the darkest
+`975`. White and black are also available as CSS variables.
+
+<div>
+    {[
+        'blue',
+        'indigo',
+        'violet',
+        'purple',
+        'pink',
+        'red',
+        'orange',
+        'amber',
+        'yellow',
+        'lime',
+        'green',
+        'teal',
+        'cyan',
+        'brown',
+        'gray',
+        'pewter'
+    ].map(color => (
+        <section key={color} className="mb-3">
+            <h3 className="fs-sm text-capitalize">{color}</h3>
+            <div className="d-flex flex-wrap gap-1">
+                {[
+                    '025',
+                    '050',
+                    '100',
+                    '200',
+                    '300',
+                    '400',
+                    '500',
+                    '600',
+                    '700',
+                    '800',
+                    '900',
+                    '950',
+                    '975'
+                ].map(stop => (
+                    <div key={stop} className="text-center small" style={{ width: '3rem' }}>
+                        <div
+                            className="border rounded-2"
+                            style={{
+                                backgroundColor: `var(--bs-${color}-${stop})`,
+                                height: '2rem'
+                            }}
+                            aria-label={`${color} ${stop}`}
+                        />
+                        {stop}
+                    </div>
+                ))}
+            </div>
+        </section>
+    ))}
+</div>
+
+## How it works
+
+### Default colors
+
+The middle stop, such as `--bs-blue-500`, is an `oklch()` color. Lower stops are lighter and
+higher stops are darker. Read the variables from the published Bootstrap CSS.
+
+### Color mixing
+
+Bootstrap derives its palette stops with `color-mix()`. For example, `--bs-blue-100` mixes
+the base blue with white, while `--bs-blue-900` mixes it with black.
+
+## Customizing
+
+Override the specific palette or semantic variables that your application needs in CSS. Changing
+a palette variable on a descendant does not automatically recompute every dependent custom
+property inherited from an ancestor: override the relevant semantic tokens in the same scope.
+Test both light and dark modes and check contrast after each change.
+
+```css
+.brand {
+    --bs-primary-bg: oklch(55% 0.18 280);
+    --bs-primary-contrast: white;
+}
+```
+
+## From colors to theme
+
+Palette stops are raw colors. Semantic variables such as `--bs-primary-bg` assign them roles;
+theme classes then expose those values as `--bs-theme-*` variables that components consume.
+See [Theme customization][1] for pairings and an interactive example.
+
+## Using palette colors
+
+Bootstrap does not provide a utility class for every palette stop. Use the published variable in
+your own CSS when a specific stop is needed, or use the existing [color utilities][2] for semantic
+colors.
+
+```css
+.highlight {
+    background-color: var(--bs-purple-100);
+    color: var(--bs-purple-700);
+}
+```
+
+</DocumentLayout>
+
+[1]: /guides/theme/
+[2]: /utilities/colors/

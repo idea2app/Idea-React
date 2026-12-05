@@ -1,0 +1,92 @@
+import { Stack } from '../../../../source/Helper/Stack';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="background" upstreamPath="utilities/background/">
+
+# Background
+
+Do not communicate meaning through color alone; include text or another accessible cue.
+
+## Colors
+
+Use `bg-{color}`, `bg-muted-{color}`, and `bg-subtle-{color}` with a suitable foreground.
+Theme tokens adapt to light and dark modes.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {[
+            'primary',
+            'accent',
+            'success',
+            'danger',
+            'warning',
+            'info',
+            'inverse',
+            'secondary'
+        ].flatMap(color => [
+            <div
+                key={`${color}-solid`}
+                className={`p-3 bg-${color} fg-contrast-${color}`}
+            >{`bg-${color}`}</div>,
+            <div
+                key={`${color}-muted`}
+                className={`p-3 bg-muted-${color} fg-${color}`}
+            >{`bg-muted-${color}`}</div>,
+            <div
+                key={`${color}-subtle`}
+                className={`p-3 bg-subtle-${color} fg-${color}`}
+            >{`bg-subtle-${color}`}</div>
+        ])}
+        {['body', '1', '2', '3', '4', 'transparent'].map(color => (
+            <div key={color} className={`p-3 bg-${color} fg-body`}>{`bg-${color}`}</div>
+        ))}
+        <div className="p-3 bg-black fg-white">bg-black</div>
+        <div className="p-3 bg-white fg-black">bg-white</div>
+    </Stack>
+</CodeExample>
+
+## Background gradient
+
+`bg-gradient` adds a translucent gradient as a background image. Custom CSS can use
+`background-image: var(--bs-gradient)`.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {['primary', 'accent', 'success', 'danger', 'warning', 'info', 'inverse', 'secondary'].map(
+            color => (
+                <div
+                    key={color}
+                    className={`p-3 bg-${color} bg-gradient fg-contrast-${color}`}
+                >{`${color} gradient`}</div>
+            )
+        )}
+        <div className="p-3 bg-black bg-gradient fg-white">Black gradient</div>
+    </Stack>
+</CodeExample>
+
+## Opacity
+
+`bg-opacity-10` through `bg-opacity-100` mix the background color with transparent. Check
+contrast when changing opacity.
+
+<CodeExample>
+    <Stack className="gap-2">
+        {[100, 90, 80, 70, 60, 50, 40, 30, 20, 10].map(value => (
+            <div
+                key={value}
+                className={`bg-success bg-opacity-${value} p-2`}
+            >{`${value}% success background`}</div>
+        ))}
+        <div className="bg-subtle-success p-2">Subtle success background</div>
+        <div className="bg-muted-success bg-opacity-40 p-2">Muted success at 40%</div>
+        <div className="bg-muted-success bg-opacity-20 p-2">Muted success at 20%</div>
+    </Stack>
+</CodeExample>
+
+## CSS
+
+Background utilities set `--bs-bg` and `background-color`; opacity utilities mix that color
+with transparent.
+
+</DocumentLayout>

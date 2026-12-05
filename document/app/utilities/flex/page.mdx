@@ -1,0 +1,142 @@
+import { Stack } from '../../../../source/Helper/Stack';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="flex" upstreamPath="utilities/flex/">
+
+# Flex
+
+Use responsive flexbox utilities to control the direction, sizing, and wrapping of direct
+children. For alignment utilities, see the [Bootstrap utilities documentation][1].
+
+## Enable flex behaviors
+
+<CodeExample>
+    <div className="d-flex p-2 bg-2">A flex container</div>
+    <div className="d-inline-flex p-2 bg-2">An inline flex container</div>
+</CodeExample>
+
+Both `d-flex` and `d-inline-flex` have responsive variants such as `md:d-flex`.
+
+## Direction
+
+Use row or row-reverse for horizontal layouts:
+
+<CodeExample>
+    <Stack direction="horizontal" className="mb-3">
+        {[1, 2, 3].map(item => (
+            <div key={item} className="p-2 bg-2">
+                Item {item}
+            </div>
+        ))}
+    </Stack>
+    <div className="d-flex flex-row-reverse">
+        {[1, 2, 3].map(item => (
+            <div key={item} className="p-2 bg-2">
+                Item {item}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+Use `Stack` for vertical layouts and `flex-column-reverse` for reverse order:
+
+<CodeExample>
+    <Stack className="mb-3">
+        {[1, 2, 3].map(item => (
+            <div key={item} className="p-2 bg-2">
+                Item {item}
+            </div>
+        ))}
+    </Stack>
+    <div className="d-flex flex-column-reverse">
+        {[1, 2, 3].map(item => (
+            <div key={item} className="p-2 bg-2">
+                Item {item}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+Directional utilities also have responsive variants such as `lg:flex-row`.
+
+## Fill
+
+`flex-fill` lets sibling items use the available width:
+
+<CodeExample>
+    <div className="d-flex">
+        <div className="p-2 bg-2 flex-fill">A longer flex item</div>
+        <div className="p-2 bg-1 flex-fill">Item</div>
+        <div className="p-2 bg-2 flex-fill">Item</div>
+    </div>
+</CodeExample>
+
+## Grow and shrink
+
+Use `flex-grow-0` or `flex-grow-1` to control growth:
+
+<CodeExample>
+    <div className="d-flex">
+        <div className="p-2 bg-2 flex-grow-1">Growing item</div>
+        <div className="p-2 bg-1">Item</div>
+        <div className="p-2 bg-2">Item</div>
+    </div>
+</CodeExample>
+
+Use `flex-shrink-0` or `flex-shrink-1` to control shrinking:
+
+<CodeExample>
+    <div className="d-flex">
+        <div className="p-2 bg-2 w-100">Full-width item</div>
+        <div className="p-2 bg-1 flex-shrink-1">Shrinking item</div>
+    </div>
+</CodeExample>
+
+## Wrap
+
+Choose `flex-nowrap`, `flex-wrap`, or `flex-wrap-reverse`. The first example scrolls
+horizontally when the content exceeds its available width.
+
+<CodeExample>
+    <div className="overflow-x-auto" tabIndex={0} aria-label="Non-wrapping flex example">
+        <div className="d-flex flex-nowrap" style={{ width: '8rem' }}>
+            {[1, 2, 3, 4, 5].map(item => (
+                <div key={item} className="p-2 bg-2">
+                    Item {item}
+                </div>
+            ))}
+        </div>
+    </div>
+</CodeExample>
+
+<CodeExample>
+    <div className="d-flex flex-wrap">
+        {Array.from({ length: 14 }, (_, index) => (
+            <div key={index} className="p-2 bg-2">
+                Item {index + 1}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+<CodeExample>
+    <div className="d-flex flex-wrap-reverse">
+        {Array.from({ length: 14 }, (_, index) => (
+            <div key={index} className="p-2 bg-2">
+                Item {index + 1}
+            </div>
+        ))}
+    </div>
+</CodeExample>
+
+Direction, fill, growth, shrinking, and wrapping utilities support breakpoint prefixes.
+
+## CSS
+
+Flex utilities set the corresponding `display`, `flex-direction`, `flex`, `flex-grow`,
+`flex-shrink`, or `flex-wrap` property.
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/utilities/
