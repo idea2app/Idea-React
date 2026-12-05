@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { FormField, FormFieldContent, FormLabel, FormText, Radio } from '../../../../source/Form';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -22,7 +22,7 @@ Similar to checkboxes, radios are styled with the `.radio` class. However, there
 Wrap `Radio` in a [`FormField`][1] layout wrapper and add your label. The grid layout places the radio and label side by side.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-2">
+    <Stack gap={2}>
         <FormField>
             <Radio name="radios" id="radioLabel" />
             <FormLabel htmlFor="radioLabel" plain>
@@ -35,7 +35,7 @@ Wrap `Radio` in a [`FormField`][1] layout wrapper and add your label. The grid l
                 Second example radio
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Description
@@ -59,7 +59,7 @@ Add a description or other content after the label. Wrap the label and descripti
 Modify the appearance of checked radios with the `theme` prop. This will set the checked background and border color to the theme color.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-2">
+    <Stack gap={2}>
         <FormField>
             <Radio id="radioprimary" defaultChecked theme="primary" />
             <FormLabel htmlFor="radioprimary" plain>
@@ -120,7 +120,7 @@ Modify the appearance of checked radios with the `theme` prop. This will set the
                 Example inverse radio
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Disabled
@@ -149,7 +149,7 @@ Set the `disabled` prop on `Radio`; its associated [`FormLabel`][1] is automatic
 Set `size="sm"` or `size="lg"` to make your radio appear smaller or larger.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
             <Radio id="radioSizeSm" defaultChecked size="sm" />
             <FormLabel htmlFor="radioSizeSm" plain>
@@ -168,7 +168,7 @@ Set `size="sm"` or `size="lg"` to make your radio appear smaller or larger.
                 Large radio
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## CSS

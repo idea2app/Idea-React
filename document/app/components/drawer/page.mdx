@@ -291,6 +291,14 @@ Pass optional `footer` content for action buttons or other content at the bottom
     </Drawer>
 </CodeExample>
 
+## Overlays
+
+Modal drawers appear in the browser's top layer. Place the toast container inside the drawer;
+increasing the z-index of a page-level toast cannot bring it above the drawer.
+
+Keep `OverlayBox` inside the drawer or set its `container` to an element inside the drawer so
+tooltips and popovers remain visible.
+
 ## Accessibility
 
 Since the drawer is a native `<dialog>`, it gets the correct `dialog` role. Modal drawers also get modal semantics and focus trapping from `showModal()`. Non-modal drawers (`scroll: true` and `backdrop: false`) use `show()` instead, so they do not trap focus or mark the rest of the page as inert. The wrapper supplies `aria-label` for a string `title`. When supplying custom title markup, provide an accessible `aria-label` or `aria-labelledby`.

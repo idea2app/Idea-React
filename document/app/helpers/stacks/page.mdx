@@ -1,0 +1,99 @@
+import { Button } from '../../../../source/Base/Button';
+import { Stack, StackContainer } from '../../../../source/Helper/Stack';
+import { VerticalRule } from '../../../../source/Helper/VerticalRule';
+import { CodeExample } from '../../../component/Document/Example';
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="stacks" upstreamPath="helpers/stacks/">
+
+# Stacks
+
+Stacks offer a shortcut for applying flexbox properties to quickly create layouts. The concept and
+implementation are inspired by the open source [Pylon project][1].
+
+## Vertical
+
+`Stack` defaults to a vertical layout, with full-width items. Use `gap` to add space between items.
+
+<CodeExample>
+    <Stack gap={3}>
+        <div className="p-2">{'First item'}</div>
+        <div className="p-2">{'Second item'}</div>
+        <div className="p-2">{'Third item'}</div>
+    </Stack>
+</CodeExample>
+
+## Horizontal
+
+Set `direction="horizontal"` for a horizontal layout. Items take up their necessary width.
+
+<CodeExample>
+    <Stack direction="horizontal" gap={3}>
+        <div className="p-2">{'First item'}</div>
+        <div className="p-2">{'Second item'}</div>
+        <div className="p-2">{'Third item'}</div>
+    </Stack>
+</CodeExample>
+
+Use horizontal margin utilities such as `ms-auto` as spacers:
+
+<CodeExample>
+    <Stack direction="horizontal" gap={3}>
+        <div className="p-2">{'First item'}</div>
+        <div className="p-2 ms-auto">{'Second item'}</div>
+        <div className="p-2">{'Third item'}</div>
+    </Stack>
+</CodeExample>
+
+Add a vertical rule between items:
+
+<CodeExample>
+    <Stack direction="horizontal" gap={3}>
+        <div className="p-2">{'First item'}</div>
+        <div className="p-2 ms-auto">{'Second item'}</div>
+        <VerticalRule />
+        <div className="p-2">{'Third item'}</div>
+    </Stack>
+</CodeExample>
+
+## Responsive
+
+Stack buttons vertically on narrow screens:
+
+<CodeExample>
+    <Stack gap={2} className="md:col-5 mx-auto">
+        <Button variant="solid" theme="primary">
+            {'Save changes'}
+        </Button>
+        <Button variant="outline" theme="secondary">
+            {'Cancel'}
+        </Button>
+    </Stack>
+</CodeExample>
+
+For responsive directions, wrap the stack in `StackContainer` and set `responsive` to the desired
+directions at container breakpoints. The example changes to a horizontal stack at `sm`.
+
+<CodeExample>
+    <StackContainer>
+        <Stack gap={2} responsive={{ sm: 'horizontal' }}>
+            <Button variant="solid" theme="primary">
+                {'Save changes'}
+            </Button>
+            <Button variant="outline" theme="secondary">
+                {'Cancel'}
+            </Button>
+        </Stack>
+    </StackContainer>
+</CodeExample>
+
+## CSS
+
+Bootstrap uses container queries for responsive stack directions. Stack layout can be customized
+with `--bs-stack-flex`, `--bs-stack-direction`, `--bs-stack-align-items`, and
+`--bs-stack-align-self`. `VerticalRule` uses `--bs-vr-border-width`, falling back to
+`--bs-border-width`.
+
+</DocumentLayout>
+
+[1]: https://almonk.github.io/pylon/

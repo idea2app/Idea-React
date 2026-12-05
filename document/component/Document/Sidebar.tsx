@@ -2,8 +2,8 @@ import classNames from 'classnames';
 import { FC } from 'react';
 
 import { Nav, NavItem, NavLink } from '../../../source/Base/Nav';
-import { Stack } from '../../../source/Base/Stack';
 import { Icon } from '../../../source/Extension/Icon';
+import { Stack } from '../../../source/Helper/Stack';
 import nextConfig from '../../next.config.ts';
 import * as style from './style.module.less';
 
@@ -96,6 +96,15 @@ const forms: NavLink[] = [
 const guides: NavLink[] = [
     { label: 'Install', slug: 'install' },
     { label: 'Approach', slug: 'approach' },
+    { label: 'Accessibility', slug: 'accessibility' },
+    { label: 'Browsers and devices', slug: 'browsers-devices' },
+    { label: 'Color modes', slug: 'color-modes' },
+    { label: 'Component customization', slug: 'components' },
+    { label: 'JavaScript and React', slug: 'javascript' },
+    { label: 'Optimize', slug: 'optimize' },
+    { label: 'RTL', slug: 'rtl' },
+    { label: 'Theme customization', slug: 'theme' },
+    { label: 'Transitions', slug: 'transitions' },
     { label: 'Migration', slug: 'migration' },
     { label: 'Parcel', slug: 'parcel' },
     { label: 'Vite', slug: 'vite' },
@@ -129,7 +138,25 @@ export const documentGroups: NavGroup[] = [
         href: 'layout/grid/',
         itemHref: 'layout/',
         slug: 'layout',
-        items: [{ label: 'Grid', slug: 'grid' }]
+        items: [
+            { label: 'Columns', slug: 'columns' },
+            { label: 'Containers', slug: 'containers' },
+            { label: 'CSS Grid', slug: 'css-grid' },
+            { label: 'Grid', slug: 'grid' }
+        ]
+    },
+    {
+        label: 'Helpers',
+        icon: 'tools',
+        iconClassName: 'fg-info',
+        href: 'helpers/stacks/',
+        itemHref: 'helpers/',
+        slug: 'helpers',
+        items: [
+            { label: 'Icon link', slug: 'icon-link' },
+            { label: 'Stacks', slug: 'stacks' },
+            { label: 'Vertical rule', slug: 'vertical-rule' }
+        ]
     },
     {
         label: 'Utilities',
@@ -140,7 +167,7 @@ export const documentGroups: NavGroup[] = [
         slug: 'utilities',
         items: [
             { label: 'Aspect ratio', slug: 'aspect-ratio' },
-            { label: 'Motion', slug: 'motion' }
+            { label: 'Fade', slug: 'motion' }
         ]
     },
     {
@@ -152,7 +179,9 @@ export const documentGroups: NavGroup[] = [
         slug: 'content',
         items: [
             { label: 'Images', slug: 'images' },
-            { label: 'Tables', slug: 'tables' }
+            { label: 'Prose', slug: 'prose' },
+            { label: 'Tables', slug: 'tables' },
+            { label: 'Blockquotes', slug: 'typography' }
         ]
     },
     {
@@ -200,7 +229,9 @@ export const Sidebar: FC<SidebarProps> = ({ active }) => (
                     </strong>
                     <Nav as="ul" className="mt-1" vertical>
                         {items.map(({ label, slug }) => {
-                            const current = active === slug || (active === groupSlug && !slug);
+                            const current = active?.includes('/')
+                                ? active === `${groupSlug}/${slug}`
+                                : active === slug || (active === groupSlug && !slug);
 
                             return (
                                 <NavItem key={label}>

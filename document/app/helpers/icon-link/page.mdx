@@ -1,0 +1,97 @@
+import { IconLink } from '../../../../source/Helper/IconLink';
+import { CodeExample } from '../../../component/Document/Example';
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="icon-link" upstreamPath="helpers/icon-link/">
+
+# Icon link
+
+Quickly create stylized hyperlinks with Bootstrap Icons or other icons.
+
+`IconLink` aligns its icon and text with inline flexbox and applies a custom underline offset and
+color. Icons with the `bi` class are sized to match the link text.
+
+The `icon` prop uses [Bootstrap Icons][1] and marks the icon as decorative. For an icon that conveys
+meaning, provide an accessible text alternative instead. You can also supply custom icon content as
+children; add the `bi` class to the icon for Bootstrap's sizing and hover styles.
+
+## Example
+
+Place the icon before or after the link text:
+
+<CodeExample>
+    <IconLink href="#example" icon="box-seam">
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+<CodeExample>
+    <IconLink href="#example" icon="arrow-right" iconPosition="end">
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+## Style on hover
+
+Set `hover` to move the icon on hover or keyboard focus.
+
+<CodeExample>
+    <IconLink href="#style-on-hover" icon="arrow-right" iconPosition="end" hover>
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+## CSS
+
+### Variables
+
+Customize icon links with Bootstrap's local CSS variables, including `--bs-icon-link-gap`,
+`--bs-icon-link-underline-offset`, `--bs-icon-link-icon-size`, and
+`--bs-icon-link-icon-transition`.
+
+Override `--bs-icon-link-transform` to change the hover movement:
+
+<CodeExample>
+    <IconLink
+        href="#variables"
+        icon="clipboard"
+        hover
+        style={{ '--bs-icon-link-transform': 'translate3d(0, -.125rem, 0)' }}
+    >
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+The underline color is derived from `--bs-link-color`:
+
+<CodeExample>
+    <IconLink
+        href="#variables"
+        icon="arrow-right"
+        iconPosition="end"
+        hover
+        style={{ '--bs-link-color': '#198754' }}
+    >
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+### Link utilities
+
+Use link utilities to adjust the underline color and offset:
+
+<CodeExample>
+    <IconLink
+        href="#link-utilities"
+        icon="arrow-right"
+        iconPosition="end"
+        hover
+        className="theme-success underline-success underline-opacity-30 hover:underline-opacity-80 underline-offset-3"
+    >
+        {'Icon link'}
+    </IconLink>
+</CodeExample>
+
+</DocumentLayout>
+
+[1]: https://icons.getbootstrap.com/

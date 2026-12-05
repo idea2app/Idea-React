@@ -1,0 +1,84 @@
+import { Alert } from '../../../../source/Base/Alert';
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Stack } from '../../../../source/Helper/Stack';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="guides/components" upstreamPath="customize/components/">
+
+# Component customization
+
+Compose components using their Props, theme colors, responsive layout, and CSS variables.
+
+## Base classes
+
+Idea React components apply Bootstrap's base and modifier classes for you. Choose their
+appearance with Props instead of manually adding component class names.
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-2">
+        <Button variant="solid" theme="primary">
+            Primary
+        </Button>
+        <Button variant="outline" theme="success">
+            Success
+        </Button>
+        <Button variant="subtle" theme="danger">
+            Danger
+        </Button>
+    </div>
+</CodeExample>
+
+## Theme variants
+
+Theme-aware components read generic `--bs-theme-*` variables, falling back to their own defaults
+when no theme is set. Use the `theme` prop to select a semantic color. A theme on a parent can
+also be inherited by descendants; `theme-reset` restores the defaults within a subtree.
+
+<CodeExample>
+    <div className="theme-success d-flex flex-wrap gap-2">
+        <Badge>Inherited success</Badge>
+        <Badge theme="danger">Danger</Badge>
+        <Badge className="theme-reset">Default</Badge>
+    </div>
+</CodeExample>
+
+Theme roles include `base`, `bg`, `bg-subtle`, `bg-muted`, `fg`, `fg-emphasis`, `border`,
+`contrast`, and `focus-ring`. See [Theme customization][1] for recommended pairings.
+
+## Responsive
+
+Use responsive component Props, such as the breakpoint Props on `Col`, when available. For other
+layout and display adjustments, pass responsive utilities through `className`; Bootstrap 6 uses
+prefixes such as `md:d-flex`. See [Breakpoints][2].
+
+## Creating your own
+
+Custom components can use the same semantic roles, with their own fallback values. Set a theme on
+the component or an ancestor, or override the generic variables in your application CSS.
+
+```css
+.callout {
+    border-inline-start: 0.25rem solid var(--bs-theme-border, var(--bs-border-color));
+    background: var(--bs-theme-bg-subtle, var(--bs-bg-1));
+    color: var(--bs-theme-fg, var(--bs-fg-body));
+}
+```
+
+For ready-made contextual messages, use `Alert` with a theme:
+
+<CodeExample>
+    <Stack className="gap-2">
+        {['info', 'warning', 'danger'].map(theme => (
+            <Alert key={theme} theme={theme}>
+                {`${theme} message`}
+            </Alert>
+        ))}
+    </Stack>
+</CodeExample>
+
+</DocumentLayout>
+
+[1]: /guides/theme/
+[2]: https://getbootstrap.com/docs/6.0/layout/breakpoints/

@@ -8,6 +8,7 @@ import vinext from 'vinext';
 import { defineConfig, perEnvironmentPlugin, ResolvedConfig } from 'vite';
 
 import { swcOptions } from '../swc.config.mts';
+import { remarkHeadingIds } from './plugin/headings.ts';
 import { remarkInlineButtonChildren } from './plugin/inline-children.ts';
 import { remarkMermaid } from './plugin/Mermaid.ts';
 import { recmaRscStyles } from './plugin/RSC-style.ts';
@@ -47,7 +48,12 @@ export default defineConfig(async () => {
                 const { transform } = mdx({
                     development: config.command === 'serve',
                     providerImportSource: '@document/MDXComponents',
-                    remarkPlugins: [remarkGfm, remarkInlineButtonChildren, remarkMermaid],
+                    remarkPlugins: [
+                        remarkGfm,
+                        remarkInlineButtonChildren,
+                        remarkMermaid,
+                        remarkHeadingIds
+                    ],
                     // RSC's automatic CSS wrapper only recognizes JS/TS module extensions.
                     recmaPlugins: name === 'rsc' ? [recmaRscStyles] : []
                 });

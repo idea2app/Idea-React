@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { ToastContainer } from '../../../../source/Base/Toast';
 import {
     StaticToast,
@@ -149,6 +149,12 @@ vertically.
         <StaticToast time="2 seconds ago" body="Heads up, toasts will stack automatically" />
     </ToastContainer>
 </CodeExample>
+
+### Drawers and dialogs
+
+Modal drawers and dialogs appear in the browser's top layer. Place the toast container and its
+toasts inside the open drawer or dialog; increasing a page-level toast's z-index cannot bring it
+above the modal.
 
 ## Accessibility
 

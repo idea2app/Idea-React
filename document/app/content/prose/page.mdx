@@ -1,0 +1,101 @@
+import { Prose } from '../../../../source/Content/Prose';
+import { Image } from '../../../../source/Content/Image';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="prose" upstreamPath="content/prose/">
+
+# Prose
+
+Use `Prose` to style long-form content such as Markdown without adding classes to every element.
+
+## How it works
+
+`Prose` applies typography and spacing to headings, paragraphs, lists, blockquotes, and disclosures.
+Images and videos fit the content width without changing their aspect ratios.
+
+Use `not-prose` on a nested element to exclude content with its own styles. A nested `Prose` inside
+an excluded block does not restore prose styles.
+
+## Example
+
+<CodeExample>
+    <Prose>
+        <h2>Getting started with documentation</h2>
+        <p>Clear documentation helps readers understand concepts and follow instructions.</p>
+        <blockquote>
+            <p>Write each instruction so you can follow it later.</p>
+            <p>Leave space between paragraphs for readability.</p>
+        </blockquote>
+        <p>Use consistent formatting and practical examples for your audience.</p>
+
+        <h3>Inline HTML elements</h3>
+        <p>
+            Use <strong>strong text</strong>, <em>emphasis</em>, <mark>highlighting</mark>,
+            <abbr title="HyperText Markup Language"> HTML</abbr>, <cite>citations</cite>,
+            <del>deleted text</del>, <ins>inserted text</ins>, <sup>superscript</sup>, and
+            <sub> subscript</sub> where appropriate.
+        </p>
+
+        <h3>Heading</h3>
+        <p>Clear headings help readers scan and navigate a document.</p>
+
+        <h4>Inline code</h4>
+        <p>Use <code>code</code> for short snippets.</p>
+        <pre><code>{'const sum = (a, b) => a + b;'}</code></pre>
+
+        <h4>Lists</h4>
+        <ul>
+            <li>Write concise items.</li>
+            <li>
+                {'Use consistent formatting.'}
+                <ul>
+                    <li>Include useful context.</li>
+                </ul>
+            </li>
+        </ul>
+        <ol>
+            <li>Start with the most important information.</li>
+            <li>Provide practical examples.</li>
+        </ol>
+        <dl>
+            <dt>HTML</dt>
+            <dd>The language used to define a web page.</dd>
+            <dt>CSS</dt>
+            <dd>The language used to style web content.</dd>
+        </dl>
+
+        <h4>Images</h4>
+        <p>Images fit the available width while preserving their aspect ratio.</p>
+        <Image src="https://getbootstrap.com/docs/6.0/assets/img/guides/bootstrap-vite.png" width="1000" height="500" alt="Bootstrap and Vite" />
+        <Image src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg" width="256" height="204" alt="Bootstrap logo" />
+
+        <h4>Disclosures</h4>
+        <details open>
+            <summary>Before publishing</summary>
+            <p>Check examples in a browser.</p>
+            <p>Check the page at a narrow width.</p>
+        </details>
+
+        <h4>Content with its own styles</h4>
+        <div className="not-prose border rounded-3 p-3">
+            <h5 className="fs-sm">Excluded content</h5>
+            <p className="mb-0">This block uses its own typography and spacing.</p>
+        </div>
+
+        <h4>Tables</h4>
+        <table>
+            <thead>
+                <tr><th>Name</th><th>Up-votes</th><th>Down-votes</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Alice</td><td>10</td><td>11</td></tr>
+                <tr><td>Bob</td><td>4</td><td>3</td></tr>
+                <tr><td>Charlie</td><td>7</td><td>9</td></tr>
+            </tbody>
+        </table>
+    </Prose>
+
+</CodeExample>
+
+</DocumentLayout>

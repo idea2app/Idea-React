@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import { Button } from '../../../../source/Base/Button';
 import { CloseButton } from '../../../../source/Base/CloseButton';
 import {
@@ -16,7 +17,7 @@ import styles from './style.module.less';
 <BaseLayout title="Dialogs">
     {/* Modal sheet style */}
 
-    <div className="d-flex flex-column align-items-center justify-content-center gap-4 p-4 md:py-5">
+    <Stack gap={4} className="align-items-center justify-content-center p-4 md:py-5">
         <Dialog
             className={`${styles['dialog-example']} position-relative rounded-4 shadow ${styles['w-340px']}`}
             modal={false}
@@ -41,13 +42,13 @@ import styles from './style.module.less';
                 </Button>
             </DialogFooter>
         </Dialog>
-    </div>
+    </Stack>
 
     <div className="b-example-divider" />
 
     {/* Confirmation dialog */}
 
-    <div className="d-flex flex-column align-items-center justify-content-center gap-4 p-4 md:py-5">
+    <Stack gap={4} className="align-items-center justify-content-center p-4 md:py-5">
         <Dialog
             className={`${styles['dialog-example']} position-relative rounded-4 shadow ${styles['w-340px']}`}
             modal={false}
@@ -74,13 +75,13 @@ import styles from './style.module.less';
                 </Button>
             </DialogFooter>
         </Dialog>
-    </div>
+    </Stack>
 
     <div className="b-example-divider" />
 
     {/* What's new dialog */}
 
-    <div className="d-flex flex-column align-items-center justify-content-center gap-4 p-4 md:py-5">
+    <Stack gap={4} className="align-items-center justify-content-center p-4 md:py-5">
         <Dialog
             className={`${styles['dialog-example']} position-relative rounded-4 shadow ${styles['w-340px']}`}
             modal={false}
@@ -134,13 +135,13 @@ import styles from './style.module.less';
                 </Button>
             </DialogFooter>
         </Dialog>
-    </div>
+    </Stack>
 
     <div className="b-example-divider" />
 
     {/* Sign up dialog */}
 
-    <div className="d-flex flex-column align-items-center justify-content-center gap-4 p-4 md:py-5">
+    <Stack gap={4} className="align-items-center justify-content-center p-4 md:py-5">
         <Dialog
             className={`${styles['dialog-example']} position-relative rounded-4 shadow ${styles['w-340px']}`}
             modal={false}
@@ -199,6 +200,6 @@ import styles from './style.module.less';
                 </form>
             </DialogBody>
         </Dialog>
-    </div>
+    </Stack>
 
 </BaseLayout>

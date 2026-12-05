@@ -6,6 +6,7 @@ export interface MdastNode {
     lang?: string | null;
     value?: string;
     depth?: number;
+    data?: { hProperties?: Record<string, unknown> };
     attributes?: {
         type: string;
         name: string;

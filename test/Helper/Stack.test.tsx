@@ -3,7 +3,7 @@ import { it } from 'node:test';
 
 import { renderToStaticMarkup } from 'react-dom/server';
 
-import { Stack } from '../../source/Base/Stack';
+import { Stack, StackContainer } from '../../source/Helper/Stack';
 
 it('renders a vertical stack by default and preserves layout attributes', () => {
     assert.equal(
@@ -14,6 +14,17 @@ it('renders a vertical stack by default and preserves layout attributes', () => 
             </Stack>
         ),
         '<div aria-label="Vertical items" class="vstack gap-3"><span>First</span><span>Second</span></div>'
+    );
+});
+
+it('supports container-responsive directions without leaking options to the DOM', () => {
+    assert.equal(
+        renderToStaticMarkup(
+            <StackContainer as="section">
+                <Stack gap={2} responsive={{ sm: 'horizontal', lg: 'vertical' }} />
+            </StackContainer>
+        ),
+        '<section class="stack-container"><div class="vstack gap-2 sm:hstack lg:vstack"></div></section>'
     );
 });
 

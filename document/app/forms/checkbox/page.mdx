@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import {
     Checkbox,
     FormField,
@@ -72,7 +72,7 @@ Add a description or other content after the label. Wrap the label and descripti
 Modify the appearance of checked checkboxes with the `theme` prop. This will set the checked background and border color to the theme color.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-2">
+    <Stack gap={2}>
         <FormField>
             <Checkbox id="checkprimary" defaultChecked theme="primary" />
             <FormLabel htmlFor="checkprimary" plain>
@@ -133,7 +133,7 @@ Modify the appearance of checked checkboxes with the `theme` prop. This will set
                 Example inverse checkbox
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Disabled
@@ -162,7 +162,7 @@ Set the `disabled` prop on `Checkbox`; its associated [`FormLabel`][1] is automa
 Set `size="sm"` or `size="lg"` to make your checkbox appear smaller or larger.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
             <Checkbox id="checkSizeSm" defaultChecked size="sm" />
             <FormLabel htmlFor="checkSizeSm" plain>
@@ -181,7 +181,7 @@ Set `size="sm"` or `size="lg"` to make your checkbox appear smaller or larger.
                 Large checkbox
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## CSS

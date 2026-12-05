@@ -2,6 +2,7 @@ import './style.less';
 import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
 import { Icon } from '../../../../source/Extension/Icon';
 import { FormCheck } from '../../../../source/Form';
+import { Stack } from '../../../../source/Helper/Stack';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
 
@@ -59,7 +60,7 @@ export const taskItems = [
 ];
 
 <BaseLayout title="List groups">
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         <ListGroup as="div">
             {activityItems.map(({ title, text, time }) => (<ListGroupItem key={title} as="a" href="#" className="d-flex gap-3 py-3" action aria-current="true">
                     <img className="rounded-circle flex-shrink-0" width="32" height="32" src="https://github.com/twbs.png" alt=""/>
@@ -72,11 +73,11 @@ export const taskItems = [
                     </div>
                 </ListGroupItem>))}
         </ListGroup>
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         <ListGroup as="div">
             {checkableItems.map(({ label, description, checked }) => (<ListGroupItem key={label} as="label" className="d-flex gap-2">
                     <FormCheck type="checkbox" value="" className="flex-shrink-0" checked={checked}/>
@@ -96,11 +97,11 @@ export const taskItems = [
                     </span>
                 </ListGroupItem>))}
         </ListGroup>
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         <ListGroup as="div">
             {taskItems.map(({ title, icon, label, detail, checked }) => (<ListGroupItem key={title} as="label" className="d-flex gap-3">
                     <FormCheck className="task-check flex-shrink-0" type="checkbox" value="" checked={checked}/>
@@ -123,11 +124,11 @@ export const taskItems = [
                 </span>
             </ListGroupItem>
         </ListGroup>
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         <ListGroup as="div" checkable className="d-grid gap-2 border-0">
             <FormCheck listGroup className="pe-none" type="radio" name="listGroupCheckableRadios" id="listGroupCheckableRadios1" value="" checked/>
             <ListGroupItem as="label" className="rounded-3 py-3" htmlFor="listGroupCheckableRadios1">
@@ -153,11 +154,11 @@ export const taskItems = [
                 <span className="d-block small opacity-50">This option is disabled</span>
             </ListGroupItem>
         </ListGroup>
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         <ListGroup as="div" radio className="d-grid gap-2 border-0">
             <div className="position-relative">
                 <FormCheck className="position-absolute top-50 end-0 me-3 fs-lg" type="radio" name="listGroupRadioGrid" id="listGroupRadioGrid1" value="" checked/>
@@ -191,6 +192,6 @@ export const taskItems = [
                 </ListGroupItem>
             </div>
         </ListGroup>
-    </div>
+    </Stack>
 
 </BaseLayout>

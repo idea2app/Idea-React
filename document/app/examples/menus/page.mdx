@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import './style.less';
 import { Button } from '../../../../source/Base/Button';
 import { MenuDivider, MenuItem, MenuPanel } from '../../../../source/Base/Menu';
@@ -39,7 +40,7 @@ export const iconMenuItems = [
 ];
 
 <BaseLayout title="Menus">
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         {menuThemes.map(theme => (<MenuPanel key={theme} theme={theme} className="position-static d-flex p-2 mx-0 w-220px opacity-100">
                 {menuItems.map((label, index) => (<MenuItem key={label} active={index === 0} href="#">
                         {label}
@@ -47,11 +48,11 @@ export const iconMenuItems = [
                 <MenuDivider />
                 <MenuItem href="#">Separated link</MenuItem>
             </MenuPanel>))}
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         {menuThemes.map(theme => (<MenuPanel key={theme} theme={theme} className="d-block position-static mx-0 p-2 overflow-hidden w-280px opacity-100">
                 <form className="p-2 mb-2 mx--2 mt--2 bg-1 border-bottom">
                     <FormControl type="search" autoComplete="false" placeholder="Type to filter..."/>
@@ -61,11 +62,11 @@ export const iconMenuItems = [
                         {label}
                     </MenuItem>))}
             </MenuPanel>))}
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         {menuThemes.map(theme => (<MenuPanel key={theme} theme={theme} className="d-flex position-static mx-0 w-220px opacity-100">
                 {iconMenuItems.map(({ label, icon }) => (<MenuItem key={label} href="#">
                         <Icon name={icon} size={1}/>
@@ -77,14 +78,14 @@ export const iconMenuItems = [
                     Trash
                 </MenuItem>
             </MenuPanel>))}
-    </div>
+    </Stack>
 
     <div className="b-example-divider"/>
 
-    <div className="d-flex flex-column md:flex-row p-4 gap-4 md:py-5 align-items-center justify-content-center">
+    <Stack gap={4} className="md:flex-row p-4 md:py-5 align-items-center justify-content-center">
         {menuThemes.map(theme => (<MenuPanel key={theme} theme={theme} className="position-static d-flex flex-column lg:flex-row align-items-stretch lg:align-items-center justify-content-start p-4 opacity-100">
                 <nav>
-                    <ul className="list-unstyled d-flex flex-column gap-1 mb-0">
+                    <Stack as="ul" gap={1} className="list-unstyled mb-0">
                         {productMenuItems.map(({ icon, title, description }) => (<li key={title}>
                                 <Button variant="text" theme="light" href="#" className="w-100 justify-content-start gap-3 p-3 px-4 lh-sm text-start">
                                     <Icon name={icon} size={1.5}/>
@@ -94,20 +95,20 @@ export const iconMenuItems = [
                                     </div>
                                 </Button>
                             </li>))}
-                    </ul>
+                    </Stack>
                 </nav>
                 <div className="d-none lg:d-block vr mx-4 bg-3">&nbsp;</div>
                 <hr className="lg:d-none"/>
                 <div className="pe-3 py-2">
                     <nav>
-                        <ul className="d-flex flex-column gap-1 list-unstyled">
+                        <Stack as="ul" gap={1} className="list-unstyled">
                             {menuLinks.map(({ label }) => (<li key={label}>
                                     <MenuItem href="#">{label}</MenuItem>
                                 </li>))}
-                        </ul>
+                        </Stack>
                     </nav>
                 </div>
             </MenuPanel>))}
-    </div>
+    </Stack>
 
 </BaseLayout>

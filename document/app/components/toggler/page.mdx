@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { Toggler } from '../../../../source/Base/Toggler';
 
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -44,7 +44,7 @@ If the element already has the class specified in `value`, toggling will remove 
 Use `target` to toggle the class of another element. Target elements can supply their own `data-bs-attribute` and `data-bs-value` overrides.
 
 <CodeExample>
-    <div className="d-flex gap-2 flex-column align-items-start">
+    <Stack gap={2} className="align-items-start">
         <Toggler target="#togglerExample1" variant="solid" theme="primary">
             {'Toggle'}
         </Toggler>
@@ -57,7 +57,7 @@ Use `target` to toggle the class of another element. Target elements can supply 
         >
             {' Use button to change `bg-2` '}
         </div>
-    </div>
+    </Stack>
 
 </CodeExample>
 

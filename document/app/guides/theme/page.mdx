@@ -1,0 +1,89 @@
+import { TokenPlayground } from './TokenPlayground';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="guides/theme" upstreamPath="customize/theme/">
+
+# Theme customization
+
+## How it works
+
+Bootstrap's semantic theme colors include `primary`, `accent`, `success`, `danger`, `warning`,
+`info`, `inverse`, and `secondary`. Each exposes tokens for base color, foreground, emphasized
+foreground, solid, subtle and muted backgrounds, border, focus ring, and contrast foreground.
+Components and utilities use those tokens in both color modes.
+
+## Token playground
+
+Change the radius, spacer, or primary color to see several components update. **Remint: All**
+changes the derived primary tokens as well as the base; **Base** changes only the base and solid
+background, leaving derived colors at their defaults.
+
+<CodeExample source="document/app/guides/theme/TokenPlayground.tsx">
+    <TokenPlayground />
+</CodeExample>
+
+## Theme colors
+
+Each theme color exposes CSS variables such as `--bs-primary-bg`, `--bs-primary-fg`, and
+`--bs-primary-border`. The [theme utilities][1] demonstrate all color treatments.
+
+### Pairings
+
+- Pair `contrast` with `bg`.
+- Pair `fg` with `bg-subtle`.
+- Pair `fg-emphasis` with `bg-muted`.
+- Pair `border` with subtle or muted backgrounds.
+
+Verify contrast in the context where each combination is used.
+
+## Layer colors
+
+Layer colors provide neutral background, foreground, and border roles independent of a particular
+semantic theme.
+
+### Background
+
+Use `bg-body`, `bg-1` through `bg-4`, `bg-white`, `bg-black`, or `bg-transparent`. See
+[Background][2] for examples.
+
+### Foreground
+
+Use `fg-body`, `fg-1` through `fg-4`, `fg-white`, or `fg-black`. See [Colors][3].
+
+### Border
+
+Use `border-bg`, `border-body`, `border-muted`, `border-subtle`, or `border-emphasized`.
+See [Border color][4].
+
+### Examples
+
+`fg-body` works with all background layers; higher-numbered foreground layers have less contrast,
+so test each pairing before using it.
+
+## Color modes
+
+Theme tokens adapt to light and dark modes. See [Color modes][5] to scope or customize a mode.
+
+## Theme utility classes
+
+Combine `theme-{color}` with `theme-contrast`, `theme-subtle`, `theme-muted`, and optionally
+`theme-border`. The [theme utilities][1] page demonstrates components and pairings.
+
+### Reset
+
+Use `theme-reset` to stop inheriting theme tokens and restore component defaults in a subtree.
+
+## CSS variables
+
+Customize published CSS variables directly; the library does not expose Sass as a consumer
+customization interface. See [CSS variables][6].
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/utilities/theme/
+[2]: https://getbootstrap.com/docs/6.0/utilities/background/
+[3]: https://getbootstrap.com/docs/6.0/utilities/colors/
+[4]: https://getbootstrap.com/docs/6.0/utilities/border-color/
+[5]: /guides/color-modes/
+[6]: https://getbootstrap.com/docs/6.0/getting-started/css-variables/

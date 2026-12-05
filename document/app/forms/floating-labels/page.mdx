@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { Col, Row } from '../../../../source/Layout/Grid';
 import {
     FormControl,
@@ -77,6 +77,30 @@ When `defaultValue` or a controlled `value` is set, [`FormLabel`][2] automatical
             validation="invalid"
         />
     </FormFloatingLabel>
+</CodeExample>
+
+Place validation feedback after the `FormFloatingLabel` inside a `FormField`, and associate the
+message with the input.
+
+<CodeExample>
+    <FormField>
+        <FormFloatingLabel>
+            <FormLabel htmlFor="floatingInputInvalidFeedback" plain>
+                Email address
+            </FormLabel>
+            <FormControl
+                type="email"
+                id="floatingInputInvalidFeedback"
+                placeholder="name@example.com"
+                defaultValue="test@"
+                validation="invalid"
+                aria-describedby="floatingInputInvalidFeedbackText"
+            />
+        </FormFloatingLabel>
+        <FormFeedback id="floatingInputInvalidFeedbackText">
+            Enter a valid email address.
+        </FormFeedback>
+    </FormField>
 </CodeExample>
 
 ## Textareas

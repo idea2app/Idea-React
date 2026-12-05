@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { FormLabel, FormText, OTPInput } from '../../../../source/Form';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -51,7 +51,7 @@ Set `length` to control the number of slots—use fewer for shorter codes like a
 Use `groups` with an array of group sizes to split the slots into groups separated by a visual divider—handy for codes like "123-456". The separator is decorative and never becomes part of the value.
 
 <CodeExample>
-    <OTPInput aria-label="Verification code" length={6} groups={[3, 3]} />
+    <OTPInput aria-label="Verification code" connected length={6} groups={[3, 3]} />
 </CodeExample>
 
 ## Sizes
@@ -63,18 +63,19 @@ Set `size="sm"` or `size="lg"` to change the slot size.
     <OTPInput aria-label="Large verification code" size="lg" length={6} />
 </CodeExample>
 
-## Alphanumeric and masking
+## Alphanumeric codes
 
-By default only digits are accepted. Set `type` to `alphanumeric` or `alpha` to accept letters, and `mask` to obscure the entered value while keeping it a normal text field (no `type="password"`, so the numeric keyboard and autofill still work).
+By default only digits are accepted. Set `type` to `alphanumeric` or `alpha` to accept letters.
 
 <CodeExample>
-    <OTPInput
-        aria-label="Alphanumeric code"
-        connected
-        length={6}
-        type="alphanumeric"
-        wrapperClassName="mb-3"
-    />
+    <OTPInput aria-label="Alphanumeric code" connected length={6} type="alphanumeric" />
+</CodeExample>
+
+## Masking
+
+Set `mask` to obscure the displayed value while retaining the numeric keyboard and autofill.
+
+<CodeExample>
     <OTPInput aria-label="Masked code" connected length={6} mask />
 </CodeExample>
 
@@ -108,17 +109,27 @@ Set `validation="valid"` or `validation="invalid"` to show validation states.
     />
 </CodeExample>
 
-## With form label
+## With a form label
 
-Associate a [`FormLabel`][2] with the input and add help text with `aria-describedby` for better accessibility.
+Associate a [`FormLabel`][2] with the input and add help text with `aria-describedby`. Set `name` to submit the code, `pattern` to validate it, and `required` to prevent empty submissions.
 
 <CodeExample>
     <Stack gap={2}>
         <FormLabel htmlFor="otpCode">Verification code</FormLabel>
-        <OTPInput id="otpCode" aria-describedby="otpHelp" length={6} />
+        <OTPInput
+            id="otpCode"
+            name="code"
+            placeholder="000000"
+            pattern="[0-9]{6}"
+            aria-describedby="otpHelp"
+            length={6}
+            required
+        />
         <FormText id="otpHelp">Enter the 6-digit code sent to your phone.</FormText>
     </Stack>
 </CodeExample>
+
+If a password manager badge overlaps the last slot, set `wrapperClassName="otp-badge-space"` to reserve space.
 
 ## Usage
 
@@ -126,20 +137,22 @@ Associate a [`FormLabel`][2] with the input and add help text with `aria-describ
 
 Both callbacks receive the original plugin event as their second argument.
 
+Treat verification codes as credentials; keep callback values out of logs and analytics.
+
 Pass `minLength` to enforce a minimum code length, or `pattern` to provide a custom validation rule.
 
 ### Options
 
 Pass options directly as `OTPInput` props:
 
-| Name               | Type        | Default     | Description                                                                                            |
-| ------------------ | ----------- | ----------- | ------------------------------------------------------------------------------------------------------ |
-| `length`           | number      | Required    | Number of slots.                                                                                       |
-| `type`             | string      | `'numeric'` | Allowed characters: `numeric`, `alphanumeric`, or `alpha`. Sets `inputmode` and `pattern` accordingly. |
-| `mask`             | boolean     | `false`     | If `true`, slots display a dot (`•`) instead of the entered character.                                 |
-| `groups`           | array, null | `null`      | Group sizes used to insert separators (e.g. `[3, 3]`).                                                 |
-| `separator`        | string      | `'·'`       | Character rendered between groups.                                                                     |
-| `pasteTransformer` | function    | —           | Transform pasted text before filtering and applying the length limit.                                  |
+| Name               | Type        | Default     | Description                                                                                                              |
+| ------------------ | ----------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `length`           | number      | Required    | Number of slots.                                                                                                         |
+| `type`             | string      | `'numeric'` | Allowed characters: `numeric`, `alphanumeric`, or `alpha`. Defaults `inputMode` and `pattern`; either can be overridden. |
+| `mask`             | boolean     | `false`     | If `true`, slots display a dot (`•`) instead of the entered character.                                                   |
+| `groups`           | array, null | `null`      | Group sizes used to insert separators (e.g. `[3, 3]`).                                                                   |
+| `separator`        | string      | `'·'`       | Character rendered between groups.                                                                                       |
+| `pasteTransformer` | function    | —           | Transform pasted text before filtering and applying the length limit.                                                    |
 
 ## Accessibility
 

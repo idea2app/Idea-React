@@ -1,0 +1,53 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="optimize" upstreamPath="customize/optimize/">
+
+# Optimize
+
+Measure the production application before optimizing its assets and verify behavior afterward.
+
+## CSS
+
+Load the minified Bootstrap stylesheet from unpkg as described in [Install][1]. The published
+stylesheet includes all Bootstrap components and utilities; Idea React does not offer a Sass or
+LESS customization interface for compiling a smaller Bootstrap stylesheet.
+
+## JavaScript
+
+Import the Idea React components you need and use a production bundler that can eliminate unused
+code. Do not separately load the Bootstrap JavaScript bundle or initialize its plugins on
+components already managed by Idea React.
+
+## Browser support
+
+Use the browser targets required by your application when building your own CSS and JavaScript.
+Bootstrap's distributed CSS is already compiled for its supported browsers; see
+[Browsers and devices][2].
+
+## Unused CSS
+
+If you remove unused CSS from application-owned styles, include every template and dynamically
+generated class in the analysis. Interactive components toggle state classes and can generate
+class names at runtime, so an incomplete scan can break them. Test every affected component,
+including its responsive, focus, and open states.
+
+## Minify and compress
+
+Use production builds and serve minified assets. Configure your host to compress appropriate
+responses, for example with Brotli or gzip.
+
+## Non-blocking files
+
+Defer noncritical scripts and avoid delaying the styles needed for the initial render. Measure
+the result using a browser performance tool such as [Lighthouse][3].
+
+## Always use HTTPS
+
+Serve production pages and their stylesheets, scripts, and other resources over HTTPS to avoid
+mixed content and protect requests in transit.
+
+</DocumentLayout>
+
+[1]: /guides/install/
+[2]: /guides/browsers-devices/
+[3]: https://developer.chrome.com/docs/lighthouse/overview/

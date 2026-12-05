@@ -30,14 +30,15 @@ pnpm init
 Install Idea React and its runtime peers, plus Webpack, Babel, and the CSS loader chain:
 
 ```sh
-pnpm add idea-react@next react react-dom mobx mobx-react bootstrap
+pnpm add idea-react@next react react-dom mobx mobx-react
 pnpm add -D webpack webpack-cli webpack-dev-server html-webpack-plugin
 pnpm add -D babel-loader @babel/core @babel/preset-env @babel/preset-react
 pnpm add -D @babel/preset-typescript @babel/plugin-proposal-decorators
 pnpm add -D css-loader style-loader
 ```
 
-Use `idea-react` without `@next` after a stable release.
+The `next` tag installs the Bootstrap 6-compatible Idea React release. Without `@next`, the package
+manager installs the latest stable Idea React release instead.
 
 ## Project structure
 
@@ -115,6 +116,10 @@ Create `src/index.html` with a mount point for React:
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Idea React with Webpack</title>
+        <link
+            rel="stylesheet"
+            href="https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
+        />
         <link rel="stylesheet" href="https://unpkg.com/idea-react@next/dist/index.css" />
         <link
             rel="stylesheet"
@@ -160,11 +165,10 @@ legacy `experimentalDecorators` mode. Put this in `babel.config.json`:
 ```
 
 The class-field assumption preserves the standard field behavior required by MobX decorators.
-The HTML page loads the Idea React stylesheet from the CDN. Import Bootstrap's compiled stylesheet
-and a component from Idea React's public package entry point in `src/main.tsx`:
+The HTML page loads the stylesheets from the CDN. Import a component from Idea React's public
+package entry point in `src/main.tsx`:
 
 ```tsx
-import 'bootstrap/dist/css/bootstrap.min.css';
 import { createRoot } from 'react-dom/client';
 import { Button } from 'idea-react';
 
@@ -175,8 +179,8 @@ createRoot(document.getElementById('root')!).render(
 );
 ```
 
-The CSS loader chain handles both stylesheets. Idea React's React wrappers provide component
-behavior, so Bootstrap's JavaScript bundle is not needed. Create the production bundle with:
+The CSS loader chain is available for application styles. Idea React's React wrappers provide
+component behavior, so Bootstrap's JavaScript bundle is not needed. Create the production bundle with:
 
 ```sh
 pnpm build
