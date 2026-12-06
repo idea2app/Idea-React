@@ -1,7 +1,8 @@
 import { FC, PropsWithChildren } from 'react';
 
-import { Icon } from '../../../source/Extension/Icon';
+import { Image } from '../../../source/Content/Image';
 import { Col, Container, Row } from '../../../source/Layout/Grid';
+import { site } from '../../app/site';
 import { DocumentLink } from './Header';
 
 export type DocumentFooterProps = PropsWithChildren<{
@@ -23,7 +24,7 @@ export const DocumentFooter: FC<DocumentFooterProps> = ({
                     href={homeHref}
                     className="d-inline-flex align-items-center gap-3 mb-4 fg-body text-lg text-decoration-none"
                 >
-                    <Icon name="code-square" size={2} aria-hidden="true" />
+                    <Image src={site.logo} width="32" height="32" alt="" />
                     <span>{brand}</span>
                 </a>
                 <div className="text-sm">{children}</div>

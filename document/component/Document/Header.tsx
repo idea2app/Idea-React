@@ -2,7 +2,9 @@ import { FC, ReactNode } from 'react';
 
 import { MenuItem } from '../../../source/Base/Menu';
 import { Navbar } from '../../../source/Base/Navbar';
+import { Image } from '../../../source/Content/Image';
 import { Icon } from '../../../source/Extension/Icon';
+import { site } from '../../app/site';
 import { DropdownMenu } from '../DropdownMenu';
 
 export type DocumentLink = Record<'label' | 'href', string>;
@@ -40,7 +42,7 @@ export const DocumentHeader: FC<DocumentHeaderProps> = ({
                     href={homeHref}
                     aria-label={`${brand} home`}
                 >
-                    <Icon name="code-square" size={2} aria-hidden="true" />
+                    <Image src={site.logo} width="32" height="32" alt="" />
                 </a>
                 <div className="navbar-nav d-none lg:d-flex flex-row align-items-center gap-5">
                     {links.map(({ href, label }) => (

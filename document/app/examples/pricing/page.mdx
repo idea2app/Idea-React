@@ -7,6 +7,7 @@ import { Stack } from '../../../../source/Helper/Stack';
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
+import { site } from '../../site';
 
 export const exampleLinks1 = [
     { className: 'me-3 py-2 theme-inverse text-decoration-none', label: 'Features' },
@@ -157,7 +158,7 @@ export const pricingFooterSections = [
         <footer className="pt-4 md:my-5 md:pt-5 border-top">
             <Row>
                 <Col xs={12} md>
-                    <img className="mb-2" src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg" alt="" width="24" height="19"/>
+                    <img className="mb-2" src={site.logo} alt="" width="24" height="24"/>
                     {<small className="d-block mb-3 fg-2">
                         &copy; 2017–{new Date().getFullYear()}
                     </small>}

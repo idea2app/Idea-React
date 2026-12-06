@@ -12,6 +12,7 @@ import { NavbarDemo, NavbarExternalDemo } from '../../../component/Document/Navb
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { CodeExample } from '../../../component/Document/Example';
 import { NavbarPlacement } from '../../../component/Document/NavbarPlacement';
+import { site } from '../../site';
 
 <DocumentLayout active="navbar" upstreamPath="components/navbar/">
 
@@ -131,10 +132,10 @@ Place an [`Image`][7] inside `NavbarBrand` to use an image as the brand.
         <Container>
             <NavbarBrand href="#">
                 <Image
-                    src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg"
-                    alt="Bootstrap"
+                    src={site.logo}
+                    alt="Idea React"
                     width="30"
-                    height="24"
+                    height="30"
                 />
             </NavbarBrand>
         </Container>
@@ -150,13 +151,13 @@ To combine an image and text, place both inside `NavbarBrand` and pass layout ut
         <Container fluid>
             <NavbarBrand href="#">
                 <Image
-                    src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg"
-                    alt="Logo"
+                    src={site.logo}
+                    alt=""
                     width="30"
-                    height="24"
+                    height="30"
                     className="d-inline-block align-text-top"
                 />
-                {' Bootstrap '}
+                {' Idea React '}
             </NavbarBrand>
         </Container>
     </Navbar>
