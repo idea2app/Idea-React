@@ -7,12 +7,9 @@ import { Stack } from '../../../source/Helper/Stack';
 import nextConfig from '../../next.config.ts';
 import * as style from './style.module.less';
 
-type NavLink = Record<'label' | 'slug', string>;
+type NavLink = Record<'label' | 'slug', string> & { href?: string };
 
-type NavGroup = Record<
-    'label' | 'icon' | 'iconClassName' | 'href' | 'itemHref' | 'slug',
-    string
-> & {
+type NavGroup = Record<'label' | 'icon' | 'iconColor' | 'href' | 'itemHref' | 'slug', string> & {
     items: readonly NavLink[];
 };
 
@@ -93,18 +90,26 @@ const forms: NavLink[] = [
     { label: 'Layout', slug: 'layout' },
     { label: 'Validation', slug: 'validation' }
 ];
-const guides: NavLink[] = [
+const gettingStarted: NavLink[] = [
     { label: 'Install', slug: 'install' },
     { label: 'Approach', slug: 'approach' },
-    { label: 'Accessibility', slug: 'accessibility' },
+    {
+        label: 'Accessibility',
+        slug: 'accessibility',
+        href: 'https://getbootstrap.com/docs/6.0/getting-started/accessibility/'
+    },
     { label: 'Browsers and devices', slug: 'browsers-devices' },
+    { label: 'JavaScript and React', slug: 'javascript' }
+];
+const customize: NavLink[] = [
     { label: 'Color modes', slug: 'color-modes' },
     { label: 'Component customization', slug: 'components' },
-    { label: 'JavaScript and React', slug: 'javascript' },
     { label: 'Optimize', slug: 'optimize' },
     { label: 'RTL', slug: 'rtl' },
     { label: 'Theme customization', slug: 'theme' },
-    { label: 'Transitions', slug: 'transitions' },
+    { label: 'Transitions', slug: 'transitions' }
+];
+const guides: NavLink[] = [
     { label: 'Migration', slug: 'migration' },
     { label: 'Parcel', slug: 'parcel' },
     { label: 'Vite', slug: 'vite' },
@@ -114,9 +119,27 @@ const guides: NavLink[] = [
 ];
 export const documentGroups: NavGroup[] = [
     {
+        label: 'Getting started',
+        icon: 'rocket-takeoff',
+        iconColor: 'indigo',
+        href: 'getting-started/',
+        itemHref: 'getting-started/',
+        slug: 'getting-started',
+        items: gettingStarted
+    },
+    {
+        label: 'Customize',
+        icon: 'palette',
+        iconColor: 'pink',
+        href: 'customize/',
+        itemHref: 'customize/',
+        slug: 'customize',
+        items: customize
+    },
+    {
         label: 'Guides',
         icon: 'rocket-takeoff',
-        iconClassName: 'fg-accent',
+        iconColor: 'green',
         href: 'guides/',
         itemHref: 'guides/',
         slug: 'guides',
@@ -125,7 +148,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Components',
         icon: 'menu-button-wide-fill',
-        iconClassName: 'fg-info',
+        iconColor: 'cyan',
         href: 'components/',
         itemHref: 'components/',
         slug: 'components',
@@ -134,7 +157,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Layout',
         icon: 'grid',
-        iconClassName: 'fg-info',
+        iconColor: 'teal',
         href: 'layout/grid/',
         itemHref: 'layout/',
         slug: 'layout',
@@ -148,12 +171,12 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Helpers',
         icon: 'tools',
-        iconClassName: 'fg-info',
+        iconColor: 'orange',
         href: 'helpers/stacks/',
         itemHref: 'helpers/',
         slug: 'helpers',
         items: [
-            { label: 'Link', slug: 'icon-link' },
+            { label: 'Link', slug: 'link' },
             { label: 'Stacks', slug: 'stacks' },
             { label: 'Vertical rule', slug: 'vertical-rule' }
         ]
@@ -161,7 +184,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Utilities',
         icon: 'tools',
-        iconClassName: 'fg-info',
+        iconColor: 'red',
         href: 'utilities/aspect-ratio/',
         itemHref: 'utilities/',
         slug: 'utilities',
@@ -173,7 +196,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Content',
         icon: 'body-text',
-        iconClassName: 'fg-info',
+        iconColor: 'gray',
         href: 'content/images/',
         itemHref: 'content/',
         slug: 'content',
@@ -186,7 +209,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Forms',
         icon: 'ui-checks',
-        iconClassName: 'fg-primary',
+        iconColor: 'blue',
         href: 'forms/',
         itemHref: 'forms/',
         slug: 'forms',
@@ -195,7 +218,7 @@ export const documentGroups: NavGroup[] = [
     {
         label: 'Extensions',
         icon: 'puzzle-fill',
-        iconClassName: 'fg-accent',
+        iconColor: 'indigo',
         href: 'extensions/',
         itemHref: 'extensions/',
         slug: 'extensions',
@@ -208,47 +231,63 @@ export interface SidebarProps {
     active?: string;
 }
 
+function renderItem(
+    active: string | undefined,
+    groupSlug: string,
+    itemHref: string,
+    { label, slug, href }: NavLink
+) {
+    const current = active?.includes('/')
+        ? active === `${groupSlug}/${slug}`
+        : active === slug || (active === groupSlug && !slug);
+
+    return (
+        <NavItem key={label}>
+            <NavLink
+                className={classNames('border-0', style.sidebarLink, { active: current })}
+                href={href ?? `${basePath}/${itemHref}${slug ? `${slug}/` : ''}`}
+                aria-current={current ? 'page' : undefined}
+            >
+                {label}
+            </NavLink>
+        </NavItem>
+    );
+}
+
+function renderGroup(
+    active: string | undefined,
+    { label, icon, iconColor, href, itemHref, slug, items }: NavGroup
+) {
+    return (
+        <Stack key={label} className="py-2">
+            <strong className="d-flex align-items-center gap-1 fw-semibold">
+                <Icon
+                    name={icon}
+                    style={{
+                        color: `light-dark(var(--bs-${iconColor}-500), var(--bs-${iconColor}-400))`
+                    }}
+                    aria-hidden="true"
+                />
+                <a
+                    className="fg-body text-decoration-none"
+                    href={`${basePath}/${href}`}
+                    aria-current={active === slug ? 'page' : undefined}
+                >
+                    {label}
+                </a>
+            </strong>
+            <Nav as="ul" className="mt-1" vertical>
+                {items.map(renderItem.bind(null, active, slug, itemHref))}
+            </Nav>
+        </Stack>
+    );
+}
+
 export const Sidebar: FC<SidebarProps> = ({ active }) => (
     <nav
         className={`d-flex flex-column pb-3 ${style.sidebar}`}
         aria-label="Documentation navigation"
     >
-        {documentGroups.map(
-            ({ label, icon, iconClassName, href, itemHref, slug: groupSlug, items }) => (
-                <Stack key={label} className="py-2">
-                    <strong className="d-flex align-items-center gap-1 fw-semibold">
-                        <Icon name={icon} className={iconClassName} aria-hidden="true" />
-                        <a
-                            className="fg-body text-decoration-none"
-                            href={`${basePath}/${href}`}
-                            aria-current={active === groupSlug ? 'page' : undefined}
-                        >
-                            {label}
-                        </a>
-                    </strong>
-                    <Nav as="ul" className="mt-1" vertical>
-                        {items.map(({ label, slug }) => {
-                            const current = active?.includes('/')
-                                ? active === `${groupSlug}/${slug}`
-                                : active === slug || (active === groupSlug && !slug);
-
-                            return (
-                                <NavItem key={label}>
-                                    <NavLink
-                                        className={classNames('border-0', style.sidebarLink, {
-                                            active: current
-                                        })}
-                                        href={`${basePath}/${itemHref}${slug ? `${slug}/` : ''}`}
-                                        aria-current={current ? 'page' : undefined}
-                                    >
-                                        {label}
-                                    </NavLink>
-                                </NavItem>
-                            );
-                        })}
-                    </Nav>
-                </Stack>
-            )
-        )}
+        {documentGroups.map(renderGroup.bind(null, active))}
     </nav>
 );

@@ -178,7 +178,7 @@ it('sets responsive spans and starts without changing auto-sized items', () => {
 it('applies grid utility options at their requested breakpoints', () => {
     const { container } = render(
         <Grid
-            tracks={{ xs: 3, md: 4, lg: 'subgrid' }}
+            cols={{ xs: 3, md: 4, lg: 'subgrid' }}
             flow={{ xs: 'row', lg: 'dense' }}
             placeItems={{ xs: 'start', md: 'center' }}
             fill={{ md: true }}

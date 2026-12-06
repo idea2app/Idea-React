@@ -58,7 +58,7 @@ Set `data-bs-validate="valid"` to also show success styling on valid fields. Add
 For example, try to submit the form below; our `ValidationForm` wrapper will intercept submission and relay feedback to you.
 
 <CodeExample>
-    <Grid as={ValidationForm} noValidate data-bs-validate="" tracks={1} className="gap-5">
+    <Grid as={ValidationForm} noValidate data-bs-validate="" cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationCustom01">Name</FormLabel>
@@ -182,7 +182,7 @@ Not interested in custom validation feedback messages or writing JavaScript to c
 While these feedback styles cannot be styled with CSS, you can still customize the feedback text through JavaScript.
 
 <CodeExample>
-    <Grid as={ValidationForm} tracks={1} className="gap-5">
+    <Grid as={ValidationForm} cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationDefault01">Name</FormLabel>
@@ -275,7 +275,7 @@ We recommend using client-side validation, but for server-side validation set ea
 For invalid fields, ensure that the invalid feedback/error message is associated with the relevant form field using `aria-describedby` (noting that this attribute allows more than one `id` to be referenced, in case the field already points to additional form text).
 
 <CodeExample>
-    <Grid as={ValidationForm} tracks={1} className="gap-5">
+    <Grid as={ValidationForm} cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationServer01">Name</FormLabel>
@@ -604,7 +604,7 @@ We don’t recommend using tooltips for checkboxes, radios, and switches because
 This example functions the same as the [custom styles example][13]. Click the submit button to see the validation tooltips.
 
 <CodeExample>
-    <Grid as={ValidationForm} noValidate data-bs-validate="" tracks={1} className="gap-5">
+    <Grid as={ValidationForm} noValidate data-bs-validate="" cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationTooltip01">Name</FormLabel>

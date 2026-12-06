@@ -18,7 +18,7 @@ the Bootstrap CSS used by Idea React.
 - Set a span or a `{ span, start }` object with the `xs`, `sm`, `md`, `lg`, `xl`, or `2xl` props.
 - Set `columns`, `rows`, and `gap` on `Grid` to customize its CSS variables.
 - Responsive item props respond to the grid container's width, not the viewport.
-- `tracks`, `flow`, `placeItems`, and `fill` also accept breakpoint objects; these respond to
+- `cols`, `flow`, `placeItems`, and `fill` also accept breakpoint objects; these respond to
   viewport width.
 
 ## Key differences
@@ -363,11 +363,11 @@ The compiled CSS supplies span classes for twelve columns. For a larger grid, us
 
 ## Grid utilities
 
-Use `tracks` for fixed track counts or a subgrid, `flow` for automatic placement,
+Use `cols` for fixed track counts or a subgrid, `flow` for automatic placement,
 and `placeItems` for alignment. `fill` spans an item across all columns.
 
 <CodeExample>
-    <Grid tracks={{ xs: 3, md: 4 }} flow="dense" placeItems="center">
+    <Grid cols={{ xs: 3, md: 4 }} flow="dense" placeItems="center">
         <GridItem fill className="p-2 bg-2">{'Full width'}</GridItem>
         {[1, 2, 3, 4].map(item => (
             <GridItem key={item} className="p-2 bg-2">{item}</GridItem>
@@ -378,8 +378,8 @@ and `placeItems` for alignment. `fill` spans an item across all columns.
 For a subgrid, reset its container type to allow it to inherit the parent tracks:
 
 <CodeExample>
-    <Grid tracks={3}>
-        <Grid tracks="subgrid" fill style={{ containerType: 'normal' }}>
+    <Grid cols={3}>
+        <Grid cols="subgrid" fill style={{ containerType: 'normal' }}>
             {[1, 2, 3].map(item => (
                 <GridItem key={item} className="p-2 bg-2">{item}</GridItem>
             ))}

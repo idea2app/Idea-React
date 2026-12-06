@@ -2,18 +2,16 @@ import { Link } from '../../../../source/Helper/Link';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
-<DocumentLayout active="icon-link" upstreamPath="helpers/icon-link/">
+<DocumentLayout active="link" upstreamPath="helpers/icon-link/">
 
 # Link
 
 Quickly create stylized hyperlinks with Bootstrap Icons or other icons.
 
-`Link` aligns its icon and text with inline flexbox and applies a custom underline offset and
-color. Icons with the `bi` class are sized to match the link text.
+`Link` aligns its icon and text and applies a custom underline offset and color.
 
 The `icon` prop uses [Bootstrap Icons][1] and marks the icon as decorative. For an icon that conveys
-meaning, provide an accessible text alternative instead. You can also supply custom icon content as
-children with `iconLink`; add the `bi` class to the icon for Bootstrap's sizing and hover styles.
+meaning, provide an accessible text alternative instead.
 
 ## Example
 
@@ -60,7 +58,7 @@ Set `iconTransform` to change the hover movement:
     </Link>
 </CodeExample>
 
-The underline color is derived from `--bs-link-color`:
+Set `linkColor` to customize the link and underline color:
 
 <CodeExample>
     <Link
@@ -68,7 +66,7 @@ The underline color is derived from `--bs-link-color`:
         icon="arrow-right"
         iconPosition="end"
         hover
-        style={{ '--bs-link-color': '#198754' }}
+        linkColor="#198754"
     >
         {'Icon link'}
     </Link>

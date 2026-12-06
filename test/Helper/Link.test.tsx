@@ -36,14 +36,14 @@ it('supports trailing icons, hover and polymorphic roots', () => {
     );
 });
 
-it('allows custom icon content without inserting an icon', () => {
+it('allows custom content without inserting an icon', () => {
     assert.equal(
         renderToStaticMarkup(
-            <Link href="/docs" iconLink>
+            <Link href="/docs">
                 <span>Custom</span>
             </Link>
         ),
-        '<a href="/docs" class="icon-link"><span>Custom</span></a>'
+        '<a href="/docs" class=""><span>Custom</span></a>'
     );
 });
 
@@ -58,6 +58,7 @@ it('combines link utilities and preserves styles', () => {
             decoration="none"
             underline={{ color: 'success', opacity: 30, offset: 2, thickness: 1 }}
             hoverUnderline={{ opacity: 80, offset: 3, thickness: 2 }}
+            linkColor="#198754"
             iconGap="1rem"
             iconSize="2em"
             iconTransition="transform 1s"
@@ -79,6 +80,7 @@ it('combines link utilities and preserves styles', () => {
         /hover:underline-opacity-80 hover:underline-offset-3 hover:underline-thickness-2/
     );
     assert.match(markup, /--bs-icon-link-gap:1rem/);
+    assert.match(markup, /--bs-link-color:#198754/);
     assert.match(markup, /--bs-icon-link-icon-size:2em/);
     assert.match(markup, /--bs-icon-link-icon-transition:transform 1s/);
     assert.match(markup, /--bs-icon-link-transform:translateX\(1em\)/);

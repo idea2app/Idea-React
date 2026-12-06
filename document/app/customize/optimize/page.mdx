@@ -8,7 +8,7 @@ Measure the production application before optimizing its assets and verify behav
 
 ## CSS
 
-Load the minified Bootstrap stylesheet from unpkg as described in [Install][1]. The published
+Load a minified Bootstrap stylesheet as described in [Install][1]. The published
 stylesheet includes all Bootstrap components and utilities; Idea React does not offer a Sass or
 LESS customization interface for compiling a smaller Bootstrap stylesheet.
 
@@ -31,23 +31,10 @@ generated class in the analysis. Interactive components toggle state classes and
 class names at runtime, so an incomplete scan can break them. Test every affected component,
 including its responsive, focus, and open states.
 
-## Minify and compress
-
-Use production builds and serve minified assets. Configure your host to compress appropriate
-responses, for example with Brotli or gzip.
-
-## Non-blocking files
-
-Defer noncritical scripts and avoid delaying the styles needed for the initial render. Measure
-the result using a browser performance tool such as [Lighthouse][3].
-
-## Always use HTTPS
-
-Serve production pages and their stylesheets, scripts, and other resources over HTTPS to avoid
-mixed content and protect requests in transit.
+For general asset optimization, see [Bootstrap's optimization guide][3].
 
 </DocumentLayout>
 
-[1]: /guides/install/
-[2]: /guides/browsers-devices/
-[3]: https://developer.chrome.com/docs/lighthouse/overview/
+[1]: /getting-started/install/
+[2]: /getting-started/browsers-devices/
+[3]: https://getbootstrap.com/docs/6.0/customize/optimize/

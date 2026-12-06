@@ -16,7 +16,6 @@ export interface LinkUnderline {
 export interface LinkProps extends ComponentPropsWithRef<'a'> {
     icon?: string;
     iconPosition?: 'start' | 'end';
-    iconLink?: boolean;
     hover?: boolean;
     stretched?: boolean;
     theme?: Exclude<ComponentTheme, 'dark' | 'light'>;
@@ -25,6 +24,7 @@ export interface LinkProps extends ComponentPropsWithRef<'a'> {
     decoration?: 'none' | 'underline' | 'line-through';
     underline?: LinkUnderline;
     hoverUnderline?: Omit<LinkUnderline, 'color'>;
+    linkColor?: CSSProperties['color'];
     iconGap?: CSSProperties['gap'];
     iconSize?: CSSProperties['width'];
     iconTransition?: CSSProperties['transition'];
@@ -47,7 +47,6 @@ export const Link = polymorphic<LinkProps>(
         as: Root = 'a',
         icon,
         iconPosition = 'start',
-        iconLink,
         hover,
         stretched,
         theme,
@@ -56,6 +55,7 @@ export const Link = polymorphic<LinkProps>(
         decoration,
         underline,
         hoverUnderline,
+        linkColor,
         iconGap,
         iconSize,
         iconTransition,
@@ -69,7 +69,7 @@ export const Link = polymorphic<LinkProps>(
         <Root
             {...props}
             className={classNames(
-                (iconLink || icon || hover) && 'icon-link',
+                (icon || hover) && 'icon-link',
                 hover && 'icon-link-hover',
                 stretched && 'stretched-link',
                 theme && `theme-${theme}`,
@@ -82,6 +82,7 @@ export const Link = polymorphic<LinkProps>(
             )}
             style={{
                 ...style,
+                ...(linkColor !== undefined && { '--bs-link-color': linkColor }),
                 ...(iconGap !== undefined && { '--bs-icon-link-gap': length(iconGap) }),
                 ...(iconSize !== undefined && { '--bs-icon-link-icon-size': length(iconSize) }),
                 ...(iconTransition !== undefined && {

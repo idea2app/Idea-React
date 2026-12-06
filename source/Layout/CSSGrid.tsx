@@ -6,7 +6,7 @@ import { Breakpoint } from './Grid';
 
 export type GridResponsive<T> = T | Partial<Record<Breakpoint | 'xs', T>>;
 export type GridPlace = 'start' | 'end' | 'center' | 'stretch';
-export type GridTracks = 1 | 2 | 3 | 4 | 6 | 'subgrid';
+export type GridCols = 1 | 2 | 3 | 4 | 6 | 'subgrid';
 export type GridFlow = 'row' | 'column' | 'dense';
 
 const responsiveClasses = <T extends string | number>(prefix: string, value?: GridResponsive<T>) =>
@@ -35,7 +35,7 @@ export interface GridProps extends ComponentPropsWithRef<'div'> {
     columns?: number;
     rows?: number;
     gap?: CSSProperties['gap'];
-    tracks?: GridResponsive<GridTracks>;
+    cols?: GridResponsive<GridCols>;
     flow?: GridResponsive<GridFlow>;
     placeItems?: GridResponsive<GridPlace>;
     fill?: GridFill;
@@ -47,7 +47,7 @@ export const Grid = polymorphic<GridProps>(
         columns,
         rows,
         gap,
-        tracks,
+        cols,
         flow,
         placeItems,
         fill,
@@ -59,7 +59,7 @@ export const Grid = polymorphic<GridProps>(
             {...props}
             className={classNames(
                 'grid',
-                responsiveClasses('grid-cols', tracks),
+                responsiveClasses('grid-cols', cols),
                 responsiveClasses('grid-auto-flow', flow),
                 responsiveClasses('place-items', placeItems),
                 fillClasses(fill),

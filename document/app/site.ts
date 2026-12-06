@@ -10,11 +10,13 @@ export const site = {
     repository,
     community: `${repository}/discussions`,
     install: `npm i idea-react${version.includes('-') ? '@next' : ''}`,
-    docs: `${nextConfig.basePath || ''}/guides/install/`,
+    docs: `${nextConfig.basePath || ''}/getting-started/install/`,
     api: 'https://idea2app.github.io/Idea-React/',
     components: `${nextConfig.basePath || ''}/components/`,
     examples: `${nextConfig.basePath || ''}/examples/`,
     forms: `${nextConfig.basePath || ''}/forms/`,
+    gettingStarted: `${nextConfig.basePath || ''}/getting-started/`,
+    customize: `${nextConfig.basePath || ''}/customize/`,
     guides: `${nextConfig.basePath || ''}/guides/`
 };
 
@@ -50,6 +52,8 @@ export const footerColumns = [
     {
         title: 'Guides',
         links: [
+            { label: 'Getting started', href: site.gettingStarted },
+            { label: 'Customize', href: site.customize },
             { label: 'Guides', href: site.guides },
             { label: 'Migration', href: `${site.guides}migration/` },
             { label: 'React + MobX', href: 'https://github.com/idea2app/React-MobX-Bootstrap-ts' },

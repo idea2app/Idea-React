@@ -21,35 +21,35 @@ export class TokenPlayground extends Component {
     @observable accessor scope = 'all';
 
     @computed
-    get tokens() {
+    get themeTokens() {
+        const { color } = this;
+        const primary = `var(--bs-${color}-500)`;
+
+        return {
+            '--bs-primary-fg': `light-dark(var(--bs-${color}-600), var(--bs-${color}-400))`,
+            '--bs-primary-fg-emphasis': `light-dark(var(--bs-${color}-800), var(--bs-${color}-200))`,
+            '--bs-primary-bg-subtle': `light-dark(var(--bs-${color}-100), var(--bs-${color}-900))`,
+            '--bs-primary-bg-muted': `light-dark(var(--bs-${color}-200), var(--bs-${color}-800))`,
+            '--bs-primary-border': `light-dark(var(--bs-${color}-300), var(--bs-${color}-600))`,
+            '--bs-primary-focus-ring': `light-dark(color-mix(in oklch, ${primary} 50%, var(--bs-bg-body)), color-mix(in oklch, ${primary} 75%, var(--bs-bg-body)))`,
+            '--bs-primary-contrast': 'var(--bs-white)'
+        };
+    }
+
+    @computed
+    get tokens(): CSSProperties & Record<`--bs-${string}`, string> {
         const { radius, spacer, color, scope } = this;
         const primary = `var(--bs-${color}-500)`;
-        const tokens: CSSProperties & Record<`--bs-${string}`, string> = {
+
+        return {
             '--bs-radius-5': `${radius}rem`,
             '--bs-radius-7': `${Number(radius) * 1.5}rem`,
             '--bs-spacer': `${spacer}rem`,
             '--bs-spacer-6': `${Number(spacer) * 1.25}rem`,
             '--bs-primary-base': primary,
-            '--bs-primary-bg': primary
+            '--bs-primary-bg': primary,
+            ...(scope === 'all' && this.themeTokens)
         };
-
-        if (scope === 'all') {
-            tokens['--bs-primary-fg'] =
-                `light-dark(var(--bs-${color}-600), var(--bs-${color}-400))`;
-            tokens['--bs-primary-fg-emphasis'] =
-                `light-dark(var(--bs-${color}-800), var(--bs-${color}-200))`;
-            tokens['--bs-primary-bg-subtle'] =
-                `light-dark(var(--bs-${color}-100), var(--bs-${color}-900))`;
-            tokens['--bs-primary-bg-muted'] =
-                `light-dark(var(--bs-${color}-200), var(--bs-${color}-800))`;
-            tokens['--bs-primary-border'] =
-                `light-dark(var(--bs-${color}-300), var(--bs-${color}-600))`;
-            tokens['--bs-primary-focus-ring'] =
-                `light-dark(color-mix(in oklch, ${primary} 50%, var(--bs-bg-body)), color-mix(in oklch, ${primary} 75%, var(--bs-bg-body)))`;
-            tokens['--bs-primary-contrast'] = 'var(--bs-white)';
-        }
-
-        return tokens;
     }
 
     @action
