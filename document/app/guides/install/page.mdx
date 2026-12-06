@@ -4,7 +4,7 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 # Install
 
-Install Idea React from an NPM ecosystem package manager and load Bootstrap's CSS from [unpkg][1].
+Install Idea React from an NPM ecosystem package manager and load Bootstrap's CSS from a CDN.
 
 ## Install
 
@@ -43,7 +43,7 @@ export const SaveButton: FC = () => (
 
 ## CDN
 
-Use the version-pinned Bootstrap stylesheet from unpkg. Bootstrap's CSS
+Use a version-pinned Bootstrap stylesheet from [unpkg][1], [jsDelivr][2], or another CDN. Bootstrap's CSS
 provides the design tokens and styles used by Idea React; the component package's stylesheet adds
 its own component styles. Bootstrap's JavaScript bundle is not required.
 
@@ -63,3 +63,4 @@ Keep the Bootstrap CSS version aligned with the version supported by Idea React.
 </DocumentLayout>
 
 [1]: https://unpkg.com/
+[2]: https://www.jsdelivr.com/

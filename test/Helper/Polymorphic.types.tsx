@@ -17,7 +17,7 @@ import { ShareBox } from '../../source/Extension/ShareBox';
 import { Checkbox } from '../../source/Form/Checkbox';
 import { FormControl } from '../../source/Form/Control';
 import { PasswordStrength } from '../../source/Form/PasswordStrength';
-import { IconLink } from '../../source/Helper/IconLink';
+import { Link } from '../../source/Helper/Link';
 import {
     polymorphic,
     PolymorphicClassProps,
@@ -78,7 +78,7 @@ export const polymorphicTypeExamples = [
     <Dialog ref={createRef<Dialog>()} as="dialog" />,
     <Button as={NavLink} href="/docs" active />,
     <Stack as={RouterLink} to="/docs" direction="horizontal" />,
-    <IconLink as={RouterLink} to="/docs" icon="arrow-right" hover />,
+    <Link as={RouterLink} to="/docs" icon="arrow-right" hover />,
     <Card ref={createRef<TargetClass>()} as={TargetClass} destination="/docs" />,
     <Alert ref={createRef<Alert<'section'>>()} as="section" />,
     <Carousel ref={createRef<Carousel<'section'>>()} as="section" />,

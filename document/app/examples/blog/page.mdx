@@ -1,4 +1,5 @@
 import { Stack } from '../../../../source/Helper/Stack';
+import { Link } from '../../../../source/Helper/Link';
 import { Fragment } from 'react';
 import { Button } from '../../../../source/Base/Button';
 import { CardText } from '../../../../source/Base/Card';
@@ -101,10 +102,9 @@ export const blogCategories = [
                         <h3 className="mb-0">Featured post</h3>
                         <div className="mb-1 fg-2">Nov 12</div>
                         <CardText className="mb-auto">This is a wider card with supporting text below as a natural lead-in to additional content.</CardText>
-                        <a href="#" className="icon-link gap-1 icon-link-hover stretched-link">
-                            Continue reading
-                            <Icon name="chevron-right"/>
-                        </a>
+                        <Link href="#" icon="chevron-right" iconPosition="end" hover stretched className="gap-1">
+                            {'Continue reading'}
+                        </Link>
                     </Col>
                     <Col xs="auto" className="d-none lg:d-block">
                         <ExamplePlaceholder width="200" height="250" background="#55595c" color="#eceeef">Thumbnail</ExamplePlaceholder>
@@ -118,10 +118,9 @@ export const blogCategories = [
                         <h3 className="mb-0">Post title</h3>
                         <div className="mb-1 fg-2">Nov 11</div>
                         <p className="mb-auto">This is a wider card with supporting text below as a natural lead-in to additional content.</p>
-                        <a href="#" className="icon-link gap-1 icon-link-hover stretched-link">
-                            Continue reading
-                            <Icon name="chevron-right"/>
-                        </a>
+                        <Link href="#" icon="chevron-right" iconPosition="end" hover stretched className="gap-1">
+                            {'Continue reading'}
+                        </Link>
                     </Col>
                     <Col xs="auto" className="d-none lg:d-block">
                         <ExamplePlaceholder width="200" height="250" background="#55595c" color="#eceeef">Thumbnail</ExamplePlaceholder>

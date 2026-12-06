@@ -15,6 +15,7 @@ import {
 import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
 import { Nav, NavLink } from '../../../../source/Base/Nav';
 import { Row, Col } from '../../../../source/Layout/Grid';
+import { Grid } from '../../../../source/Layout/CSSGrid';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
@@ -630,7 +631,7 @@ And with the reverse layout:
 Customize cards by setting the `theme` prop. By default, cards use `bg` for their background and border colors; set `subtle` to use more subtle colors.
 
 <CodeExample>
-    <div className="d-grid grid grid-cols-1 md:grid-cols-2 gap-4 overflow-auto">
+    <Grid tracks={{ xs: 1, md: 2 }} className="gap-4 overflow-auto">
         <Card theme="primary">
             <CardHeader>Primary</CardHeader>
             <CardBody>
@@ -687,11 +688,11 @@ Customize cards by setting the `theme` prop. By default, cards use `bg` for thei
                 <CardText>Card text…</CardText>
             </CardBody>
         </Card>
-    </div>
+    </Grid>
 </CodeExample>
 
 <CodeExample>
-    <div className="d-grid grid grid-cols-1 md:grid-cols-2 gap-4 overflow-auto">
+    <Grid tracks={{ xs: 1, md: 2 }} className="gap-4 overflow-auto">
         <Card subtle theme="primary">
             <CardHeader>Primary</CardHeader>
             <CardBody>
@@ -748,7 +749,7 @@ Customize cards by setting the `theme` prop. By default, cards use `bg` for thei
                 <CardText>Card text…</CardText>
             </CardBody>
         </Card>
-    </div>
+    </Grid>
 </CodeExample>
 
 ## Translucent cards

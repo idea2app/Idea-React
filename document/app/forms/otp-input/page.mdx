@@ -27,7 +27,7 @@ OTP input is built on [form controls][1] and shares its sizing tokens.
 Use `OTPInput` with a `length` prop to determine how many slots to render. The component positions the input over the visual slots and draws one slot per character. Give the input an accessible name with `aria-label` or an associated [`FormLabel`][2].
 
 <CodeExample>
-    <OTPInput aria-label="Verification code" length={6} />
+    <OTPInput length={6} aria-label="Verification code" />
 </CodeExample>
 
 ## Connected inputs
@@ -35,7 +35,7 @@ Use `OTPInput` with a `length` prop to determine how many slots to render. The c
 Set `connected` to merge the slots into a single cohesive field with shared borders.
 
 <CodeExample>
-    <OTPInput aria-label="Verification code" connected length={6} />
+    <OTPInput connected length={6} aria-label="Verification code" />
 </CodeExample>
 
 ## Four-digit PIN
@@ -43,7 +43,7 @@ Set `connected` to merge the slots into a single cohesive field with shared bord
 Set `length` to control the number of slots—use fewer for shorter codes like a 4-digit PIN.
 
 <CodeExample>
-    <OTPInput aria-label="PIN" connected length={4} />
+    <OTPInput connected length={4} aria-label="PIN" />
 </CodeExample>
 
 ## With separator
@@ -51,7 +51,7 @@ Set `length` to control the number of slots—use fewer for shorter codes like a
 Use `groups` with an array of group sizes to split the slots into groups separated by a visual divider—handy for codes like "123-456". The separator is decorative and never becomes part of the value.
 
 <CodeExample>
-    <OTPInput aria-label="Verification code" connected length={6} groups={[3, 3]} />
+    <OTPInput connected length={6} groups={[3, 3]} aria-label="Verification code" />
 </CodeExample>
 
 ## Sizes
@@ -59,8 +59,8 @@ Use `groups` with an array of group sizes to split the slots into groups separat
 Set `size="sm"` or `size="lg"` to change the slot size.
 
 <CodeExample>
-    <OTPInput aria-label="Small verification code" size="sm" length={6} wrapperClassName="mb-3" />
-    <OTPInput aria-label="Large verification code" size="lg" length={6} />
+    <OTPInput size="sm" length={6} wrapperClassName="mb-3" aria-label="Small verification code" />
+    <OTPInput size="lg" length={6} aria-label="Large verification code" />
 </CodeExample>
 
 ## Alphanumeric codes
@@ -68,7 +68,7 @@ Set `size="sm"` or `size="lg"` to change the slot size.
 By default only digits are accepted. Set `type` to `alphanumeric` or `alpha` to accept letters.
 
 <CodeExample>
-    <OTPInput aria-label="Alphanumeric code" connected length={6} type="alphanumeric" />
+    <OTPInput type="alphanumeric" connected length={6} aria-label="Alphanumeric code" />
 </CodeExample>
 
 ## Masking
@@ -76,7 +76,7 @@ By default only digits are accepted. Set `type` to `alphanumeric` or `alpha` to 
 Set `mask` to obscure the displayed value while retaining the numeric keyboard and autofill.
 
 <CodeExample>
-    <OTPInput aria-label="Masked code" connected length={6} mask />
+    <OTPInput connected length={6} mask aria-label="Masked code" />
 </CodeExample>
 
 ## Disabled
@@ -84,7 +84,7 @@ Set `mask` to obscure the displayed value while retaining the numeric keyboard a
 Add the `disabled` attribute to the input to prevent interaction.
 
 <CodeExample>
-    <OTPInput aria-label="Verification code" disabled connected length={6} />
+    <OTPInput connected length={6} disabled aria-label="Verification code" />
 </CodeExample>
 
 ## Validation
@@ -94,18 +94,18 @@ Set `validation="valid"` or `validation="invalid"` to show validation states.
 <CodeExample>
     <OTPInput
         defaultValue="123456"
-        aria-label="Verification code"
         connected
         length={6}
         validation="valid"
         wrapperClassName="mb-3"
+        aria-label="Verification code"
     />
     <OTPInput
         defaultValue="123"
-        aria-label="Verification code"
         connected
         length={6}
         validation="invalid"
+        aria-label="Verification code"
     />
 </CodeExample>
 
@@ -121,9 +121,9 @@ Associate a [`FormLabel`][2] with the input and add help text with `aria-describ
             name="code"
             placeholder="000000"
             pattern="[0-9]{6}"
-            aria-describedby="otpHelp"
             length={6}
             required
+            aria-describedby="otpHelp"
         />
         <FormText id="otpHelp">Enter the 6-digit code sent to your phone.</FormText>
     </Stack>

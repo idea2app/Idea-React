@@ -153,7 +153,7 @@ export const documentGroups: NavGroup[] = [
         itemHref: 'helpers/',
         slug: 'helpers',
         items: [
-            { label: 'Icon link', slug: 'icon-link' },
+            { label: 'Link', slug: 'icon-link' },
             { label: 'Stacks', slug: 'stacks' },
             { label: 'Vertical rule', slug: 'vertical-rule' }
         ]
@@ -179,9 +179,8 @@ export const documentGroups: NavGroup[] = [
         slug: 'content',
         items: [
             { label: 'Images', slug: 'images' },
-            { label: 'Prose', slug: 'prose' },
             { label: 'Tables', slug: 'tables' },
-            { label: 'Blockquotes', slug: 'typography' }
+            { label: 'Typography', slug: 'typography' }
         ]
     },
     {

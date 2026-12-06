@@ -74,6 +74,35 @@ export class CalendarActions extends Component {
         this.actions?.remove();
     }
 
+    renderActions() {
+        return (
+            this.actions &&
+            createPortal(
+                <>
+                    <Button
+                        value="today"
+                        variant="solid"
+                        size="sm"
+                        theme="secondary"
+                        onClick={this.handleAction}
+                    >
+                        Today
+                    </Button>
+                    <Button
+                        value="clear"
+                        variant="text"
+                        size="sm"
+                        theme="secondary"
+                        onClick={this.handleAction}
+                    >
+                        Clear
+                    </Button>
+                </>,
+                this.actions
+            )
+        );
+    }
+
     render() {
         return (
             <>
@@ -91,30 +120,7 @@ export class CalendarActions extends Component {
                 >
                     Choose a date…
                 </DatePickerButton>
-                {this.actions &&
-                    createPortal(
-                        <>
-                            <Button
-                                value="today"
-                                variant="solid"
-                                size="sm"
-                                theme="secondary"
-                                onClick={this.handleAction}
-                            >
-                                Today
-                            </Button>
-                            <Button
-                                value="clear"
-                                variant="text"
-                                size="sm"
-                                theme="secondary"
-                                onClick={this.handleAction}
-                            >
-                                Clear
-                            </Button>
-                        </>,
-                        this.actions
-                    )}
+                {this.renderActions()}
             </>
         );
     }

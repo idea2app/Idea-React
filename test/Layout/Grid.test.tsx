@@ -2,7 +2,9 @@ import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
 import { render } from '@testing-library/react';
+import { createRef } from 'react';
 
+import { Grid, GridItem } from '../../source/Layout/CSSGrid';
 import { Col, Container, Row } from '../../source/Layout/Grid';
 
 it('preserves component names in serialized documentation examples', () => {
@@ -132,4 +134,63 @@ it('preserves gutter utilities and spans on nested rows', () => {
         [...inner!.children].map(column => column.className),
         ['col-6', 'col-6']
     );
+});
+
+it('sets grid variables and forwards element props and refs', () => {
+    const ref = createRef<HTMLElement>();
+    const { container } = render(
+        <Grid
+            ref={ref}
+            as="section"
+            aria-label="Grid"
+            columns={3}
+            rows={2}
+            gap="1rem 2rem"
+            style={{ color: 'red' }}
+            className="custom"
+        />
+    );
+    const grid = container.firstElementChild as HTMLElement;
+
+    assert.equal(ref.current, grid);
+    assert.equal(grid.tagName, 'SECTION');
+    assert.equal(grid.className, 'grid custom');
+    assert.equal(grid.getAttribute('aria-label'), 'Grid');
+    assert.equal(grid.style.getPropertyValue('--bs-columns'), '3');
+    assert.equal(grid.style.getPropertyValue('--bs-rows'), '2');
+    assert.equal(grid.style.getPropertyValue('--bs-gap'), '1rem 2rem');
+    assert.equal(grid.style.color, 'red');
+});
+
+it('sets responsive spans and starts without changing auto-sized items', () => {
+    const { container } = render(
+        <Grid>
+            <GridItem xs={{ span: 6, start: 2 }} md={4} lg={{ start: 3 }} />
+            <GridItem>Auto</GridItem>
+        </Grid>
+    );
+    const [item, auto] = container.firstElementChild!.children;
+
+    assert.equal(item.className, 'g-col-6 g-start-2 md:g-col-4 lg:g-start-3');
+    assert.equal(auto.className, '');
+});
+
+it('applies grid utility options at their requested breakpoints', () => {
+    const { container } = render(
+        <Grid
+            tracks={{ xs: 3, md: 4, lg: 'subgrid' }}
+            flow={{ xs: 'row', lg: 'dense' }}
+            placeItems={{ xs: 'start', md: 'center' }}
+            fill={{ md: true }}
+        >
+            <GridItem fill={{ xs: true, md: true }} />
+        </Grid>
+    );
+    const grid = container.firstElementChild!;
+
+    assert.equal(
+        grid.className,
+        'grid grid-cols-3 md:grid-cols-4 lg:grid-cols-subgrid grid-auto-flow-row lg:grid-auto-flow-dense place-items-start md:place-items-center md:grid-cols-fill'
+    );
+    assert.equal(grid.firstElementChild?.className, 'grid-cols-fill md:grid-cols-fill');
 });

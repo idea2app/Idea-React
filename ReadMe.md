@@ -62,12 +62,11 @@ A **[React][1] advanced components library** based on [TypeScript][2] & [Bootstr
 
 1. [Blockquote](source/Content/Blockquote.tsx)
 2. [Images](source/Content/Image.tsx)
-3. [Prose](source/Content/Prose.tsx)
-4. [Tables](source/Content/Tables.tsx)
+3. [Tables](source/Content/Tables.tsx)
 
 ### Helper components
 
-1. [Icon Link](source/Helper/IconLink.tsx)
+1. [Link](source/Helper/Link.tsx)
 2. [Stack](source/Helper/Stack.tsx)
 3. [Vertical Rule](source/Helper/VerticalRule.tsx)
 

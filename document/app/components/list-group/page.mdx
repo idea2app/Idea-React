@@ -1,4 +1,5 @@
 import { Stack } from '../../../../source/Helper/Stack';
+import { Link } from '../../../../source/Helper/Link';
 import { Badge } from '../../../../source/Base/Badge';
 import { FormField, Checkbox, Radio } from '../../../../source/Form';
 import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
@@ -488,7 +489,7 @@ Place [`Checkbox`][4] and [`Radio`][5] components inside list group items and cu
 
 </CodeExample>
 
-Apply the `stretched-link` utility through the label's `className` when the entire item should be clickable.
+Use `Link as="label"` with `stretched` when the entire item should be clickable.
 
 <CodeExample>
     <ListGroup>
@@ -496,9 +497,9 @@ Apply the `stretched-link` utility through the label's `className` when the enti
             <FormField className="position-static">
                 <Checkbox value="" id="firstCheckboxStretched" />
 
-                <label htmlFor="firstCheckboxStretched" className="stretched-link">
+                <Link as="label" htmlFor="firstCheckboxStretched" stretched>
                     {'First checkbox'}
-                </label>
+                </Link>
             </FormField>
         </ListGroupItem>
 
@@ -506,9 +507,9 @@ Apply the `stretched-link` utility through the label's `className` when the enti
             <FormField className="position-static">
                 <Checkbox value="" id="secondCheckboxStretched" />
 
-                <label htmlFor="secondCheckboxStretched" className="stretched-link">
+                <Link as="label" htmlFor="secondCheckboxStretched" stretched>
                     {'Second checkbox'}
-                </label>
+                </Link>
             </FormField>
         </ListGroupItem>
 
@@ -516,9 +517,9 @@ Apply the `stretched-link` utility through the label's `className` when the enti
             <FormField className="position-static">
                 <Checkbox value="" id="thirdCheckboxStretched" />
 
-                <label htmlFor="thirdCheckboxStretched" className="stretched-link">
+                <Link as="label" htmlFor="thirdCheckboxStretched" stretched>
                     {'Third checkbox'}
-                </label>
+                </Link>
             </FormField>
         </ListGroupItem>
     </ListGroup>

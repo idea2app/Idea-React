@@ -1,5 +1,6 @@
 import { Image } from '../../../source/Content/Image';
 import { Icon } from '../../../source/Extension/Icon';
+import { Link } from '../../../source/Helper/Link';
 import { Col, Container, Row } from '../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../component/Document/BaseLayout';
@@ -260,28 +261,31 @@ export const exampleGroups = [
                 <Icon name="box-seam" className="flex-shrink-0 mt-1" />
                 <div>
                     <h3 className="h5 mb-1">
-                        <a
+                        <Link
                             id={`starter-${name}`}
-                            className="d-block underline-offset-1"
+                            className="d-block"
+                            underline={{ offset: 1 }}
                             href={`https://github.com/idea2app/${name}`}
                             target="_blank"
                             rel="noopener"
                         >
                             {name}
-                        </a>
+                        </Link>
                     </h3>
                     <p className="fg-2">{description}</p>
                     <p>
-                        <a
-                            className="icon-link small theme-secondary underline-offset-1"
+                        <Link
                             href={demo}
+                            icon="box-arrow-up-right"
+                            theme="secondary"
+                            underline={{ offset: 1 }}
+                            className="small"
                             target="_blank"
                             rel="noopener"
                             aria-labelledby={`demo-${name} starter-${name}`}
                         >
-                            <Icon name="box-arrow-up-right" />
                             <span id={`demo-${name}`}>View demo</span>
-                        </a>
+                        </Link>
                     </p>
                 </div>
             </Col>
