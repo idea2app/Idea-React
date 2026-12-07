@@ -1,0 +1,70 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="javascript" upstreamPath="getting-started/javascript/">
+
+# JavaScript
+
+Idea React supplies React components for Bootstrap's interactive patterns. Use their Props and
+callbacks to integrate them into a React application.
+
+## Interactive components
+
+Components such as dialogs, menus, carousels, date pickers, and toasts need interaction or
+lifecycle behavior in addition to CSS. Check each component's documentation for its Props,
+dependencies, and examples.
+
+## Imports and dependencies
+
+Import the components you use from `idea-react`. The package manages the dependencies its
+components need; install the documented React and MobX peer dependencies and load the styles
+described in [Install][1]. You do not need to load the Bootstrap JavaScript bundle separately.
+
+```tsx
+import { Button, ToastItem } from 'idea-react';
+```
+
+## Usage with JavaScript frameworks
+
+React owns the rendered DOM. Do not separately initialize a Bootstrap JavaScript plugin on an
+Idea React component: two controllers changing the same element can leave its state inconsistent.
+Use the component's Props instead of attaching Bootstrap data API triggers or plugin instances.
+
+## Events
+
+Many interactive components expose lifecycle callbacks such as `onShow`, `onShown`, `onHide`,
+and `onHidden`. Where documented, the start events can be canceled with `preventDefault()`;
+completion callbacks run after the operation finishes. Event names and extra data vary by
+component, so consult its API.
+
+```tsx
+import { FC } from 'react';
+import { ToastItem } from 'idea-react';
+
+const preventHide = (event: Event) => event.preventDefault();
+
+export const Notice: FC<{ show: boolean }> = ({ show }) => (
+    <ToastItem show={show} onHide={preventHide}>
+        This toast cannot be hidden by this change.
+    </ToastItem>
+);
+```
+
+Native React event Props remain available where supported. Do not assume that a native event and
+a Bootstrap lifecycle callback have the same timing or cancellation semantics.
+
+## Programmatic operations
+
+Some components also expose a model or instance API, such as the `Toast` model. Use the API
+documented for that component rather than creating a separate Bootstrap plugin instance.
+Methods and return values differ by component; see [Toasts][2] and the individual component
+pages for details.
+
+## Disabled JavaScript
+
+Interactive behavior requires JavaScript. Prefer semantic HTML, labels, and accessible fallbacks
+where an application must remain usable without it.
+
+</DocumentLayout>
+
+[1]: /getting-started/install/
+[2]: /components/toasts/

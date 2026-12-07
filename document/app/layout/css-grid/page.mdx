@@ -1,0 +1,392 @@
+import { Grid, GridItem } from '../../../../source/Layout/CSSGrid';
+import { Table } from '../../../../source/Content/Tables';
+import { DialogDemo } from '../../../component/Document/DialogDemo';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+import { ResizableGrid } from './ResizableGrid';
+
+<DocumentLayout active="css-grid" upstreamPath="layout/css-grid/">
+
+# CSS Grid
+
+Bootstrap includes a CSS Grid layout alongside its flexbox [grid system][1]. Both are enabled in
+the Bootstrap CSS used by Idea React.
+
+## How it works
+
+- Use `Grid` as the grid container and `GridItem` for its items.
+- Set a span or a `{ span, start }` object with the `xs`, `sm`, `md`, `lg`, `xl`, or `2xl` props.
+- Set `columns`, `rows`, and `gap` on `Grid` to customize its CSS variables.
+- Responsive item props respond to the grid container's width, not the viewport.
+- `cols`, `flow`, `placeItems`, and `fill` also accept breakpoint objects; these respond to
+  viewport width.
+
+## Key differences
+
+- Flexbox alignment utilities do not apply to CSS Grid items in the same way.
+- Both grid systems use native `gap`. Flex rows use gutter utilities to keep widths and offsets
+  in sync; CSS Grid uses its `gap` prop or gap utilities.
+- Neither grid uses negative gutter margins. CSS Grid applies gaps in both directions by default.
+- For the Bootstrap CSS version used here, nested grids start with their own default column count
+  and gap; set their props explicitly when they need different values.
+
+## Examples
+
+### Three columns
+
+Three items spanning four of twelve columns fit on one row.
+
+<CodeExample>
+    <Grid>
+        {[1, 2, 3].map(item => (
+            <GridItem key={item} xs={4} className="p-3 bg-2">
+                {'Four columns'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+### Responsive
+
+The items span six columns by default and four when the grid reaches the medium breakpoint.
+Use the slider to change the container width.
+
+<CodeExample source="document/app/layout/css-grid/ResizableGrid.tsx">
+    <ResizableGrid id="grid-width">
+        <Grid>
+            {[1, 2, 3].map(item => (
+                <GridItem key={item} xs={6} md={4} className="p-3 bg-2">
+                    {'Responsive item'}
+                </GridItem>
+            ))}
+        </Grid>
+    </ResizableGrid>
+</CodeExample>
+
+For comparison, these items remain two columns wide at every container size:
+
+<CodeExample>
+    <Grid>
+        <GridItem xs={6} className="p-3 bg-2">
+            {'Six columns'}
+        </GridItem>
+        <GridItem xs={6} className="p-3 bg-2">
+            {'Six columns'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+### Playground
+
+Open the full-screen demo and adjust the slider to see several layouts respond to the same
+container width.
+
+<CodeExample source="document/app/layout/css-grid/ResizableGrid.tsx">
+    <DialogDemo
+        label="Open fullscreen grid demo"
+        title="CSS Grid container queries"
+        fullscreen
+        scrollable
+    >
+        <ResizableGrid id="playground-grid-width">
+            <Grid className="mb-3">
+                {[1, 2, 3, 4, 5, 6].map(item => (
+                    <GridItem
+                        key={item}
+                        xs={12}
+                        sm={6}
+                        md={4}
+                        lg={3}
+                        xl={2}
+                        className="p-3 bg-2"
+                    >
+                        {'Cell'}
+                    </GridItem>
+                ))}
+            </Grid>
+            <Grid className="mb-3">
+                {[1, 2, 3, 4].map(item => (
+                    <GridItem key={item} xs={6} md={3} className="p-3 bg-2">
+                        {'Card'}
+                    </GridItem>
+                ))}
+            </Grid>
+            <Grid className="mb-3">
+                <GridItem xs={12} lg={3} className="p-3 bg-2">
+                    {'Sidebar'}
+                </GridItem>
+                <GridItem xs={12} lg={9} className="p-3 bg-2">
+                    {'Main content'}
+                </GridItem>
+            </Grid>
+            <Grid className="mb-3">
+                <GridItem xs={12} lg={8} className="p-3 bg-2">
+                    {'Primary'}
+                </GridItem>
+                <GridItem xs={12} lg={4} className="p-3 bg-2">
+                    {'Secondary'}
+                </GridItem>
+            </Grid>
+            <Grid>
+                <GridItem xs={12} md={{ span: 6, start: 4 }} className="p-3 bg-2">
+                    {'Centered at medium'}
+                </GridItem>
+            </Grid>
+        </ResizableGrid>
+    </DialogDemo>
+</CodeExample>
+
+## Wrapping
+
+Items automatically wrap when the row has no more room. The gap applies in both directions.
+
+<CodeExample>
+    <Grid>
+        {[1, 2, 3, 4].map(item => (
+            <GridItem key={item} xs={6} className="p-3 bg-2">
+                {'Six columns'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+## Starts
+
+Set `start` to a grid line number along with a span. Grid lines start at 1.
+
+<CodeExample>
+    <Grid>
+        <GridItem xs={{ span: 3, start: 2 }} className="p-3 bg-2">
+            {'3 columns, start 2'}
+        </GridItem>
+        <GridItem xs={{ span: 4, start: 6 }} className="p-3 bg-2">
+            {'4 columns, start 6'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+## Auto columns
+
+Items without a span take one grid column automatically:
+
+<CodeExample>
+    <Grid className="overflow-x-auto" tabIndex={0} aria-label="Twelve automatic columns">
+        {Array.from({ length: 12 }, (_, index) => (
+            <GridItem key={index} className="p-2 bg-2">
+                {'1'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+Mix automatically sized items and explicit spans:
+
+<CodeExample>
+    <Grid className="overflow-x-auto" tabIndex={0} aria-label="Mixed column spans">
+        <GridItem xs={6} className="p-2 bg-2">
+            {'6'}
+        </GridItem>
+        {Array.from({ length: 6 }, (_, index) => (
+            <GridItem key={index} className="p-2 bg-2">
+                {'1'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+## Nesting
+
+Nest grids inside grid items. Set the nested grid's `columns` and `gap` when it needs values
+other than the defaults.
+
+<CodeExample>
+    <Grid columns={3} className="overflow-x-auto" tabIndex={0} aria-label="Nested grids">
+        <GridItem className="p-2 bg-2">
+            {'First auto-column'}
+            <Grid columns={3}>
+                <GridItem className="p-2 bg-1">Auto</GridItem>
+                <GridItem className="p-2 bg-1">Auto</GridItem>
+            </Grid>
+        </GridItem>
+        <GridItem className="p-2 bg-2">
+            {'Second auto-column'}
+            <Grid columns={12}>
+                <GridItem xs={6} className="p-2 bg-1">
+                    {'6'}
+                </GridItem>
+                <GridItem xs={4} className="p-2 bg-1">
+                    {'4'}
+                </GridItem>
+                <GridItem xs={2} className="p-2 bg-1">
+                    {'2'}
+                </GridItem>
+            </Grid>
+        </GridItem>
+        <GridItem className="p-2 bg-2">Third auto-column</GridItem>
+    </Grid>
+</CodeExample>
+
+## Customizing
+
+The props set local CSS variables on the grid:
+
+<Table responsive>
+    <thead>
+        <tr>
+            <th scope="col">Prop</th>
+            <th scope="col">CSS variable</th>
+            <th scope="col">Default</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>rows</td>
+            <td>--bs-rows</td>
+            <td>1</td>
+        </tr>
+        <tr>
+            <td>columns</td>
+            <td>--bs-columns</td>
+            <td>12</td>
+        </tr>
+        <tr>
+            <td>gap</td>
+            <td>--bs-gap</td>
+            <td>1.5rem</td>
+        </tr>
+    </tbody>
+</Table>
+
+### No grid classes
+
+Items can be sized automatically in a grid with a custom column count:
+
+<CodeExample>
+    <Grid columns={3}>
+        {[1, 2, 3].map(item => (
+            <GridItem key={item} className="p-3 bg-2">
+                {'Auto-column'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+### Columns and gaps
+
+Adjust the column count and gap together:
+
+<CodeExample>
+    <Grid columns={4} gap="5rem">
+        <GridItem xs={2} className="p-3 bg-2">
+            {'Two columns'}
+        </GridItem>
+        <GridItem xs={2} className="p-3 bg-2">
+            {'Two columns'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+<CodeExample>
+    <Grid columns={10} gap="1rem">
+        <GridItem xs={6} className="p-3 bg-2">
+            {'Six columns'}
+        </GridItem>
+        <GridItem xs={4} className="p-3 bg-2">
+            {'Four columns'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+### Adding rows
+
+Set the number of rows and place items on specific rows:
+
+<CodeExample>
+    <Grid rows={3} columns={3}>
+        <GridItem className="p-3 bg-2">First row</GridItem>
+        <GridItem xs={{ start: 2 }} style={{ gridRow: 2 }} className="p-3 bg-2">
+            {'Second row'}
+        </GridItem>
+        <GridItem xs={{ start: 3 }} style={{ gridRow: 3 }} className="p-3 bg-2">
+            {'Third row'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+### Gaps
+
+Use `rowGap` to change only the vertical gap:
+
+<CodeExample>
+    <Grid style={{ rowGap: 0 }}>
+        {[1, 2, 3, 4].map(item => (
+            <GridItem key={item} xs={6} className="p-3 bg-2">
+                {'Six columns'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+The `gap` prop also accepts separate vertical and horizontal values:
+
+<CodeExample>
+    <Grid gap=".25rem 1rem">
+        {[1, 2, 3, 4].map(item => (
+            <GridItem key={item} xs={6} className="p-3 bg-2">
+                {'Six columns'}
+            </GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+## Additional columns
+
+The compiled CSS supplies span classes for twelve columns. For a larger grid, use a custom
+`gridColumn` value for spans beyond that range:
+
+<CodeExample>
+    <Grid
+        className="overflow-x-auto"
+        columns={18}
+        gap=".5rem"
+        tabIndex={0}
+        aria-label="Eighteen-column grid"
+    >
+        <GridItem style={{ gridColumn: 'span 14' }} className="p-3 bg-2">
+            {'14 columns'}
+        </GridItem>
+        <GridItem xs={4} className="p-3 bg-2">
+            {'4 columns'}
+        </GridItem>
+    </Grid>
+</CodeExample>
+
+## Grid utilities
+
+Use `cols` for fixed track counts or a subgrid, `flow` for automatic placement,
+and `placeItems` for alignment. `fill` spans an item across all columns.
+
+<CodeExample>
+    <Grid cols={{ xs: 3, md: 4 }} flow="dense" placeItems="center">
+        <GridItem fill className="p-2 bg-2">{'Full width'}</GridItem>
+        {[1, 2, 3, 4].map(item => (
+            <GridItem key={item} className="p-2 bg-2">{item}</GridItem>
+        ))}
+    </Grid>
+</CodeExample>
+
+For a subgrid, reset its container type to allow it to inherit the parent tracks:
+
+<CodeExample>
+    <Grid cols={3}>
+        <Grid cols="subgrid" fill style={{ containerType: 'normal' }}>
+            {[1, 2, 3].map(item => (
+                <GridItem key={item} className="p-2 bg-2">{item}</GridItem>
+            ))}
+        </Grid>
+    </Grid>
+</CodeExample>
+
+</DocumentLayout>
+
+[1]: /layout/grid/

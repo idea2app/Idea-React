@@ -3,6 +3,7 @@ import { Drawer } from '../../../../source/Base/Drawer';
 import { NavItem, NavLink } from '../../../../source/Base/Nav';
 import { Navbar, NavbarBrand, NavbarNav, NavbarToggler } from '../../../../source/Base/Navbar';
 import { Icon } from '../../../../source/Extension/Icon';
+import { Link } from '../../../../source/Helper/Link';
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
@@ -81,14 +82,12 @@ export const footerGroups = [
                 <h1 className="fs-5xl fw-bold">Designed for engineers</h1>
                 <h3 className="fw-normal fg-secondary mb-3 text-pretty">Build anything you want with Aperture</h3>
                 <div className="d-flex gap-3 justify-content-center fs-lg fw-light">
-                    <a className="icon-link" href="#">
-                        Learn more
-                        <Icon name="chevron-right"/>
-                    </a>
-                    <a className="icon-link" href="#">
-                        Buy
-                        <Icon name="chevron-right"/>
-                    </a>
+                    <Link href="#" icon="chevron-right" iconPosition="end">
+                        {'Learn more'}
+                    </Link>
+                    <Link href="#" icon="chevron-right" iconPosition="end">
+                        {'Buy'}
+                    </Link>
                 </div>
             </Col>
             <div className="product-device shadow-sm d-none md:d-block"/>

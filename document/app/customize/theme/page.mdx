@@ -1,0 +1,28 @@
+import { TokenPlayground } from './TokenPlayground';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="customize/theme" upstreamPath="customize/theme/">
+
+# Theme
+
+## Token playground
+
+Change the radius, spacer, or primary color to see several components update. **Remint: All**
+changes the derived primary tokens as well as the base; **Base** changes only the base and solid
+background, leaving derived colors at their defaults.
+
+<CodeExample source="document/app/customize/theme/TokenPlayground.tsx">
+    <TokenPlayground />
+</CodeExample>
+
+## CSS variables
+
+Customize published CSS variables directly; the library does not expose Sass as a consumer
+customization interface. See [Bootstrap's theme guide][1] for token roles, color pairings, and
+utilities, and [Color modes][2] for scoping light and dark themes.
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/customize/theme/
+[2]: /customize/color-modes/

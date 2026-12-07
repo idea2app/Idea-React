@@ -1,0 +1,16 @@
+.slide {
+    --bs-toast-transition-property: opacity, transform, display;
+    --bs-toast-transition-duration: 0.3s;
+    --bs-toast-transition-timing: ease-out;
+    transform: translateY(1rem);
+
+    &:global(.show) {
+        transform: none;
+    }
+}
+
+@starting-style {
+    .slide:global(.show) {
+        transform: translateY(1rem);
+    }
+}

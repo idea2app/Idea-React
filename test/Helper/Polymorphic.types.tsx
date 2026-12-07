@@ -8,7 +8,6 @@ import { Dialog } from '../../source/Base/Dialog';
 import { ListGroup, ListGroupProps } from '../../source/Base/ListGroup';
 import { NavLink } from '../../source/Base/Nav';
 import { NavbarBrand, NavbarBrandProps } from '../../source/Base/Navbar';
-import { Stack } from '../../source/Base/Stack';
 import { Toggler, TogglerProps } from '../../source/Base/Toggler';
 import { LiveTSX } from '../../source/Extension/LiveTSX';
 import { Loading } from '../../source/Extension/Loading';
@@ -18,11 +17,13 @@ import { ShareBox } from '../../source/Extension/ShareBox';
 import { Checkbox } from '../../source/Form/Checkbox';
 import { FormControl } from '../../source/Form/Control';
 import { PasswordStrength } from '../../source/Form/PasswordStrength';
+import { Link } from '../../source/Helper/Link';
 import {
     polymorphic,
     PolymorphicClassProps,
     PolymorphicProps
 } from '../../source/Helper/Polymorphic';
+import { Stack } from '../../source/Helper/Stack';
 import { Col } from '../../source/Layout/Grid';
 
 interface RouterLinkProps extends Omit<ComponentPropsWithRef<'a'>, 'href'> {
@@ -77,6 +78,7 @@ export const polymorphicTypeExamples = [
     <Dialog ref={createRef<Dialog>()} as="dialog" />,
     <Button as={NavLink} href="/docs" active />,
     <Stack as={RouterLink} to="/docs" direction="horizontal" />,
+    <Link as={RouterLink} to="/docs" icon="arrow-right" hover />,
     <Card ref={createRef<TargetClass>()} as={TargetClass} destination="/docs" />,
     <Alert ref={createRef<Alert<'section'>>()} as="section" />,
     <Carousel ref={createRef<Carousel<'section'>>()} as="section" />,

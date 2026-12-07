@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { ValidationForm } from '../../../component/Document/ValidationForm';
 import {
     Checkbox,
@@ -93,7 +93,7 @@ When a [`Checkbox`][1] is a direct child, the grid switches to a two-column layo
 Radios use the same two-column layout. Wrap each [`Radio`][2] and its label in its own `FormField`.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-2">
+    <Stack gap={2}>
         <FormField>
             <Radio id="fieldRadio1" name="fieldRadioGroup" />
             <FormLabel htmlFor="fieldRadio1" plain>
@@ -106,7 +106,7 @@ Radios use the same two-column layout. Wrap each [`Radio`][2] and its label in i
                 Option two
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ### Grouped
@@ -168,7 +168,7 @@ Switches also trigger the two-column grid.
 
 <CodeExample>
     <FormField>
-        <FormSwitch id="fieldSwitch" />
+        <FormSwitch inputId="fieldSwitch" />
         <FormLabel htmlFor="fieldSwitch" plain>
             Enable notifications
         </FormLabel>
@@ -215,7 +215,7 @@ When a check, radio, or switch needs a field title above it, add a `FormLabel`. 
 Add `FormText` after the label and wrap it in `FormFieldContent` to ensure appropriate spacing and alignment.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
             <Checkbox id="fieldCheckDesc" />
             <FormFieldContent>
@@ -239,7 +239,7 @@ Add `FormText` after the label and wrap it in `FormFieldContent` to ensure appro
             <FormControl type="text" id="fieldTextDesc" />
             <FormText>Must be 3-20 characters, letters and numbers only.</FormText>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Validation
@@ -311,7 +311,7 @@ Set the control's `validation` prop to `invalid` or `valid` for server-side vali
         <FormFeedback>You must agree before submitting.</FormFeedback>
     </FormField>
     <FormField className="mb-3">
-        <FormSwitch id="fieldServerSwitch" validation="invalid" />
+        <FormSwitch inputId="fieldServerSwitch" validation="invalid" />
         <FormLabel htmlFor="fieldServerSwitch" plain>
             Accept marketing emails
         </FormLabel>

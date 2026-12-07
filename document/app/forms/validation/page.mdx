@@ -1,5 +1,6 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { ValidationForm } from '../../../component/Document/ValidationForm';
+import { Grid } from '../../../../source/Layout/CSSGrid';
 import {
     Checkbox,
     Combobox,
@@ -46,7 +47,7 @@ The form wrappers support native client-side validation and component-based feed
 
 With that in mind, consider the following demos for our custom form validation styles, optional server-side classes, and browser defaults.
 
-<h2 id="custom-styles">Custom styles</h2>
+## Custom styles
 
 For custom validation messages, pass `data-bs-validate` and `noValidate` to `ValidationForm`. The first opts in to `:user-invalid` styling, while the second disables browser-default feedback tooltips. Custom feedback styles apply colors, borders, and focus styles to better communicate field state.
 
@@ -57,7 +58,7 @@ Set `data-bs-validate="valid"` to also show success styling on valid fields. Add
 For example, try to submit the form below; our `ValidationForm` wrapper will intercept submission and relay feedback to you.
 
 <CodeExample>
-    <ValidationForm noValidate data-bs-validate="" className="grid grid-cols-1 gap-5">
+    <Grid as={ValidationForm} noValidate data-bs-validate="" cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationCustom01">Name</FormLabel>
@@ -159,7 +160,7 @@ For example, try to submit the form below; our `ValidationForm` wrapper will int
             </FormField>
         </FormGroup>
         <FormField>
-            <FormSwitch id="validationCustomSwitch" />
+            <FormSwitch inputId="validationCustomSwitch" />
             <FormLabel htmlFor="validationCustomSwitch" plain>
                 Subscribe to newsletter
             </FormLabel>
@@ -167,21 +168,21 @@ For example, try to submit the form below; our `ValidationForm` wrapper will int
         <Button type="submit" theme="primary" variant="solid" className="justify-self-start">
             Submit form
         </Button>
-    </ValidationForm>
+    </Grid>
 </CodeExample>
 
 `ValidationForm` wraps the library’s [`Form`][3] with the upstream validation handlers. It also prevents navigation on successful submission so the demo remains on this page. In an application, replace that demo-only prevention with your submission flow.
 
 <CodeCard>{validationFormSource}</CodeCard>
 
-<h2 id="browser-defaults">Browser defaults</h2>
+## Browser defaults
 
 Not interested in custom validation feedback messages or writing JavaScript to change form behaviors? All good, you can use the browser defaults. Try submitting the form below. Depending on your browser and OS, you’ll see a slightly different style of feedback.
 
 While these feedback styles cannot be styled with CSS, you can still customize the feedback text through JavaScript.
 
 <CodeExample>
-    <ValidationForm className="grid grid-cols-1 gap-5">
+    <Grid as={ValidationForm} cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationDefault01">Name</FormLabel>
@@ -256,7 +257,7 @@ While these feedback styles cannot be styled with CSS, you can still customize t
             </FormField>
         </FormGroup>
         <FormField>
-            <FormSwitch id="validationDefaultSwitch" />
+            <FormSwitch inputId="validationDefaultSwitch" />
             <FormLabel htmlFor="validationDefaultSwitch" plain>
                 Subscribe to newsletter
             </FormLabel>
@@ -264,7 +265,7 @@ While these feedback styles cannot be styled with CSS, you can still customize t
         <Button type="submit" theme="primary" variant="solid" className="justify-self-start">
             Submit form
         </Button>
-    </ValidationForm>
+    </Grid>
 </CodeExample>
 
 ## Server-side
@@ -274,7 +275,7 @@ We recommend using client-side validation, but for server-side validation set ea
 For invalid fields, ensure that the invalid feedback/error message is associated with the relevant form field using `aria-describedby` (noting that this attribute allows more than one `id` to be referenced, in case the field already points to additional form text).
 
 <CodeExample>
-    <ValidationForm className="grid grid-cols-1 gap-5">
+    <Grid as={ValidationForm} cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationServer01">Name</FormLabel>
@@ -385,7 +386,7 @@ For invalid fields, ensure that the invalid feedback/error message is associated
             </FormField>
         </FormGroup>
         <FormField>
-            <FormSwitch id="validationServerSwitch" />
+            <FormSwitch inputId="validationServerSwitch" />
             <FormLabel htmlFor="validationServerSwitch" plain>
                 Subscribe to newsletter
             </FormLabel>
@@ -393,7 +394,7 @@ For invalid fields, ensure that the invalid feedback/error message is associated
         <Button type="submit" theme="primary" variant="solid" className="justify-self-start">
             Submit form
         </Button>
-    </ValidationForm>
+    </Grid>
 </CodeExample>
 
 ## Supported elements
@@ -473,7 +474,7 @@ feedback inside [`FormField`][12].
             <FormLabel>Switch</FormLabel>
             <FormField>
                 <FormSwitch
-                    id="validationFormSwitch"
+                    inputId="validationFormSwitch"
                     aria-describedby="validationFormSwitchFeedback"
                     validation="invalid"
                 />
@@ -603,7 +604,7 @@ We don’t recommend using tooltips for checkboxes, radios, and switches because
 This example functions the same as the [custom styles example][13]. Click the submit button to see the validation tooltips.
 
 <CodeExample>
-    <ValidationForm noValidate data-bs-validate="" className="grid grid-cols-1 gap-5">
+    <Grid as={ValidationForm} noValidate data-bs-validate="" cols={1} className="gap-5">
         <div className="grid gap-5">
             <FormField className="md:g-col-6">
                 <FormLabel htmlFor="validationTooltip01">Name</FormLabel>
@@ -714,7 +715,7 @@ This example functions the same as the [custom styles example][13]. Click the su
             </FormField>
         </FormGroup>
         <FormField>
-            <FormSwitch id="validationTooltipSwitch" />
+            <FormSwitch inputId="validationTooltipSwitch" />
             <FormLabel htmlFor="validationTooltipSwitch" plain>
                 Subscribe to newsletter
             </FormLabel>
@@ -722,7 +723,7 @@ This example functions the same as the [custom styles example][13]. Click the su
         <Button type="submit" theme="primary" variant="solid" className="justify-self-start">
             Submit form
         </Button>
-    </ValidationForm>
+    </Grid>
 </CodeExample>
 
 </DocumentLayout>

@@ -1,0 +1,77 @@
+import { Blockquote, BlockquoteFooter } from '../../../../source/Content/Blockquote';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="typography" upstreamPath="content/typography/">
+
+# Typography
+
+## Blockquotes
+
+Use `Blockquote` for quoted blocks. It is a flex container, so flex utilities can adjust
+alignment and spacing.
+
+<CodeExample>
+    <Blockquote>
+        <p>A well-known quote, contained in a blockquote element.</p>
+        <p>A second paragraph can continue the quotation.</p>
+    </Blockquote>
+</CodeExample>
+
+### Sources
+
+Place attribution outside the `blockquote`. Use `Blockquote as="figure"` and a
+`BlockquoteFooter`, with `cite` for the title of the source.
+
+<CodeExample>
+    <Blockquote as="figure">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite title="Source Title">Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+### Nested
+
+<CodeExample>
+    <Blockquote>
+        <p>A well-known quote, contained in a blockquote element.</p>
+        <Blockquote>
+            <p>A nested quotation.</p>
+        </Blockquote>
+    </Blockquote>
+</CodeExample>
+
+### Alignment
+
+Use text and flex utilities to align a quotation:
+
+<CodeExample>
+    <Blockquote as="figure" className="text-center">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite>Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+<CodeExample>
+    <Blockquote as="figure" className="align-items-end">
+        <blockquote>
+            <p>A well-known quote, contained in a blockquote element.</p>
+        </blockquote>
+        <BlockquoteFooter>
+            {'Someone famous in '}
+            <cite>Source Title</cite>
+        </BlockquoteFooter>
+    </Blockquote>
+</CodeExample>
+
+</DocumentLayout>

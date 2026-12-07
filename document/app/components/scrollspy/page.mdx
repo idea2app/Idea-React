@@ -1,3 +1,4 @@
+import { Stack } from '../../../../source/Helper/Stack';
 import { Row, Col } from '../../../../source/Layout/Grid';
 import { ListGroup, ListGroupItem } from '../../../../source/Base/ListGroup';
 import { Menu, MenuItem, MenuDivider } from '../../../../source/Base/Menu';
@@ -362,9 +363,10 @@ Scrollspy also works with nested `.nav`s. If a nested `.nav` is `.active`, its p
 <CodeExample>
     <Row>
         <Col xs={4}>
-            <div
+            <Stack
                 id="simple-list-example"
-                className="d-flex flex-column gap-2 simple-list-example-scrollspy text-center"
+                className="simple-list-example-scrollspy text-center"
+                gap={2}
             >
                 <a href="#simple-list-item-1" className="p-1 rounded">
                     {'Item 1'}
@@ -385,7 +387,7 @@ Scrollspy also works with nested `.nav`s. If a nested `.nav` is `.active`, its p
                 <a href="#simple-list-item-5" className="p-1 rounded">
                     {'Item 5'}
                 </a>
-            </div>
+            </Stack>
         </Col>
 
         <Col xs={8}>

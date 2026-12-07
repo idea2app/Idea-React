@@ -1,5 +1,6 @@
 import { Button } from '../../../../source/Base/Button';
 import { Icon } from '../../../../source/Extension/Icon';
+import { Link } from '../../../../source/Helper/Link';
 import { Col, Row } from '../../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
@@ -61,10 +62,9 @@ export const exampleLinks2 = [
         <ul className="list-unstyled ps-0">
           {exampleLinks1.map(({ href, label }, index) => (
             <li key={index}>
-              <a className="icon-link mb-1" href={href} rel="noopener" target="_blank">
-                <Icon name="arrow-right-circle" size={1} />
+              <Link href={href} icon="arrow-right-circle" className="mb-1" rel="noopener" target="_blank">
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>
@@ -76,10 +76,9 @@ export const exampleLinks2 = [
         <ul className="list-unstyled ps-0">
           {exampleLinks2.map(({ href, label }, index) => (
             <li key={index}>
-              <a className="icon-link mb-1" href={href}>
-                <Icon name="arrow-right-circle" size={1} />
+              <Link href={href} icon="arrow-right-circle" className="mb-1">
                 {label}
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

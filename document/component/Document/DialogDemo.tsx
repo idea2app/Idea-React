@@ -57,13 +57,13 @@ export class DialogDemo extends Component<DialogDemoProps> {
                 </Button>
                 <Dialog
                     {...props}
-                    open={open}
-                    aria-label={typeof title === 'string' ? title : undefined}
                     className={className}
+                    theme={dark ? 'dark' : undefined}
                     backdrop={backdrop}
                     keyboard={keyboard}
                     modal={modal}
-                    theme={dark ? 'dark' : undefined}
+                    aria-label={typeof title === 'string' ? title : undefined}
+                    open={open}
                     onClose={this.hide}
                 >
                     <DialogHeader>

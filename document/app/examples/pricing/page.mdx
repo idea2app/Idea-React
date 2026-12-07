@@ -3,9 +3,11 @@ import { Button } from '../../../../source/Base/Button';
 import { Card, CardBody, CardHeader, CardTitle } from '../../../../source/Base/Card';
 import { Table } from '../../../../source/Content/Tables';
 import { Icon } from '../../../../source/Extension/Icon';
+import { Stack } from '../../../../source/Helper/Stack';
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
+import { site } from '../../site';
 
 export const exampleLinks1 = [
     { className: 'me-3 py-2 theme-inverse text-decoration-none', label: 'Features' },
@@ -81,7 +83,7 @@ export const pricingFooterSections = [
 <BaseLayout title="Pricing example">
     <Container className="py-3">
         <header>
-            <div className="d-flex flex-column md:flex-row align-items-center pb-3 mb-4 border-bottom">
+            <Stack className="md:flex-row align-items-center pb-3 mb-4 border-bottom">
                 <a href="/" className="d-flex align-items-center theme-inverse text-decoration-none">
                     <Icon name="bootstrap" size={2.5} className="me-2" role="img" aria-label="Bootstrap"/>
                     <span className="fs-xl">Pricing example</span>
@@ -92,7 +94,7 @@ export const pricingFooterSections = [
                             {label}
                         </a>))}
                 </nav>
-            </div>
+            </Stack>
 
             <div className="pricing-header p-3 md:pb-4 mx-auto text-center">
                 <h1 className="fs-5xl fw-normal fg-emphasis-inverse">Pricing</h1>
@@ -156,7 +158,7 @@ export const pricingFooterSections = [
         <footer className="pt-4 md:my-5 md:pt-5 border-top">
             <Row>
                 <Col xs={12} md>
-                    <img className="mb-2" src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo.svg" alt="" width="24" height="19"/>
+                    <img className="mb-2" src={site.logo} alt="" width="24" height="24"/>
                     {<small className="d-block mb-3 fg-2">
                         &copy; 2017–{new Date().getFullYear()}
                     </small>}

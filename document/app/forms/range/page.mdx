@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { FormField, FormLabel, FormRange, FormText } from '../../../../source/Form';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -26,16 +26,9 @@ Set the `theme` prop on `FormRange` to change the track fill and thumb color.
 
 <CodeExample>
     <Stack gap={3}>
-        <FormRange aria-label="Example primary range" theme="primary" />
-        <FormRange aria-label="Example accent range" theme="accent" />
-        <FormRange aria-label="Example secondary range" theme="secondary" />
-        <FormRange aria-label="Example success range" theme="success" />
-        <FormRange aria-label="Example danger range" theme="danger" />
-        <FormRange aria-label="Example warning range" theme="warning" />
-        <FormRange aria-label="Example info range" theme="info" />
-        <FormRange aria-label="Example dark range" theme="dark" />
-        <FormRange aria-label="Example light range" theme="light" />
-        <FormRange aria-label="Example inverse range" theme="inverse" />
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <FormRange key={theme} theme={theme} aria-label={`Example ${theme} range`} />
+        ))}
     </Stack>
 </CodeExample>
 

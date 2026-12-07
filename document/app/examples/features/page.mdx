@@ -1,4 +1,5 @@
 import { Button } from '../../../../source/Base/Button';
+import { Link } from '../../../../source/Helper/Link';
 import { Card } from '../../../../source/Base/Card';
 import { Icon } from '../../../../source/Extension/Icon';
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
@@ -54,10 +55,9 @@ export const smallFeatureIcons = ['collection', 'gear-fill', 'speedometer', 'tab
                         </div>
                         <h3 className="fs-2xl">Featured title</h3>
                         <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-                        <a href="#" className="icon-link">
-                            Call to action
-                            <Icon name="chevron-right"/>
-                        </a>
+                        <Link href="#" icon="chevron-right" iconPosition="end">
+                            {'Call to action'}
+                        </Link>
                     </Col>))}
             </Row>
         </Container>

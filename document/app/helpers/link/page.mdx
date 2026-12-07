@@ -1,0 +1,138 @@
+import { Link } from '../../../../source/Helper/Link';
+import { CodeExample } from '../../../component/Document/Example';
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="link" upstreamPath="helpers/icon-link/">
+
+# Link
+
+Quickly create stylized hyperlinks with Bootstrap Icons or other icons.
+
+`Link` aligns its icon and text and applies a custom underline offset and color.
+
+The `icon` prop uses [Bootstrap Icons][1] and marks the icon as decorative. For an icon that conveys
+meaning, provide an accessible text alternative instead.
+
+## Example
+
+Place the icon before or after the link text:
+
+<CodeExample>
+    <Link href="#example" icon="box-seam">
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+<CodeExample>
+    <Link href="#example" icon="arrow-right" iconPosition="end">
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+## Style on hover
+
+Set `hover` to move the icon on hover or keyboard focus.
+
+<CodeExample>
+    <Link href="#style-on-hover" icon="arrow-right" iconPosition="end" hover>
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+## CSS
+
+### Variables
+
+Customize icon links with `iconGap`, `iconUnderlineOffset`, `iconSize`, and `iconTransition`.
+
+Set `iconTransform` to change the hover movement:
+
+<CodeExample>
+    <Link
+        href="#variables"
+        icon="clipboard"
+        hover
+        iconTransform="translate3d(0, -.125rem, 0)"
+    >
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+Set `linkColor` to customize the link and underline color:
+
+<CodeExample>
+    <Link
+        href="#variables"
+        icon="arrow-right"
+        iconPosition="end"
+        linkColor="#198754"
+        hover
+    >
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+### Link utilities
+
+Use link utilities to adjust the underline color and offset:
+
+<CodeExample>
+    <Link
+        href="#link-utilities"
+        theme="success"
+        icon="arrow-right"
+        iconPosition="end"
+        underline={{ color: 'success', opacity: 30, offset: 3 }}
+        hover
+        hoverUnderline={{ opacity: 80 }}
+    >
+        {'Icon link'}
+    </Link>
+</CodeExample>
+
+## Link appearance
+
+Set `opacity` and `hoverOpacity` from 10 to 100 in steps of 10. Set `theme` for the
+link color. Reduced opacity can make links fail contrast requirements; do not rely on color
+alone to convey meaning.
+
+<CodeExample>
+    <Link href="#link-appearance" theme="primary" opacity={70} hoverOpacity={100}>
+        {'Opacity changes on hover'}
+    </Link>
+</CodeExample>
+
+Set `decoration` to `none`, `underline`, or `line-through`. The `underline` and
+`hoverUnderline` props control underline opacity, offset, and thickness; `underline` also
+supports a theme color.
+
+<CodeExample>
+    <Link href="#link-appearance" decoration="none">
+        {'No underline'}
+    </Link>
+    {' '}
+    <Link
+        href="#link-appearance"
+        underline={{ color: 'success', opacity: 30, offset: 2, thickness: 1 }}
+        hoverUnderline={{ opacity: 80, offset: 3, thickness: 2 }}
+    >
+        {'Underline changes on hover'}
+    </Link>
+</CodeExample>
+
+## Stretched link
+
+Set `stretched` to make the link cover its positioned containing block.
+
+<CodeExample>
+    <div className="position-relative p-3 bg-2">
+        <p>Click anywhere in this block.</p>
+        <Link href="#stretched-link" stretched>
+            {'Stretched link'}
+        </Link>
+    </div>
+</CodeExample>
+
+</DocumentLayout>
+
+[1]: https://icons.getbootstrap.com/

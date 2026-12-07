@@ -5,6 +5,7 @@ import { DocumentFrame } from '../component/Document/Frame';
 import styles from '../component/Document/Frame.module.css';
 import { ErrorHandler } from '../component/ErrorHandler';
 import nextConfig from '../next.config';
+import { site } from './site';
 
 export const metadata: Metadata = {
     title: 'Idea React · Advanced components for Bootstrap & React',
@@ -15,6 +16,7 @@ export default function RootLayout({ children }: Readonly<PropsWithChildren>) {
     return (
         <html lang="en" className={styles.document} suppressHydrationWarning>
             <head>
+                <link rel="icon" type="image/svg+xml" href={site.logo} />
                 <link
                     rel="stylesheet"
                     href="https://unpkg.com/github-markdown-css@5.9.0/github-markdown.css"

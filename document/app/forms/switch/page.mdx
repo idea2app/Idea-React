@@ -1,4 +1,4 @@
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { FormField, FormLabel, FormSwitch } from '../../../../source/Form';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
@@ -11,10 +11,10 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 ## Basic switch
 
-Switches work by layering an invisible checkbox over the custom switch indicator. This preserves interactivity while giving you a completely customizable layer underneath. `FormSwitch` supplies `role="switch"` on the checkbox. Pass native input attributes such as `id`, `name`, `disabled`, and `defaultChecked` directly to `FormSwitch`.
+Switches work by layering an invisible checkbox over the custom switch indicator. This preserves interactivity while giving you a completely customizable layer underneath. `FormSwitch` supplies `role="switch"` on the checkbox. Pass native input attributes such as `name`, `disabled`, and `defaultChecked` directly to `FormSwitch`; use `inputId` to associate an external label.
 
 <CodeExample>
-    <FormSwitch defaultValue="" id="switch" />
+    <FormSwitch defaultValue="" aria-label="Notifications" />
 </CodeExample>
 
 ## With form field
@@ -22,14 +22,14 @@ Switches work by layering an invisible checkbox over the custom switch indicator
 Wrap `FormSwitch` in a [`FormField`][1] layout wrapper and add your label. The grid layout places the switch and label side by side.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
-            <FormSwitch defaultValue="" id="switchMdLabel" />
+            <FormSwitch defaultValue="" inputId="switchMdLabel" />
             <FormLabel htmlFor="switchMdLabel" plain>
                 Default switch
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Theme colors
@@ -37,68 +37,68 @@ Wrap `FormSwitch` in a [`FormField`][1] layout wrapper and add your label. The g
 Modify the appearance of switches by adding the `theme` prop to the `.switch` element. This will set the checked background and border color to the theme color.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-2">
+    <Stack gap={2}>
         <FormField>
-            <FormSwitch defaultValue="" id="switchprimary" defaultChecked theme="primary" />
+            <FormSwitch defaultValue="" inputId="switchprimary" defaultChecked theme="primary" />
             <FormLabel htmlFor="switchprimary" plain>
                 Example primary switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchaccent" defaultChecked theme="accent" />
+            <FormSwitch defaultValue="" inputId="switchaccent" defaultChecked theme="accent" />
             <FormLabel htmlFor="switchaccent" plain>
                 Example accent switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchsecondary" defaultChecked theme="secondary" />
+            <FormSwitch defaultValue="" inputId="switchsecondary" defaultChecked theme="secondary" />
             <FormLabel htmlFor="switchsecondary" plain>
                 Example secondary switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchsuccess" defaultChecked theme="success" />
+            <FormSwitch defaultValue="" inputId="switchsuccess" defaultChecked theme="success" />
             <FormLabel htmlFor="switchsuccess" plain>
                 Example success switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchdanger" defaultChecked theme="danger" />
+            <FormSwitch defaultValue="" inputId="switchdanger" defaultChecked theme="danger" />
             <FormLabel htmlFor="switchdanger" plain>
                 Example danger switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchwarning" defaultChecked theme="warning" />
+            <FormSwitch defaultValue="" inputId="switchwarning" defaultChecked theme="warning" />
             <FormLabel htmlFor="switchwarning" plain>
                 Example warning switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchinfo" defaultChecked theme="info" />
+            <FormSwitch defaultValue="" inputId="switchinfo" defaultChecked theme="info" />
             <FormLabel htmlFor="switchinfo" plain>
                 Example info switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchdark" defaultChecked theme="dark" />
+            <FormSwitch defaultValue="" inputId="switchdark" defaultChecked theme="dark" />
             <FormLabel htmlFor="switchdark" plain>
                 Example dark switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchlight" defaultChecked theme="light" />
+            <FormSwitch defaultValue="" inputId="switchlight" defaultChecked theme="light" />
             <FormLabel htmlFor="switchlight" plain>
                 Example light switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchinverse" defaultChecked theme="inverse" />
+            <FormSwitch defaultValue="" inputId="switchinverse" defaultChecked theme="inverse" />
             <FormLabel htmlFor="switchinverse" plain>
                 Example inverse switch
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Disabled
@@ -108,13 +108,13 @@ Set the `disabled` prop on `FormSwitch`; its label is automatically styled in a 
 <CodeExample>
     <Stack gap={2}>
         <FormField>
-            <FormSwitch defaultValue="" id="switchDisabledLabel" disabled />
+            <FormSwitch defaultValue="" inputId="switchDisabledLabel" disabled />
             <FormLabel htmlFor="switchDisabledLabel" plain>
                 Disabled switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchCheckedDisabledLabel" disabled defaultChecked />
+            <FormSwitch defaultValue="" inputId="switchCheckedDisabledLabel" disabled defaultChecked />
             <FormLabel htmlFor="switchCheckedDisabledLabel" plain>
                 Disabled checked switch
             </FormLabel>
@@ -127,26 +127,26 @@ Set the `disabled` prop on `FormSwitch`; its label is automatically styled in a 
 Add a size modifier class to make your switch appear smaller or larger.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
-            <FormSwitch defaultValue="" id="switchSizeSm" size="sm" />
+            <FormSwitch defaultValue="" inputId="switchSizeSm" size="sm" />
             <FormLabel htmlFor="switchSizeSm" plain>
                 Small switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchSizeMd" />
+            <FormSwitch defaultValue="" inputId="switchSizeMd" />
             <FormLabel htmlFor="switchSizeMd" plain>
                 Default switch
             </FormLabel>
         </FormField>
         <FormField>
-            <FormSwitch defaultValue="" id="switchSizeLg" size="lg" />
+            <FormSwitch defaultValue="" inputId="switchSizeLg" size="lg" />
             <FormLabel htmlFor="switchSizeLg" plain>
                 Large switch
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## Custom width
@@ -154,11 +154,11 @@ Add a size modifier class to make your switch appear smaller or larger.
 Customize your switch for any width and indicator size you need by overriding the CSS variables. For example, for a more modern look, you could widen the switch and indicator.
 
 <CodeExample>
-    <div className="d-flex flex-column gap-3">
+    <Stack gap={3}>
         <FormField>
             <FormSwitch
                 defaultValue=""
-                id="switchCustomWidth"
+                inputId="switchCustomWidth"
                 width="2.75rem"
                 indicatorWidth="1.5rem"
             />
@@ -166,7 +166,7 @@ Customize your switch for any width and indicator size you need by overriding th
                 Custom width switch
             </FormLabel>
         </FormField>
-    </div>
+    </Stack>
 </CodeExample>
 
 ## CSS

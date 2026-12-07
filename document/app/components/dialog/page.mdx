@@ -405,6 +405,14 @@ Responsive fullscreen variants are also available. These make the dialog fullscr
     </div>
 </CodeExample>
 
+## Accessibility
+
+- Give every dialog an accessible name: use `aria-labelledby` with its visible title, or
+  `aria-label` when there is no visible title.
+- Keep a visible close button. For destructive actions, put `autoFocus` on the safer choice,
+  such as Cancel.
+- For long content, consider focusing a heading with `tabIndex={-1}` and `autoFocus`.
+
 ## CSS
 
 ### Variables

@@ -1,0 +1,82 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+
+<DocumentLayout active="browsers-devices" upstreamPath="getting-started/browsers-devices/">
+
+# Browsers and devices
+
+See [Bootstrap's browser policy][1] for CSS support. Also check the requirements of React,
+MobX, and any optional widgets used by your application.
+
+## JavaScript and browser APIs
+
+The published Idea React bundle targets ES2015 syntax. Components additionally use these
+runtime features; minimum versions below refer to desktop browsers:
+
+| Feature                        | Used by                               | Chrome / Edge | Firefox | Safari |
+| ------------------------------ | ------------------------------------- | ------------- | ------- | ------ |
+| [`Array.prototype.at()`][2]    | Carousel, menus, tabs, scrollspy      | 92            | 90      | 15.4   |
+| [`Promise.withResolvers()`][3] | Toast model                           | 119           | 121     | 17.4   |
+| [`ResizeObserver`][4]          | Carousel, menus, overlays, navigation | 64 / 79       | 69      | 13.1   |
+| [`IntersectionObserver`][5]    | Scrollspy, animations                 | 58 / 16       | 55      | 12.1   |
+
+These are feature-level versions, **not** a tested minimum for the whole library. Other APIs,
+dependencies, and Bootstrap CSS may require newer browsers.
+
+## Extending compatibility
+
+- Configure your bundler to transform application and dependency syntax for your target browsers.
+  The [Parcel][6], [Vite][7], and [Webpack][8] guides show compiler setup. Transpilation does not
+  provide missing runtime APIs.
+- To support older browsers with JavaScript polyfills, install [core-js][9] and import the needed
+  features before rendering the application:
+
+    ```sh
+    npm install core-js
+    ```
+
+    ```ts
+    import 'core-js/actual/array/at';
+    import 'core-js/actual/promise/with-resolvers';
+    ```
+
+- For browsers without `ResizeObserver`, load a compatible polyfill such as
+  [@juggle/resize-observer][10] in the browser entry point before mounting components that use it:
+
+    ```sh
+    npm install @juggle/resize-observer
+    ```
+
+    ```js
+    import { ResizeObserver as ResizeObserverPolyfill } from '@juggle/resize-observer';
+
+    window.ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
+    ```
+
+- Alternatively, [Web polyfill][11] provides CDN scripts for selected features and loads a polyfill
+  when the browser needs it. For example, put this classic script in the HTML `<head>` before
+  the application entry:
+
+    ```html
+    <script src="https://polyfill.web-cell.dev/feature/ResizeObserver.js"></script>
+    ```
+
+  Do not add `async` or `defer`: this script uses `document.write()` to load the polyfill.
+  Check the service's feature directory for the APIs your application needs.
+
+- Polyfills do not add support for Bootstrap's CSS features or every dependency. Test the actual
+  components and browser versions you support; the library does not guarantee a lower browser
+  floor solely from these polyfills.
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/
+[2]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at
+[3]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/withResolvers
+[4]: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
+[5]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
+[6]: ../../guides/parcel/
+[7]: ../../guides/vite/
+[8]: ../../guides/webpack/
+[9]: https://core-js.io/docs/
+[10]: https://github.com/juggle/resize-observer
+[11]: https://polyfill.web-cell.dev/

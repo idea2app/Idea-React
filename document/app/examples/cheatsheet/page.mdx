@@ -36,7 +36,7 @@ import { PageItem, PageLink, Pagination } from '../../../../source/Base/Paginati
 import { Progress, ProgressStack } from '../../../../source/Base/Progress';
 import { ScrollSpy } from '../../../../source/Base/ScrollSpy';
 import { Spinner } from '../../../../source/Base/Spinner';
-import { Stack } from '../../../../source/Base/Stack';
+import { Stack } from '../../../../source/Helper/Stack';
 import { Tab, Tabs } from '../../../../source/Base/Tab';
 import { ToastBody, ToastHeader, ToastItem } from '../../../../source/Base/Toast';
 import { Figure, FigureCaption } from '../../../../source/Content/Figure';
@@ -63,6 +63,7 @@ import { Col, Container, Row } from '../../../../source/Layout/Grid';
 
 import { BaseLayout } from '../../../component/Document/BaseLayout';
 import { Placeholder as ExamplePlaceholder } from '../../../component/Examples/Placeholder';
+import { site } from '../../site';
 import { CheatsheetSection } from './CheatsheetSection';
 import './style.less';
 
@@ -211,9 +212,9 @@ export const navigationGroups = [
                 <img
                     className="me-3"
                     width="38"
-                    height="30"
-                    src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo-white.svg"
-                    alt="Bootstrap"
+                    height="38"
+                    src={site.logo}
+                    alt="Idea React"
                 />
                 Cheatsheet
             </h1>
@@ -1287,10 +1288,10 @@ export const navigationGroups = [
                             <Container fluid>
                                 <NavbarBrand href="#">
                                     <img
-                                        src="https://getbootstrap.com/docs/6.0/assets/brand/bootstrap-logo-white.svg"
+                                        src={site.logo}
                                         width="38"
-                                        height="30"
-                                        alt="Bootstrap"
+                                        height="38"
+                                        alt="Idea React"
                                         loading="lazy"
                                     />
                                 </NavbarBrand>

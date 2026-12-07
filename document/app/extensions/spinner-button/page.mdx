@@ -7,8 +7,8 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 # Spinner button
 
-[`SpinnerButton`][1] extends [Button](../../components/button/) with a `loading` state that shows an inline
-[Spinner](../../components/spinner/) and disables the button while work is in progress.
+[`SpinnerButton`][1] extends [Button][2] with a `loading` state that shows an inline
+[Spinner][3] and disables the button while work is in progress.
 
 ## Example
 
@@ -29,9 +29,11 @@ import { DocumentLayout } from '../../../component/Document/Layout';
     </SpinnerButton>
 </CodeCard>
 
-All [Button](../../components/button/) props pass through, and `animation` selects the spinner animation. When the
+All [Button][2] props pass through, and `animation` selects the spinner animation. When the
 button has no children while loading, a visually hidden "Loading..." label keeps it accessible.
 
 </DocumentLayout>
 
 [1]: https://github.com/idea2app/Idea-React/blob/main/source/Extension/SpinnerButton.tsx
+[2]: ../../components/button/
+[3]: ../../components/spinner/

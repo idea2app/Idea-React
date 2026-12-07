@@ -28,7 +28,7 @@ font or widget stylesheet, and Idea React's own styles once in your document's s
     href="https://unpkg.com/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css"
 />
 <link rel="stylesheet" href="https://unpkg.com/bootstrap-icons@1.13.2/font/bootstrap-icons.css" />
-<link rel="stylesheet" href="https://unpkg.com/idea-react@next/dist/index.css" />
+<link rel="stylesheet" href="https://unpkg.com/idea-react@next/dist/style.css" />
 ```
 
 Only add optional third-party styles when your application uses the corresponding component.
@@ -43,7 +43,7 @@ CSS rules:
 
 ```css
 :root {
-    --bs-border-radius: 0.75rem;
+    --bs-radius-5: 0.75rem;
 }
 ```
 
@@ -55,7 +55,7 @@ import { FC } from 'react';
 import { Button, Stack } from 'idea-react';
 
 export const Actions: FC = () => (
-    <Stack className="gap-2" direction="horizontal">
+    <Stack direction="horizontal" gap={2}>
         <Button variant="solid" theme="primary">
             Save
         </Button>
@@ -440,11 +440,11 @@ extensions outside library internals so they can evolve without depending on unp
 
 [1]: ../install/
 [2]: ../../layout/grid/
-[3]: https://getbootstrap.com/docs/6.0/getting-started/browsers-devices/
+[3]: ../browsers-devices/
 [4]: https://getbootstrap.com/docs/6.0/utilities/
 [5]: ../../extensions/icon/
-[6]: ../vite/
+[6]: ../../guides/vite/
 [7]: https://github.com/idea2app/MobX-React-helper
 [8]: ../../components/carousel/
 [9]: https://github.com/idea2app/Idea-React/discussions
-[10]: ../ecosystem/
+[10]: ../../guides/ecosystem/

@@ -1,0 +1,102 @@
+import { Table } from '../../../../source/Content/Tables';
+import { Container } from '../../../../source/Layout/Grid';
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { CodeExample } from '../../../component/Document/Example';
+
+<DocumentLayout active="containers" upstreamPath="layout/containers/">
+
+# Containers
+
+Containers contain, pad, and align content within the available viewport.
+
+## How they work
+
+Use a container with the default grid. Containers can be nested, but most layouts do not need it.
+
+- `Container` has a responsive maximum width.
+- Set `fluid` to a breakpoint for full width below that breakpoint and a maximum width above it.
+- Set `fluid` without a value for full width at every breakpoint.
+
+The maximum widths for each variant are:
+
+export const widths = [
+    ['Default', '100%', '540px', '720px', '960px', '1200px', '1440px'],
+    ['sm', '100%', '540px', '720px', '960px', '1200px', '1440px'],
+    ['md', '100%', '100%', '720px', '960px', '1200px', '1440px'],
+    ['lg', '100%', '100%', '100%', '960px', '1200px', '1440px'],
+    ['xl', '100%', '100%', '100%', '100%', '1200px', '1440px'],
+    ['2xl', '100%', '100%', '100%', '100%', '100%', '1440px'],
+    ['Fluid', '100%', '100%', '100%', '100%', '100%', '100%']
+];
+
+<Table responsive>
+    <thead>
+        <tr>
+            {[
+                'Container',
+                'xs <576px',
+                'sm ≥576px',
+                'md ≥768px',
+                'lg ≥1024px',
+                'xl ≥1280px',
+                '2xl ≥1536px'
+            ].map(label => (
+                <th key={label} scope="col">
+                    {label}
+                </th>
+            ))}
+        </tr>
+    </thead>
+    <tbody>
+        {widths.map(([label, ...sizes]) => (
+            <tr key={label}>
+                <th scope="row">{label}</th>
+                {sizes.map((size, index) => (
+                    <td key={index}>{size}</td>
+                ))}
+            </tr>
+        ))}
+    </tbody>
+</Table>
+
+## Default container
+
+The default container changes its maximum width at each breakpoint.
+
+<CodeExample>
+    <Container className="bg-2 p-3">Responsive container</Container>
+</CodeExample>
+
+## Responsive containers
+
+Pass a breakpoint to `fluid` to stay full width until that breakpoint.
+
+<CodeExample>
+    <Container fluid="sm" className="bg-2 p-3">
+        Full width until small
+    </Container>
+    <Container fluid="md" className="bg-2 p-3">
+        Full width until medium
+    </Container>
+    <Container fluid="lg" className="bg-2 p-3">
+        Full width until large
+    </Container>
+    <Container fluid="xl" className="bg-2 p-3">
+        Full width until extra large
+    </Container>
+    <Container fluid="2xl" className="bg-2 p-3">
+        Full width until extra extra large
+    </Container>
+</CodeExample>
+
+## Fluid containers
+
+Set `fluid` to span the available width at every breakpoint.
+
+<CodeExample>
+    <Container fluid className="bg-2 p-3">
+        Full width container
+    </Container>
+</CodeExample>
+
+</DocumentLayout>

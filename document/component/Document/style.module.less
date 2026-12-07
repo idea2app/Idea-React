@@ -33,6 +33,22 @@
         font-weight: 600;
     }
 }
+.heading {
+    &:hover .anchor,
+    &:focus-within .anchor {
+        opacity: 1;
+    }
+}
+.anchor {
+    opacity: 0;
+    margin-inline-start: 0.35em;
+    font-weight: normal;
+    text-decoration: none;
+
+    &::after {
+        content: '#';
+    }
+}
 .customPopover {
     --bs-popover-bg: var(--bs-primary-bg);
     --bs-popover-border-color: var(--bs-primary-bg);

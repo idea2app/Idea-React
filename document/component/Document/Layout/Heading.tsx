@@ -1,33 +1,26 @@
 import classNames from 'classnames';
-import { ComponentProps, FC } from 'react';
+import { cloneElement, ComponentProps, FC, ReactElement } from 'react';
 
-import { Stack } from '../../../../source/Base/Stack';
 import { Chip, ChipIcon } from '../../../../source/Form/Chip';
+import { Stack } from '../../../../source/Helper/Stack';
 import { site } from '../../../app/site';
 
 const upstreamTitle = 'Bootstrap documentation';
 
-export type DocumentHeadingProps = ComponentProps<'h1'> & {
+export interface DocumentHeadingProps {
+    heading: ReactElement<ComponentProps<'h1'>>;
     upstreamPath?: string;
     editPath: string;
-};
+}
 
-export const DocumentHeading: FC<DocumentHeadingProps> = ({
-    upstreamPath,
-    editPath,
-    className,
-    children,
-    ...props
-}) => (
+export const DocumentHeading: FC<DocumentHeadingProps> = ({ upstreamPath, editPath, heading }) => (
     <Stack
         as="hgroup"
         direction="horizontal"
         gap={3}
         className="flex-wrap align-items-center justify-content-between w-100 mb-4"
     >
-        <h1 {...props} className={classNames('mb-0', className)}>
-            {children}
-        </h1>
+        {cloneElement(heading, { className: classNames('mb-0', heading.props.className) })}
 
         <Stack
             className="flex-wrap align-items-center justify-content-end ms-auto"
