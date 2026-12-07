@@ -1,7 +1,8 @@
-import { Children, ComponentProps, FC, isValidElement, PropsWithChildren } from 'react';
+import { Children, FC, PropsWithChildren } from 'react';
 
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
 import { BaseLayout } from '../BaseLayout';
+import { isDocumentTitle } from '../Heading';
 import { Navigation } from '../Navigation';
 import { documentGroups, Sidebar } from '../Sidebar';
 import { Toc } from '../Toc';
@@ -14,7 +15,7 @@ export interface DocumentLayoutProps extends PropsWithChildren {
 
 export const DocumentLayout: FC<DocumentLayoutProps> = ({ active, upstreamPath, children }) => {
     const content = Children.toArray(children);
-    const headingIndex = content.findIndex(child => isValidElement(child) && child.type === 'h1');
+    const headingIndex = content.findIndex(isDocumentTitle);
     const heading = content[headingIndex];
     const [groupSlug, itemSlug] = active.includes('/') ? active.split('/', 2) : [undefined, active];
     const itemGroup = documentGroups.find(
@@ -35,9 +36,9 @@ export const DocumentLayout: FC<DocumentLayoutProps> = ({ active, upstreamPath, 
                     <Col xs={12} lg={10}>
                         <Row className="g-5">
                             <Col as="main" id="content" xs={12} lg={10}>
-                                {isValidElement<ComponentProps<'h1'>>(heading) && (
+                                {isDocumentTitle(heading) && (
                                     <DocumentHeading
-                                        {...heading.props}
+                                        heading={heading}
                                         upstreamPath={upstreamPath}
                                         editPath={`document/app/${path}page.mdx`}
                                     />

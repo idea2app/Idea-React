@@ -1,10 +1,91 @@
+import { AnimationDemo } from './AnimationDemo';
 import { FadeDemo } from './FadeDemo';
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Spinner } from '../../../../source/Base/Spinner';
+import { FormControl } from '../../../../source/Form/Control';
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
 <DocumentLayout active="motion" upstreamPath="utilities/motion/">
 
 # Motion
+
+Disable or apply CSS transitions and animations on individual elements with motion utilities.
+
+## Transition
+
+Use `transition-none` to remove transitions from an individual element. Hover or focus the buttons
+to compare their color changes:
+
+<CodeExample>
+    <div className="d-flex flex-wrap gap-3">
+        <Button variant="solid" theme="primary">
+            Default
+        </Button>
+        <Button className="transition-none" variant="solid" theme="primary">
+            No hover transition
+        </Button>
+    </div>
+</CodeExample>
+
+## Animation
+
+### Disable an animation
+
+Use `animation-none` to stop an element's animation:
+
+<CodeExample>
+    <div className="d-flex align-items-center gap-3">
+        <Spinner role="status" aria-label="Loading" />
+        <Spinner className="animation-none" role="status" aria-label="Loading without animation" />
+    </div>
+</CodeExample>
+
+### Shake
+
+Use `animation-shake` to draw attention to invalid form input.
+
+<CodeExample
+    code={`<FormControl className="animation-shake" validation="invalid" defaultValue="Not quite right" aria-label="Invalid input example" />`}
+    source="document/app/utilities/motion/AnimationDemo.tsx"
+>
+    <AnimationDemo id="motion-shake" label="shake">
+        <FormControl
+            className="animation-shake"
+            validation="invalid"
+            defaultValue="Not quite right"
+            aria-label="Invalid input example"
+        />
+    </AnimationDemo>
+</CodeExample>
+
+### Pop
+
+Use `animation-pop` to draw attention to newly displayed content.
+
+<CodeExample
+    code={`<Badge className="animation-pop" theme="primary">New</Badge>`}
+    source="document/app/utilities/motion/AnimationDemo.tsx"
+>
+    <AnimationDemo id="motion-pop" label="pop">
+        <Badge className="animation-pop" theme="primary">
+            New
+        </Badge>
+    </AnimationDemo>
+</CodeExample>
+
+## Reduced motion
+
+`transition-none` and `animation-none` always apply. Bootstrap disables shake and pop when the user
+prefers reduced motion.
+
+## CSS
+
+Components expose duration and timing CSS variables for their transitions. See
+[Transitions][1] for component-specific customization.
+
+### Fade wrapper
 
 `Fade` applies Bootstrap's opacity transition to its child without adding a DOM element. Set
 `in` to show the child. When `in` is false or omitted, the child remains mounted but is transparent
@@ -17,7 +98,7 @@ and still occupies its layout space.
 `Fade` only applies CSS classes; it does not mount or unmount its child or manage enter/exit
 callbacks. Use it when the visibility state is already owned by your component or model.
 
-## Customizing
+### Customizing
 
 Override the fade duration and easing with the Bootstrap CSS tokens:
 
@@ -32,8 +113,9 @@ Override the fade duration and easing with the Bootstrap CSS tokens:
     <FadeDemo custom />
 </CodeExample>
 
-For standalone motion utilities, see [Bootstrap's documentation][1].
+For standalone motion utilities, see [Bootstrap's documentation][2].
 
 </DocumentLayout>
 
-[1]: https://getbootstrap.com/docs/6.0/utilities/motion/
+[1]: /customize/transitions/
+[2]: https://getbootstrap.com/docs/6.0/utilities/motion/
