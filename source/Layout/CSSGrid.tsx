@@ -34,25 +34,25 @@ const fillClasses = (value?: GridFill) =>
 export interface GridProps extends ComponentPropsWithRef<'div'> {
     columns?: number;
     rows?: number;
-    gap?: CSSProperties['gap'];
     cols?: GridResponsive<GridCols>;
     flow?: GridResponsive<GridFlow>;
     placeItems?: GridResponsive<GridPlace>;
+    gap?: CSSProperties['gap'];
     fill?: GridFill;
 }
 
 export const Grid = polymorphic<GridProps>(
     ({
         as: Root = 'div',
+        className,
         columns,
+        style,
         rows,
-        gap,
         cols,
         flow,
         placeItems,
+        gap,
         fill,
-        style,
-        className,
         ...props
     }) => (
         <Root

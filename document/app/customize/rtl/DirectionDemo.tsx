@@ -4,6 +4,7 @@ import { action, observable } from 'mobx';
 import { observer } from 'mobx-react';
 import { ChangeEvent, Component } from 'react';
 
+import { FormField, FormLabel } from '../../../../source/Form/Primitives';
 import { FormSwitch } from '../../../../source/Form/Switch';
 
 @observer
@@ -43,9 +44,16 @@ export class DirectionDemo extends Component {
 
     render() {
         return (
-            <FormSwitch checked={this.rtl} onChange={this.handleChange}>
-                Enable RTL mode
-            </FormSwitch>
+            <FormField>
+                <FormSwitch
+                    inputId="rtl-direction"
+                    checked={this.rtl}
+                    onChange={this.handleChange}
+                />
+                <FormLabel htmlFor="rtl-direction" plain>
+                    Enable RTL mode
+                </FormLabel>
+            </FormField>
         );
     }
 }

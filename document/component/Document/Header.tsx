@@ -42,7 +42,7 @@ export const DocumentHeader: FC<DocumentHeaderProps> = ({
                     href={homeHref}
                     aria-label={`${brand} home`}
                 >
-                    <Image src={site.logo} width="32" height="32" alt="" />
+                    <Image width="32" height="32" src={site.logo} alt="" />
                 </a>
                 <div className="navbar-nav d-none lg:d-flex flex-row align-items-center gap-5">
                     {links.map(({ href, label }) => (

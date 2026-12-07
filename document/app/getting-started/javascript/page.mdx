@@ -2,7 +2,7 @@ import { DocumentLayout } from '../../../component/Document/Layout';
 
 <DocumentLayout active="javascript" upstreamPath="getting-started/javascript/">
 
-# JavaScript and React
+# JavaScript
 
 Idea React supplies React components for Bootstrap's interactive patterns. Use their Props and
 callbacks to integrate them into a React application.
@@ -37,11 +37,12 @@ completion callbacks run after the operation finishes. Event names and extra dat
 component, so consult its API.
 
 ```tsx
+import { FC } from 'react';
 import { ToastItem } from 'idea-react';
 
 const preventHide = (event: Event) => event.preventDefault();
 
-export const Notice = ({ show }: { show: boolean }) => (
+export const Notice: FC<{ show: boolean }> = ({ show }) => (
     <ToastItem show={show} onHide={preventHide}>
         This toast cannot be hidden by this change.
     </ToastItem>

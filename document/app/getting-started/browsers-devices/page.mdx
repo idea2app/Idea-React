@@ -25,9 +25,9 @@ dependencies, and Bootstrap CSS may require newer browsers.
 ## Extending compatibility
 
 - Configure your bundler to transform application and dependency syntax for your target browsers.
-  The [Vite][6] and [Webpack][7] guides show compiler setup. Transpilation does not provide missing
-  runtime APIs.
-- To support older browsers with JavaScript polyfills, install [core-js][8] and import the needed
+  The [Parcel][6], [Vite][7], and [Webpack][8] guides show compiler setup. Transpilation does not
+  provide missing runtime APIs.
+- To support older browsers with JavaScript polyfills, install [core-js][9] and import the needed
   features before rendering the application:
 
     ```sh
@@ -40,7 +40,7 @@ dependencies, and Bootstrap CSS may require newer browsers.
     ```
 
 - For browsers without `ResizeObserver`, load a compatible polyfill such as
-  [@juggle/resize-observer][9] in the browser entry point before mounting components that use it:
+  [@juggle/resize-observer][10] in the browser entry point before mounting components that use it:
 
     ```sh
     npm install @juggle/resize-observer
@@ -51,6 +51,17 @@ dependencies, and Bootstrap CSS may require newer browsers.
 
     window.ResizeObserver = window.ResizeObserver || ResizeObserverPolyfill;
     ```
+
+- Alternatively, [Web polyfill][11] provides CDN scripts for selected features and loads a polyfill
+  when the browser needs it. For example, put this classic script in the HTML `<head>` before
+  the application entry:
+
+    ```html
+    <script src="https://polyfill.web-cell.dev/feature/ResizeObserver.js"></script>
+    ```
+
+  Do not add `async` or `defer`: this script uses `document.write()` to load the polyfill.
+  Check the service's feature directory for the APIs your application needs.
 
 - Polyfills do not add support for Bootstrap's CSS features or every dependency. Test the actual
   components and browser versions you support; the library does not guarantee a lower browser
@@ -63,7 +74,9 @@ dependencies, and Bootstrap CSS may require newer browsers.
 [3]: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/withResolvers
 [4]: https://developer.mozilla.org/en-US/docs/Web/API/ResizeObserver
 [5]: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
-[6]: ../../guides/vite/
-[7]: ../../guides/webpack/
-[8]: https://core-js.io/docs/
-[9]: https://github.com/juggle/resize-observer
+[6]: ../../guides/parcel/
+[7]: ../../guides/vite/
+[8]: ../../guides/webpack/
+[9]: https://core-js.io/docs/
+[10]: https://github.com/juggle/resize-observer
+[11]: https://polyfill.web-cell.dev/

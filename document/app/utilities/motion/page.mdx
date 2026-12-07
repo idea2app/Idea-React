@@ -1,20 +1,18 @@
-import { Fade } from '../../../../source/Base/Fade';
+import { FadeDemo } from './FadeDemo';
+import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
-import * as style from './style.module.less';
 
 <DocumentLayout active="motion" upstreamPath="utilities/motion/">
 
-# Fade
+# Motion
 
 `Fade` applies Bootstrap's opacity transition to its child without adding a DOM element. Set
 `in` to show the child. When `in` is false or omitted, the child remains mounted but is transparent
 and still occupies its layout space.
 
-<Fade in>
-    <div className="p-3 border rounded">
-        This content fades in using Bootstrap's CSS transition.
-    </div>
-</Fade>
+<CodeExample source="document/app/utilities/motion/FadeDemo.tsx">
+    <FadeDemo />
+</CodeExample>
 
 `Fade` only applies CSS classes; it does not mount or unmount its child or manage enter/exit
 callbacks. Use it when the visibility state is already owned by your component or model.
@@ -25,14 +23,14 @@ Override the fade duration and easing with the Bootstrap CSS tokens:
 
 ```css
 .custom-fade.fade {
-    --bs-transition-fade-duration: 300ms;
+    --bs-transition-fade-duration: 800ms;
     --bs-transition-fade-timing: ease-in-out;
 }
 ```
 
-<Fade in className={style.customFade}>
-    <div className="p-3 border rounded">A slower fade transition.</div>
-</Fade>
+<CodeExample source="document/app/utilities/motion/FadeDemo.tsx">
+    <FadeDemo custom />
+</CodeExample>
 
 For standalone motion utilities, see [Bootstrap's documentation][1].
 

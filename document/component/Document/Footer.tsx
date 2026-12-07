@@ -24,7 +24,7 @@ export const DocumentFooter: FC<DocumentFooterProps> = ({
                     href={homeHref}
                     className="d-inline-flex align-items-center gap-3 mb-4 fg-body text-lg text-decoration-none"
                 >
-                    <Image src={site.logo} width="32" height="32" alt="" />
+                    <Image width="32" height="32" src={site.logo} alt="" />
                     <span>{brand}</span>
                 </a>
                 <div className="text-sm">{children}</div>

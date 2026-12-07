@@ -51,25 +51,24 @@ it('combines link utilities and preserves styles', () => {
     const markup = renderToStaticMarkup(
         <Link
             href="/docs"
-            stretched
             theme="success"
+            style={{ color: 'red' }}
             opacity={30}
-            hoverOpacity={80}
+            linkColor="#198754"
             decoration="none"
             underline={{ color: 'success', opacity: 30, offset: 2, thickness: 1 }}
-            hoverUnderline={{ opacity: 80, offset: 3, thickness: 2 }}
-            linkColor="#198754"
+            stretched
             iconGap="1rem"
             iconSize="2em"
+            iconUnderlineOffset=".5em"
             iconTransition="transform 1s"
             iconTransform="translateX(1em)"
-            iconUnderlineOffset=".5em"
-            style={{ color: 'red' }}
+            hoverOpacity={80}
+            hoverUnderline={{ opacity: 80, offset: 3, thickness: 2 }}
         >
             Docs
         </Link>
     );
-
     assert.match(markup, /stretched-link theme-success link-30 hover:link-80 text-decoration-none/);
     assert.match(
         markup,
@@ -95,7 +94,6 @@ it('forwards refs for plain links', () => {
             Docs
         </Link>
     );
-
     assert.equal(ref.current, getByRole('link'));
     assert.equal(ref.current?.className, '');
 });

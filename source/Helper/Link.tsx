@@ -14,22 +14,22 @@ export interface LinkUnderline {
 }
 
 export interface LinkProps extends ComponentPropsWithRef<'a'> {
-    icon?: string;
-    iconPosition?: 'start' | 'end';
-    hover?: boolean;
-    stretched?: boolean;
     theme?: Exclude<ComponentTheme, 'dark' | 'light'>;
     opacity?: LinkOpacity;
-    hoverOpacity?: LinkOpacity;
+    linkColor?: CSSProperties['color'];
     decoration?: 'none' | 'underline' | 'line-through';
     underline?: LinkUnderline;
-    hoverUnderline?: Omit<LinkUnderline, 'color'>;
-    linkColor?: CSSProperties['color'];
+    stretched?: boolean;
+    icon?: string;
+    iconPosition?: 'start' | 'end';
     iconGap?: CSSProperties['gap'];
     iconSize?: CSSProperties['width'];
+    iconUnderlineOffset?: CSSProperties['textUnderlineOffset'];
     iconTransition?: CSSProperties['transition'];
     iconTransform?: CSSProperties['transform'];
-    iconUnderlineOffset?: CSSProperties['textUnderlineOffset'];
+    hover?: boolean;
+    hoverOpacity?: LinkOpacity;
+    hoverUnderline?: Omit<LinkUnderline, 'color'>;
 }
 
 const underlineClasses = (value?: LinkUnderline, prefix = '') =>
@@ -39,30 +39,29 @@ const underlineClasses = (value?: LinkUnderline, prefix = '') =>
         value.offset !== undefined && `${prefix}underline-offset-${value.offset}`,
         value.thickness !== undefined && `${prefix}underline-thickness-${value.thickness}`
     ];
-
 const length = (value: string | number) => (typeof value === 'number' ? `${value}px` : value);
 
 export const Link = polymorphic<LinkProps>(
     ({
         as: Root = 'a',
-        icon,
-        iconPosition = 'start',
-        hover,
-        stretched,
-        theme,
-        opacity,
-        hoverOpacity,
-        decoration,
-        underline,
-        hoverUnderline,
-        linkColor,
-        iconGap,
-        iconSize,
-        iconTransition,
-        iconTransform,
-        iconUnderlineOffset,
         className,
         style,
+        theme,
+        opacity,
+        linkColor,
+        decoration,
+        underline,
+        stretched,
+        icon,
+        iconPosition = 'start',
+        iconGap,
+        iconSize,
+        iconUnderlineOffset,
+        iconTransition,
+        iconTransform,
+        hover,
+        hoverOpacity,
+        hoverUnderline,
         children,
         ...props
     }) => (

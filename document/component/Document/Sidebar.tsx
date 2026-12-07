@@ -99,14 +99,18 @@ const gettingStarted: NavLink[] = [
         href: 'https://getbootstrap.com/docs/6.0/getting-started/accessibility/'
     },
     { label: 'Browsers and devices', slug: 'browsers-devices' },
-    { label: 'JavaScript and React', slug: 'javascript' }
+    { label: 'JavaScript', slug: 'javascript' }
 ];
 const customize: NavLink[] = [
     { label: 'Color modes', slug: 'color-modes' },
-    { label: 'Component customization', slug: 'components' },
-    { label: 'Optimize', slug: 'optimize' },
+    { label: 'Components', slug: 'components' },
+    {
+        label: 'Optimize',
+        slug: 'optimize',
+        href: 'https://getbootstrap.com/docs/6.0/customize/optimize/'
+    },
     { label: 'RTL', slug: 'rtl' },
-    { label: 'Theme customization', slug: 'theme' },
+    { label: 'Theme', slug: 'theme' },
     { label: 'Transitions', slug: 'transitions' }
 ];
 const guides: NavLink[] = [
@@ -190,7 +194,7 @@ export const documentGroups: NavGroup[] = [
         slug: 'utilities',
         items: [
             { label: 'Aspect ratio', slug: 'aspect-ratio' },
-            { label: 'Fade', slug: 'motion' }
+            { label: 'Motion', slug: 'motion' }
         ]
     },
     {
@@ -244,7 +248,7 @@ function renderItem(
     return (
         <NavItem key={label}>
             <NavLink
-                className={classNames('border-0', style.sidebarLink, { active: current })}
+                className={classNames('border-0 text-wrap', style.sidebarLink, { active: current })}
                 href={href ?? `${basePath}/${itemHref}${slug ? `${slug}/` : ''}`}
                 aria-current={current ? 'page' : undefined}
             >
