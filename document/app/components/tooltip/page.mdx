@@ -8,8 +8,8 @@ import { CodeExample } from '../../../component/Document/Example';
 
 # Tooltips
 
-`Tooltip` renders Bootstrap tooltip markup. Use Idea React’s [`OverlayBox`][1] when you need
-hover- and focus-triggered behavior.
+`Tooltip` renders Bootstrap tooltip markup. Use Idea React’s [`OverlayBox`][1] for hover and focus
+triggers, positioning, and dismissal.
 
 ## Overview
 
@@ -21,13 +21,15 @@ hover- and focus-triggered behavior.
 
 Things to know when using tooltips with [`OverlayBox`][1]:
 
-- Provide a non-empty `title` so the tooltip has a meaningful accessible description.
-- Specify `container="body"` to avoid rendering problems in more complex components (like our input groups, button groups, etc).
+- Provide meaningful, non-empty tooltip content.
+- Specify `container="body"` to avoid rendering problems in more complex components, such as input
+  groups and button groups.
 - Triggering tooltips on hidden elements will not work.
-- Tooltips for `disabled` elements must be triggered on a wrapper element.
-- When triggered from links whose text spans multiple lines, tooltips will be centered. Use `white-space: nowrap` in the link's styles to avoid this behavior.
-- Unmount [`OverlayBox`][1] together with its trigger so the tooltip and positioning listeners are cleaned up.
-- Tooltips can be triggered thanks to an element inside a shadow DOM.
+- Trigger tooltips for disabled elements from a wrapper.
+- When triggered from links whose text spans multiple lines, tooltips are centered. Use
+  `white-space: nowrap` on the link to avoid this behavior.
+- Unmounting [`OverlayBox`][1] with its trigger also cleans up positioning listeners.
+- Tooltips can be triggered from an element inside a shadow DOM.
 
 Got all that? Great, let’s see how they work with some examples.
 
@@ -86,8 +88,9 @@ Directions are mirrored when using Bootstrap in RTL.
 
 ### Responsive placement
 
-`Tooltip` accepts one `placement` at a time. For breakpoint-aware placement, use
-[`OverlayBox`][1] as described in the [OverlayBox guide][1].
+`Tooltip` accepts one `placement` at a time. [`OverlayBox`][1] supports responsive placement with
+breakpoint prefixes such as `responsivePlacement={{ md: 'right', lg: 'bottom' }}`. See the
+[OverlayBox guide][1] for a working example.
 
 ### Custom HTML
 
@@ -143,14 +146,18 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 
 ## Usage
 
-`Tooltip` renders markup only and does not manage triggers or lifecycle events. Use
-[`OverlayBox`][1] when you need trigger behavior and lifecycle callbacks.
+`Tooltip` renders markup only and does not initialize a Bootstrap JavaScript plugin. Use
+[`OverlayBox`][1] when you need trigger behavior, positioning, and lifecycle callbacks.
+
+The static component has no Floating UI boundary option. [`OverlayBox`][1] adjusts placement within
+the viewport; configure its `padding`, `offset`, `flip`, and `container` props as needed.
 
 ### Delegated tooltips
 
-To render multiple tooltip panels, render a `Tooltip` for each item. For tooltip behavior on
-many triggers—including elements added to the DOM later—render an [`OverlayBox`][1] for each
-trigger; no selector-based plugin initialization is needed.
+Bootstrap's selector-based plugin delegation is not needed in React. To add tooltip behavior to
+multiple or dynamically rendered triggers, render an [`OverlayBox`][1] for each item. See the
+[OverlayBox guide][1] for interactive examples. The native component can also render repeated
+tooltip panels:
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
@@ -162,10 +169,26 @@ trigger; no selector-based plugin initialization is needed.
     </div>
 </CodeExample>
 
+### Via data attributes
+
+The static `Tooltip` component does not read Bootstrap `data-bs-*` attributes. Use its React props
+or [`OverlayBox`][1] for trigger behavior:
+
+| Bootstrap attribute    | React API                                             |
+| ---------------------- | ----------------------------------------------------- |
+| `data-bs-toggle`       | Use [`OverlayBox`][1] for trigger behavior.           |
+| `data-bs-title`        | `OverlayBox.title` or `Tooltip.children`              |
+| `data-bs-placement`    | `placement`                                           |
+| `data-bs-trigger`      | `OverlayBox.trigger`                                  |
+| `data-bs-custom-class` | `className` or `OverlayBox.overlayClassName`          |
+| `data-bs-html`         | Pass React nodes; string content is escaped by React. |
+| `data-bs-container`    | `OverlayBox.container`                                |
+
 ### Markup
 
 `Tooltip` renders the tip content and markup. To position it relative to a trigger and connect it
-with `aria-describedby`, use [`OverlayBox`][1].
+with `aria-describedby`, use [`OverlayBox`][1]. The wrapper also manages hiding the tip when it is
+closed or unmounted.
 
 **Keep trigger-based tooltips accessible to keyboard and assistive technology users** by attaching them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While other elements can be made focusable by adding `tabIndex={0}`, this can create confusing tab stops. Do not rely solely on `hover` as the trigger; use [`OverlayBox`][1] to provide keyboard access.
 
@@ -173,6 +196,11 @@ A tooltip managed by [`OverlayBox`][1] can be dismissed by pressing <kbd>Escape<
 satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion. It also stays open
 while the pointer moves onto the tip, so users can reach interactive content. Inside a dialog, the
 first <kbd>Escape</kbd> closes the tooltip and a subsequent one closes the dialog.
+
+### Dependencies
+
+The examples use Bootstrap CSS, supplied by the documentation layout. `Tooltip` does not require
+Bootstrap's JavaScript plugin or Floating UI to render its markup.
 
 ### Options
 
@@ -182,6 +210,28 @@ first <kbd>Escape</kbd> closes the tooltip and a subsequent one closes the dialo
 | `placement` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Side indicated by the tooltip arrow.      |
 | `show`      | `boolean`                                | `true`  | Adds the visible state; `false` hides it. |
 | `className` | `string`                                 | —       | Class names applied to the root element.  |
+
+The component also accepts standard `div` props and an `as` prop to choose its root element.
+
+### Methods
+
+`Tooltip` has no imperative methods. Set `show` or render it conditionally to control visibility.
+Use [`OverlayBox`][1] when visibility should respond to user interactions.
+
+### Events
+
+`Tooltip` does not emit Bootstrap plugin events. [`OverlayBox`][1] forwards the corresponding
+lifecycle callbacks:
+
+| Bootstrap event       | `OverlayBox` prop |
+| --------------------- | ----------------- |
+| `show.bs.tooltip`     | `onShow`          |
+| `inserted.bs.tooltip` | `onInserted`      |
+| `shown.bs.tooltip`    | `onShown`         |
+| `hide.bs.tooltip`     | `onHide`          |
+| `hidden.bs.tooltip`   | `onHidden`        |
+
+Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
 
 </DocumentLayout>
 

@@ -55,7 +55,7 @@ export class DocumentSearch extends Component<DocumentSearchProps> {
 
     renderSearchForm() {
         return (
-            <header className="sticky-top z-1 bg-1 d-flex align-items-center gap-4 p-5 border-bottom">
+            <header className="sticky-top z-2 bg-1 d-flex align-items-center gap-4 p-5 border-bottom">
                 <FormAdornment className="flex-grow-1 min-w-0">
                     <FormAdornmentIcon name="search" aria-hidden="true" />
                     <FormGhost
