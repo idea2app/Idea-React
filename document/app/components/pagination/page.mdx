@@ -23,21 +23,11 @@ If the page has more than one navigation landmark, give the pagination landmark 
     <Stack gap={3}>
         <nav aria-label="Page navigation example">
             <Pagination>
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">2</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
+                {['Previous', '1', '2', '3', 'Next'].map(label => (
+                    <PageItem key={label}>
+                        <PageLink href="#">{label}</PageLink>
+                    </PageItem>
+                ))}
             </Pagination>
         </nav>
     </Stack>
@@ -83,21 +73,11 @@ Set `active` on `PageItem` to indicate the current page. When `PageLink` renders
     <Stack gap={3}>
         <nav aria-label="...">
             <Pagination>
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#">2</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
+                {['Previous', '1', '2', '3', 'Next'].map(label => (
+                    <PageItem key={label} active={label === '2'}>
+                        <PageLink href="#">{label}</PageLink>
+                    </PageItem>
+                ))}
             </Pagination>
         </nav>
     </Stack>
@@ -114,21 +94,11 @@ click handler, supplies `aria-disabled`, and excludes the link from keyboard foc
     <Stack gap={3}>
         <nav aria-label="...">
             <Pagination>
-                <PageItem disabled>
-                    <PageLink>Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#">2</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
+                {['Previous', '1', '2', '3', 'Next'].map(label => (
+                    <PageItem key={label} active={label === '2'} disabled={label === 'Previous'}>
+                        <PageLink href={label === 'Previous' ? undefined : '#'}>{label}</PageLink>
+                    </PageItem>
+                ))}
             </Pagination>
         </nav>
     </Stack>
@@ -141,174 +111,19 @@ focus, and the active page item.
 
 <CodeExample>
     <Stack gap={3}>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="primary">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="accent">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="secondary">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="success">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="danger">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="warning">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="info">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
-        <nav aria-label="Page navigation example">
-            <Pagination theme="inverse">
-                <PageItem>
-                    <PageLink href="#">Previous</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">1</PageLink>
-                </PageItem>
-                <PageItem active>
-                    <PageLink href="#" aria-current="page">
-                        2
-                    </PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">3</PageLink>
-                </PageItem>
-                <PageItem>
-                    <PageLink href="#">Next</PageLink>
-                </PageItem>
-            </Pagination>
-        </nav>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(theme => (
+            <nav key={theme} aria-label="Page navigation example">
+                <Pagination theme={theme}>
+                    {['Previous', '1', '2', '3', 'Next'].map(label => (
+                        <PageItem key={label} active={label === '2'}>
+                            <PageLink href="#" aria-current={label === '2' ? 'page' : undefined}>
+                                {label}
+                            </PageLink>
+                        </PageItem>
+                    ))}
+                </Pagination>
+            </nav>
+        ))}
     </Stack>
 </CodeExample>
 

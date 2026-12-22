@@ -19,17 +19,16 @@ The base `Nav` component uses flexbox and provides a foundation for navigation. 
 
 <CodeExample>
     <Nav>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -38,17 +37,16 @@ The base `Nav` component uses flexbox and provides a foundation for navigation. 
 
 <CodeExample>
     <Nav>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -94,17 +92,16 @@ Set `variant="tabs"` on `Nav` for a tabbed appearance.
 
 <CodeExample>
     <Nav variant="tabs">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -115,17 +112,16 @@ Set `variant="pills"` on `Nav` for a more themed appearance.
 
 <CodeExample>
     <Nav variant="pills">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -134,17 +130,16 @@ Set `vertical` on a pill `Nav` to stack the links vertically.
 
 <CodeExample>
     <Nav variant="pills" vertical>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -155,17 +150,16 @@ Set `variant="underline"` on `Nav` for an underline style:
 
 <CodeExample>
     <Nav variant="underline">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -180,17 +174,16 @@ Use a flexbox alignment utility through `Nav`'s `className` to center the links:
 
 <CodeExample>
     <Nav className="justify-content-center">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -199,17 +192,16 @@ Use a flexbox alignment utility through `Nav`'s `className` to align the links t
 
 <CodeExample>
     <Nav className="justify-content-end">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -220,17 +212,16 @@ Set `vertical` on `Nav` to stack links. To change direction only at certain view
 
 <CodeExample>
     <Nav vertical>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -239,17 +230,16 @@ Set `vertical` on `Nav` to stack links. To change direction only at certain view
 
 <CodeExample>
     <Nav vertical>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -260,17 +250,16 @@ Set `fill` on `Nav` to make its links occupy the full available width proportion
 
 <CodeExample>
     <Nav variant="pills" fill>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Much longer nav link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Much longer nav link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -279,17 +268,16 @@ Set `fill` on `Nav` to make its links occupy the full available width proportion
 
 <CodeExample>
     <Nav variant="pills" fill>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Much longer nav link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Much longer nav link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -298,17 +286,16 @@ Set `justified` on `Nav` to make its links equal width while filling the availab
 
 <CodeExample>
     <Nav variant="pills" justified>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Much longer nav link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Much longer nav link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>
@@ -317,17 +304,16 @@ Use `Nav` with `fill` for proportional widths, or `justified` for equal widths.
 
 <CodeExample>
     <Nav variant="pills" justified>
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Much longer nav link'}</NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
+        {['Active', 'Much longer nav link', 'Link', 'Disabled'].map((label, index) => (
+            <NavLink
+                key={index}
+                href={index === 3 ? undefined : '#'}
+                active={index === 0}
+                disabled={index === 3}
+            >
+                {label}
+            </NavLink>
+        ))}
     </Nav>
 
 </CodeExample>

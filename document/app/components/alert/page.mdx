@@ -30,30 +30,13 @@ Use any of our `theme` values for color mode adaptive, contextual styling.
 
 <CodeExample>
     <Stack gap={3}>
-        <Alert theme="primary">
-            <p>A simple primary alert—check it out!</p>
-        </Alert>
-        <Alert theme="accent">
-            <p>A simple accent alert—check it out!</p>
-        </Alert>
-        <Alert theme="secondary">
-            <p>A simple secondary alert—check it out!</p>
-        </Alert>
-        <Alert theme="success">
-            <p>A simple success alert—check it out!</p>
-        </Alert>
-        <Alert theme="danger">
-            <p>A simple danger alert—check it out!</p>
-        </Alert>
-        <Alert theme="warning">
-            <p>A simple warning alert—check it out!</p>
-        </Alert>
-        <Alert theme="info">
-            <p>A simple info alert—check it out!</p>
-        </Alert>
-        <Alert theme="inverse">
-            <p>A simple inverse alert—check it out!</p>
-        </Alert>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Alert key={theme} theme={theme}>
+                    <p>A simple {theme} alert—check it out!</p>
+                </Alert>
+            )
+        )}
     </Stack>
 </CodeExample>
 
@@ -61,7 +44,7 @@ Color alone does not convey meaning to assistive technologies. Include visible t
 
 ## Live example
 
-Click the button below to show an alert (hidden with inline styles to start), then dismiss (and destroy) it with the built-in close button.
+Click the button below to show an alert, then dismiss it with the built-in close button.
 
 <CodeExample source="document/component/Document/OverlayGuideDemo/index.tsx">
     <AlertGuideDemo />
@@ -73,59 +56,17 @@ Use the `AlertLink` component to quickly provide matching colored links within a
 
 <CodeExample>
     <Stack gap={3}>
-        <Alert theme="primary">
-            <p>
-                A simple primary alert with{' '}
-                <AlertLink href="#link-color">an example link</AlertLink>. Give it a click if you
-                like.
-            </p>
-        </Alert>
-        <Alert theme="accent">
-            <p>
-                A simple accent alert with <AlertLink href="#link-color">an example link</AlertLink>
-                . Give it a click if you like.
-            </p>
-        </Alert>
-        <Alert theme="secondary">
-            <p>
-                A simple secondary alert with{' '}
-                <AlertLink href="#link-color">an example link</AlertLink>. Give it a click if you
-                like.
-            </p>
-        </Alert>
-        <Alert theme="success">
-            <p>
-                A simple success alert with{' '}
-                <AlertLink href="#link-color">an example link</AlertLink>. Give it a click if you
-                like.
-            </p>
-        </Alert>
-        <Alert theme="danger">
-            <p>
-                A simple danger alert with <AlertLink href="#link-color">an example link</AlertLink>
-                . Give it a click if you like.
-            </p>
-        </Alert>
-        <Alert theme="warning">
-            <p>
-                A simple warning alert with{' '}
-                <AlertLink href="#link-color">an example link</AlertLink>. Give it a click if you
-                like.
-            </p>
-        </Alert>
-        <Alert theme="info">
-            <p>
-                A simple info alert with <AlertLink href="#link-color">an example link</AlertLink>.
-                Give it a click if you like.
-            </p>
-        </Alert>
-        <Alert theme="inverse">
-            <p>
-                A simple inverse alert with{' '}
-                <AlertLink href="#link-color">an example link</AlertLink>. Give it a click if you
-                like.
-            </p>
-        </Alert>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Alert key={theme} theme={theme}>
+                    <p>
+                        A simple {theme} alert with{' '}
+                        <AlertLink href="#link-color">an example link</AlertLink>. Give it a click
+                        if you like.
+                    </p>
+                </Alert>
+            )
+        )}
     </Stack>
 </CodeExample>
 

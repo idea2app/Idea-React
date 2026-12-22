@@ -12,11 +12,11 @@ Small, contextual overlays for displaying custom content and information.
 ## Overview
 
 `Popover` renders the popover panel. Use [`OverlayBox`][1] when the panel needs an interactive
-trigger. The `position: relative` style in these static examples keeps the panel in the page flow;
+trigger. The `position-relative` utility keeps these static examples in the page flow;
 `OverlayBox` handles trigger positioning for interactive popovers.
 
 <CodeExample>
-    <Popover title="Popover title" style={{ position: 'relative' }}>
+    <Popover className="position-relative" title="Popover title">
         This is the popover content—make it as long as you want.
     </Popover>
 </CodeExample>
@@ -31,7 +31,6 @@ Things to know when using popovers with [`OverlayBox`][1]:
 - When triggered from links whose text wraps across multiple lines, popovers are centered between
   the links' overall width. Apply `white-space: nowrap` to the link's styles to avoid this
   behavior.
-- Unmounting [`OverlayBox`][1] with its trigger also cleans up positioning listeners.
 - Popovers can be triggered from an element inside a shadow DOM.
 
 Pass rich content as React nodes instead of injecting untrusted HTML. React escapes text content by
@@ -51,7 +50,7 @@ not manage a trigger, position itself, or add an `aria-describedby` association.
 Use [`OverlayBox`][1] to associate a popover with a trigger.
 
 <CodeExample>
-    <Popover title="Popover title" style={{ position: 'relative' }}>
+    <Popover className="position-relative" title="Popover title">
         And here’s some amazing content. It’s very engaging. Right?
     </Popover>
 </CodeExample>
@@ -62,18 +61,16 @@ Set `placement` to change the direction. Four options are available: top, right,
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
-        <Popover title="Popover on left" placement="left" style={{ position: 'relative' }}>
-            And here’s some amazing content. It’s very engaging. Right?
-        </Popover>
-        <Popover title="Popover on top" placement="top" style={{ position: 'relative' }}>
-            And here’s some amazing content. It’s very engaging. Right?
-        </Popover>
-        <Popover title="Popover on bottom" placement="bottom" style={{ position: 'relative' }}>
-            And here’s some amazing content. It’s very engaging. Right?
-        </Popover>
-        <Popover title="Popover on right" placement="right" style={{ position: 'relative' }}>
-            And here’s some amazing content. It’s very engaging. Right?
-        </Popover>
+        {['left', 'top', 'bottom', 'right'].map(placement => (
+            <Popover
+                key={placement}
+                className="position-relative"
+                title={`Popover on ${placement}`}
+                placement={placement}
+            >
+                And here’s some amazing content. It’s very engaging. Right?
+            </Popover>
+        ))}
     </div>
 </CodeExample>
 
@@ -98,8 +95,7 @@ through `className` to scope your overrides.
     <Popover
         title="Custom popover"
         placement="right"
-        className={styles.popover}
-        style={{ position: 'relative' }}
+        className={`${styles.popover} position-relative`}
     >
         This popover is themed via CSS variables.
     </Popover>
@@ -114,8 +110,8 @@ trigger, include `tabIndex={0}` for reliable keyboard behavior.
 
 ### Disabled elements
 
-Disabled controls cannot trigger a popover. When using [`OverlayBox`][1], make its wrapper
-keyboard-focusable and consider a `['hover', 'focus']` trigger for immediate feedback.
+Disabled controls cannot trigger a popover. When using [`OverlayBox`][1], wrap the control in a
+keyboard-focusable child and consider a `['hover', 'focus']` trigger for immediate feedback.
 
 ## CSS
 

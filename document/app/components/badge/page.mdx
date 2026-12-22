@@ -123,70 +123,35 @@ Set `theme` on `Badge` to apply a semantic theme color.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Badge theme="primary">Primary</Badge>
-        <Badge theme="accent">Accent</Badge>
-        <Badge theme="secondary">Secondary</Badge>
-        <Badge theme="success">Success</Badge>
-        <Badge theme="danger">Danger</Badge>
-        <Badge theme="warning">Warning</Badge>
-        <Badge theme="info">Info</Badge>
-        <Badge theme="inverse">Inverse</Badge>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Badge key={theme} theme={theme}>
+                    {theme[0].toUpperCase() + theme.slice(1)}
+                </Badge>
+            )
+        )}
     </div>
 </CodeExample>
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Badge variant="subtle" theme="primary">
-            Primary
-        </Badge>
-        <Badge variant="subtle" theme="accent">
-            Accent
-        </Badge>
-        <Badge variant="subtle" theme="secondary">
-            Secondary
-        </Badge>
-        <Badge variant="subtle" theme="success">
-            Success
-        </Badge>
-        <Badge variant="subtle" theme="danger">
-            Danger
-        </Badge>
-        <Badge variant="subtle" theme="warning">
-            Warning
-        </Badge>
-        <Badge variant="subtle" theme="info">
-            Info
-        </Badge>
-        <Badge variant="subtle" theme="inverse">
-            Inverse
-        </Badge>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Badge key={theme} variant="subtle" theme={theme}>
+                    {theme[0].toUpperCase() + theme.slice(1)}
+                </Badge>
+            )
+        )}
     </div>
 </CodeExample>
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Badge variant="outline" theme="primary">
-            Primary
-        </Badge>
-        <Badge variant="outline" theme="accent">
-            Accent
-        </Badge>
-        <Badge variant="outline" theme="secondary">
-            Secondary
-        </Badge>
-        <Badge variant="outline" theme="success">
-            Success
-        </Badge>
-        <Badge variant="outline" theme="danger">
-            Danger
-        </Badge>
-        <Badge variant="outline" theme="warning">
-            Warning
-        </Badge>
-        <Badge variant="outline" theme="info">
-            Info
-        </Badge>
-        <Badge variant="outline" theme="inverse">
-            Inverse
-        </Badge>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Badge key={theme} variant="outline" theme={theme}>
+                    {theme[0].toUpperCase() + theme.slice(1)}
+                </Badge>
+            )
+        )}
     </div>
 </CodeExample>
 

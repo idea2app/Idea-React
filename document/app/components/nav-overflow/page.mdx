@@ -37,23 +37,11 @@ Wrap the links in `<NavOverflow id="…">`. When items don’t fit, they’ll au
 <CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
     <ResizableExample>
     <NavOverflow id="overflow-example-7" variant="pills">
-        <NavLink active aria-current="page" href="#">
-            {'Home'}
-        </NavLink>
-
-        <NavLink href="#">{'Dashboard'}</NavLink>
-
-        <NavLink href="#">{'Products'}</NavLink>
-
-        <NavLink href="#">{'Services'}</NavLink>
-
-        <NavLink href="#">{'Analytics'}</NavLink>
-
-        <NavLink href="#">{'Reports'}</NavLink>
-
-        <NavLink href="#">{'Settings'}</NavLink>
-
-        <NavLink href="#">{'Help'}</NavLink>
+        {['Home', 'Dashboard', 'Products', 'Services', 'Analytics', 'Reports', 'Settings', 'Help'].map((label, index) => (
+            <NavLink key={label} active={index === 0} aria-current={index === 0 ? 'page' : undefined} href="#">
+                {label}
+            </NavLink>
+        ))}
     </NavOverflow>
     </ResizableExample>
 </CodeExample>
@@ -65,21 +53,11 @@ The overflow pattern works seamlessly with tabbed navigation:
 <CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
     <ResizableExample>
     <NavOverflow id="overflow-example-6" variant="tabs">
-        <NavLink active aria-current="page" href="#">
-            {'Overview'}
-        </NavLink>
-
-        <NavLink href="#">{'Details'}</NavLink>
-
-        <NavLink href="#">{'History'}</NavLink>
-
-        <NavLink href="#">{'Activity'}</NavLink>
-
-        <NavLink href="#">{'Comments'}</NavLink>
-
-        <NavLink href="#">{'Attachments'}</NavLink>
-
-        <NavLink href="#">{'Related'}</NavLink>
+        {['Overview', 'Details', 'History', 'Activity', 'Comments', 'Attachments', 'Related'].map((label, index) => (
+            <NavLink key={label} active={index === 0} aria-current={index === 0 ? 'page' : undefined} href="#">
+                {label}
+            </NavLink>
+        ))}
     </NavOverflow>
     </ResizableExample>
 </CodeExample>
@@ -89,19 +67,11 @@ The overflow pattern works seamlessly with tabbed navigation:
 <CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
     <ResizableExample>
     <NavOverflow id="overflow-example-5" variant="underline">
-        <NavLink active aria-current="page" href="#">
-            {'Home'}
-        </NavLink>
-
-        <NavLink href="#">{'Features'}</NavLink>
-
-        <NavLink href="#">{'Pricing'}</NavLink>
-
-        <NavLink href="#">{'FAQs'}</NavLink>
-
-        <NavLink href="#">{'About'}</NavLink>
-
-        <NavLink href="#">{'Contact'}</NavLink>
+        {['Home', 'Features', 'Pricing', 'FAQs', 'About', 'Contact'].map((label, index) => (
+            <NavLink key={label} active={index === 0} aria-current={index === 0 ? 'page' : undefined} href="#">
+                {label}
+            </NavLink>
+        ))}
     </NavOverflow>
     </ResizableExample>
 </CodeExample>
@@ -113,23 +83,17 @@ Pass `className="nav-overflow-keep"` to any item that should never be moved to t
 <CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
     <ResizableExample>
     <NavOverflow id="overflow-example-4" variant="pills">
-        <NavLink active aria-current="page" href="#" className="nav-overflow-keep">
-            {'Home'}
-        </NavLink>
-
-        <NavLink href="#">{'Products'}</NavLink>
-
-        <NavLink href="#">{'Services'}</NavLink>
-
-        <NavLink href="#">{'About'}</NavLink>
-
-        <NavLink href="#">{'Blog'}</NavLink>
-
-        <NavLink href="#">{'Careers'}</NavLink>
-
-        <NavLink href="#" className="nav-overflow-keep">
-            {'Contact'}
-        </NavLink>
+        {['Home', 'Products', 'Services', 'About', 'Blog', 'Careers', 'Contact'].map((label, index) => (
+            <NavLink
+                key={label}
+                className={label === 'Home' || label === 'Contact' ? 'nav-overflow-keep' : undefined}
+                active={index === 0}
+                aria-current={index === 0 ? 'page' : undefined}
+                href="#"
+            >
+                {label}
+            </NavLink>
+        ))}
     </NavOverflow>
     </ResizableExample>
 </CodeExample>
@@ -141,21 +105,18 @@ Disabled states are preserved when items move to the overflow menu:
 <CodeExample source="document/app/components/nav-overflow/ResizableExample.tsx">
     <ResizableExample>
     <NavOverflow id="overflow-example-3" variant="pills">
-        <NavLink active aria-current="page" href="#">
-            {'Active'}
-        </NavLink>
-
-        <NavLink href="#">{'Link'}</NavLink>
-
-        <NavLink href="#">{'Another link'}</NavLink>
-
-        <NavLink disabled aria-disabled="true">
-            {'Disabled'}
-        </NavLink>
-
-        <NavLink href="#">{'More content'}</NavLink>
-
-        <NavLink href="#">{'Even more'}</NavLink>
+        {['Active', 'Link', 'Another link', 'Disabled', 'More content', 'Even more'].map(label => (
+            <NavLink
+                key={label}
+                active={label === 'Active'}
+                disabled={label === 'Disabled'}
+                aria-current={label === 'Active' ? 'page' : undefined}
+                aria-disabled={label === 'Disabled' ? 'true' : undefined}
+                href={label === 'Disabled' ? undefined : '#'}
+            >
+                {label}
+            </NavLink>
+        ))}
     </NavOverflow>
     </ResizableExample>
 </CodeExample>
@@ -171,17 +132,11 @@ The nav overflow pattern can also be used within a [navbar][4] for horizontal na
             <NavbarBrand href="#">{'Brand'}</NavbarBrand>
 
             <NavOverflow id="overflow-example-2">
-                <NavLink active aria-current="page" href="#">
-                    {'Home'}
-                </NavLink>
-
-                <NavLink href="#">{'Features'}</NavLink>
-
-                <NavLink href="#">{'Pricing'}</NavLink>
-
-                <NavLink href="#">{'About'}</NavLink>
-
-                <NavLink href="#">{'Contact'}</NavLink>
+                {['Home', 'Features', 'Pricing', 'About', 'Contact'].map((label, index) => (
+                    <NavLink key={label} active={index === 0} aria-current={index === 0 ? 'page' : undefined} href="#">
+                        {label}
+                    </NavLink>
+                ))}
             </NavOverflow>
         </Container>
     </Navbar>

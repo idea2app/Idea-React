@@ -59,11 +59,9 @@ In the example below, we take a typical card component and recreate it with plac
                     <Col as={Placeholder} xs={6} />
                 </Placeholder>
                 <Placeholder as="p" animation="wave" className="card-text">
-                    <Col as={Placeholder} xs={7} />
-                    <Col as={Placeholder} xs={4} />
-                    <Col as={Placeholder} xs={4} />
-                    <Col as={Placeholder} xs={6} />
-                    <Col as={Placeholder} xs={8} />
+                    {[7, 4, 4, 6, 8].map((width, index) => (
+                        <Col key={index} as={Placeholder} xs={width} />
+                    ))}
                 </Placeholder>
                 <Col
                     as={PlaceholderButton}
@@ -124,14 +122,9 @@ By default, `Placeholder` uses `currentColor`. Set its `theme` prop to choose a 
 <CodeExample>
     <Stack gap={3}>
         <Col as={Placeholder} xs={9} />
-        <Col as={Placeholder} xs={6} theme="primary" />
-        <Col as={Placeholder} xs={6} theme="accent" />
-        <Col as={Placeholder} xs={6} theme="secondary" />
-        <Col as={Placeholder} xs={6} theme="success" />
-        <Col as={Placeholder} xs={6} theme="danger" />
-        <Col as={Placeholder} xs={6} theme="warning" />
-        <Col as={Placeholder} xs={6} theme="info" />
-        <Col as={Placeholder} xs={6} theme="inverse" />
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(theme => (
+            <Col key={theme} as={Placeholder} xs={6} theme={theme} />
+        ))}
     </Stack>
 </CodeExample>
 

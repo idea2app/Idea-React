@@ -16,7 +16,7 @@ triggers, positioning, and dismissal.
 `Tooltip` renders the tip itself; by default it points above its content.
 
 <CodeExample>
-    <Tooltip style={{ position: 'relative' }}>Tooltip on top</Tooltip>
+    <Tooltip className="position-relative">Tooltip on top</Tooltip>
 </CodeExample>
 
 Things to know when using tooltips with [`OverlayBox`][1]:
@@ -28,7 +28,6 @@ Things to know when using tooltips with [`OverlayBox`][1]:
 - Trigger tooltips for disabled elements from a wrapper.
 - When triggered from links whose text spans multiple lines, tooltips are centered. Use
   `white-space: nowrap` on the link to avoid this behavior.
-- Unmounting [`OverlayBox`][1] with its trigger also cleans up positioning listeners.
 - Tooltips can be triggered from an element inside a shadow DOM.
 
 Got all that? Great, let’s see how they work with some examples.
@@ -41,13 +40,18 @@ The animation effect of this component is dependent on the `prefers-reduced-moti
 
 ### Tooltips on links
 
-`Tooltip` renders its children as tip content. Link-triggered behavior is provided by
-[`OverlayBox`][1].
+Associate a static `Tooltip` with a link using `aria-describedby`. Link-triggered behavior is
+provided by [`OverlayBox`][1].
 
 <CodeExample>
-    <Tooltip className="text-nowrap" style={{ position: 'relative' }}>
-        <a href="#tooltips-on-links">inline links</a>
-    </Tooltip>
+    <div>
+        <a href="#tooltips-on-links" aria-describedby="link-tooltip">
+            inline link
+        </a>
+        <Tooltip id="link-tooltip" className="position-relative">
+            Default tooltip
+        </Tooltip>
+    </div>
 </CodeExample>
 
 To avoid duplicate browser tooltips, set the `title` prop on [`OverlayBox`][1] instead of the
@@ -59,7 +63,7 @@ You can customize the appearance of tooltips using [CSS variables][2]. Pass a CS
 through `className` to scope your overrides.
 
 <CodeExample>
-    <Tooltip className={styles.tooltip} style={{ position: 'relative' }}>
+    <Tooltip className={`${styles.tooltip} position-relative`}>
         This tooltip is themed via CSS variables.
     </Tooltip>
 </CodeExample>
@@ -71,18 +75,11 @@ Directions are mirrored when using Bootstrap in RTL.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
-        <Tooltip placement="top" style={{ position: 'relative' }}>
-            Tooltip on top
-        </Tooltip>
-        <Tooltip placement="right" style={{ position: 'relative' }}>
-            Tooltip on right
-        </Tooltip>
-        <Tooltip placement="bottom" style={{ position: 'relative' }}>
-            Tooltip on bottom
-        </Tooltip>
-        <Tooltip placement="left" style={{ position: 'relative' }}>
-            Tooltip on left
-        </Tooltip>
+        {['top', 'right', 'bottom', 'left'].map(placement => (
+            <Tooltip key={placement} className="position-relative" placement={placement}>
+                Tooltip on {placement}
+            </Tooltip>
+        ))}
     </div>
 </CodeExample>
 
@@ -97,7 +94,7 @@ breakpoint prefixes such as `responsivePlacement={{ md: 'right', lg: 'bottom' }}
 And with custom HTML added:
 
 <CodeExample>
-    <Tooltip style={{ position: 'relative' }}>
+    <Tooltip className="position-relative">
         <em>Tooltip</em> <u>with</u> <b>HTML</b>
     </Tooltip>
 </CodeExample>
@@ -105,7 +102,7 @@ And with custom HTML added:
 With an icon (rendered through [`Icon`][3]):
 
 <CodeExample>
-    <Tooltip style={{ position: 'relative' }}>
+    <Tooltip className="position-relative">
         <Icon name="heart-fill" /> Tooltip with an icon
     </Tooltip>
 </CodeExample>
@@ -119,7 +116,7 @@ satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion.
 ### Disabled elements
 
 Disabled controls cannot trigger a tooltip. When using [`OverlayBox`][1], place the control in a
-keyboard-focusable wrapper and use that wrapper as the trigger.
+keyboard-focusable child wrapper and use that wrapper as the trigger.
 
 ## CSS
 
@@ -162,7 +159,7 @@ tooltip panels:
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
         {['First', 'Second', 'Third'].map(label => (
-            <Tooltip key={label} style={{ position: 'relative' }}>
+            <Tooltip key={label} className="position-relative">
                 {label} tooltip
             </Tooltip>
         ))}

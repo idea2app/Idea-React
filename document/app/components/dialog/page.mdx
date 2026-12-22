@@ -187,76 +187,13 @@ Create a scrollable dialog that scrolls the dialog body while keeping the header
         saveLabel="Save changes"
         scrollable
     >
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
-        <p>
-            This is some placeholder content to show the scrolling behavior for dialogs. We use
-            repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
-            showing scrolling within the body while the header and footer remain fixed.
-        </p>
+        {Array.from({ length: 14 }, (_, index) => (
+            <p key={index}>
+                This is some placeholder content to show the scrolling behavior for dialogs. We use
+                repeated paragraphs to demonstrate how content can exceed the dialog’s inner height,
+                showing scrolling within the body while the header and footer remain fixed.
+            </p>
+        ))}
     </DialogDemo>
 </CodeExample>
 

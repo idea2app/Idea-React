@@ -1,7 +1,7 @@
 import { Table } from '../../../../source/Content/Tables';
 import { TableSpinner } from '../../../../source/Extension/TableSpinner';
 
-import { CodeCard } from '../../../component/Document/Example';
+import { CodeCard, CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
 <DocumentLayout active="table-spinner">
@@ -13,18 +13,20 @@ cell spanning the given number of columns.
 
 ## Example
 
-<Table>
-    <thead>
-        <tr>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Score</th>
-        </tr>
-    </thead>
-    <tbody>
-        <TableSpinner colSpan={3} />
-    </tbody>
-</Table>
+<CodeExample>
+    <Table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Role</th>
+                <th>Score</th>
+            </tr>
+        </thead>
+        <tbody>
+            <TableSpinner colSpan={3} />
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Usage
 

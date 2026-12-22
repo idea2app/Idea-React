@@ -1,6 +1,7 @@
 import { Stack } from '../../../../source/Helper/Stack';
 import { Ratio } from '../../../../source/Layout/Ratio';
 
+import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import * as style from './style.module.less';
 
@@ -22,14 +23,16 @@ to an element such as an `iframe`. The default is `1x1`.
 Apply a ratio to an embedded video. The `Ratio` root is the iframe itself, so the browser sizes it
 according to the selected aspect ratio.
 
-<Ratio
-    as="iframe"
-    aspectRatio="16x9"
-    className="w-100"
-    title="Bootstrap video"
-    src="https://www.youtube-nocookie.com/embed/zpOULjyy-n8?rel=0"
-    allowFullScreen
-/>
+<CodeExample>
+    <Ratio
+        as="iframe"
+        aspectRatio="16x9"
+        className="w-100"
+        title="Bootstrap video"
+        src="https://www.youtube-nocookie.com/embed/zpOULjyy-n8?rel=0"
+        allowFullScreen
+    />
+</CodeExample>
 
 Swap `aspectRatio` for another predefined value:
 
@@ -41,13 +44,15 @@ export const ratios = [
     { aspectRatio: '21x9', label: '21×9', width: 'w-100' }
 ];
 
-<Stack gap={3} className="align-items-start">
-    {ratios.map(({ aspectRatio, label, width }) => (
-        <Ratio key={aspectRatio} aspectRatio={aspectRatio} className={`${width} border rounded`}>
-            {label}
-        </Ratio>
-    ))}
-</Stack>
+<CodeExample>
+    <Stack gap={3} className="align-items-start">
+        {ratios.map(({ aspectRatio, label, width }) => (
+            <Ratio key={aspectRatio} aspectRatio={aspectRatio} className={`${width} border rounded`}>
+                {label}
+            </Ratio>
+        ))}
+    </Stack>
+</CodeExample>
 
 ## Custom ratios
 
@@ -55,9 +60,9 @@ Pass a CSS aspect ratio such as `"2 / 1"` to `aspectRatio` for a custom ratio. T
 Bootstrap's `--bs-ratio` custom property and the `ratio-auto` utility. You can also override that
 property at breakpoints in your own CSS.
 
-<Ratio aspectRatio="2 / 1" className="w-25 border rounded">
-    2×1
-</Ratio>
+<CodeExample>
+    <Ratio aspectRatio="2 / 1" className="w-25 border rounded">{'2×1'}</Ratio>
+</CodeExample>
 
 For example, define a breakpoint-specific ratio in your stylesheet:
 
@@ -75,9 +80,11 @@ For example, define a breakpoint-specific ratio in your stylesheet:
 
 Apply the class along with `aspectRatio="auto"`:
 
-<Ratio aspectRatio="auto" className={`w-25 ${style.customRatio} border rounded`}>
-    4×3, then 2×1
-</Ratio>
+<CodeExample code={'<Ratio aspectRatio="auto" className="w-25 custom-ratio border rounded">4×3, then 2×1</Ratio>'}>
+    <Ratio aspectRatio="auto" className={`w-25 ${style.customRatio} border rounded`}>
+        {'4×3, then 2×1'}
+    </Ratio>
+</CodeExample>
 
 </DocumentLayout>
 

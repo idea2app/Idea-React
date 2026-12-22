@@ -146,46 +146,16 @@ Use both a physical direction and an alignment, such as `bottom-start` or `right
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
-        <Menu label="top-start" placement="top-start">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="top-end" placement="top-end">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="bottom-start" placement="bottom-start">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="bottom-end" placement="bottom-end">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="left-start" placement="left-start">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="left-end" placement="left-end">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="right-start" placement="right-start">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
-        <Menu label="right-end" placement="right-end">
-            <MenuItem href="#menu-items">Action</MenuItem>
-            <MenuItem href="#menu-items">Another action</MenuItem>
-            <MenuItem href="#menu-items">Something else here</MenuItem>
-        </Menu>
+        {[
+            'top-start', 'top-end', 'bottom-start', 'bottom-end',
+            'left-start', 'left-end', 'right-start', 'right-end'
+        ].map(placement => (
+            <Menu key={placement} label={placement} placement={placement}>
+                <MenuItem href="#menu-items">Action</MenuItem>
+                <MenuItem href="#menu-items">Another action</MenuItem>
+                <MenuItem href="#menu-items">Something else here</MenuItem>
+            </Menu>
+        ))}
     </div>
 </CodeExample>
 
@@ -232,7 +202,7 @@ action.
 We use utility classes to display menus in our docs examples, but they’re not required for your own use.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem>Action</MenuItem>
         <MenuItem>Another action</MenuItem>
         <MenuItem>Something else here</MenuItem>
@@ -242,7 +212,7 @@ We use utility classes to display menus in our docs examples, but they’re not 
 You can also create non-interactive menu items with `MenuText`. Feel free to style further with custom CSS or text utilities.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuText>Menu item text</MenuText>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
@@ -255,7 +225,7 @@ You can also create non-interactive menu items with `MenuText`. Feel free to sty
 Pass `active` to `MenuItem` to style them as the active selection. To convey the active state to assistive technologies, use the `aria-current` attribute — using the `page` value for the current page, or `true` for the current item in a set.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem href="#active">Regular link</MenuItem>
         <MenuItem active href="#active">
             Active link
@@ -269,7 +239,7 @@ Pass `active` to `MenuItem` to style them as the active selection. To convey the
 Pass `disabled` to `MenuItem` to style them as disabled.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem href="#disabled">Regular link</MenuItem>
         <MenuItem disabled href="#disabled">
             Disabled link
@@ -287,8 +257,7 @@ You can use the `theme` prop to apply a theme color to a menu item.
         {[false, true].map(active => (
             <MenuPanel
                 key={active + ''}
-                className="position-static max-w-100"
-                style={{ width: 'fit-content' }}
+                className="position-static max-w-100 w-fit"
                 show
             >
                 {['primary', 'secondary', 'success', 'danger'].map(theme => (
@@ -306,7 +275,7 @@ You can use the `theme` prop to apply a theme color to a menu item.
 Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Icon`][3] component.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem>
             <MenuItemIcon name="copy" />
             Copy
@@ -328,7 +297,7 @@ Use `MenuItemIcon` to add an icon slot to menu items. It renders the shared [`Ic
 Use `MenuItemContent` for a flex column layout and `MenuItemDescription` for secondary text below the main label.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem>
             <MenuItemContent>
                 Publish now
@@ -389,7 +358,7 @@ Pass `selected` to `MenuItem` to indicate the current selection.
 Add a header to label sections of actions in any menu.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuHeader>Menu header</MenuHeader>
@@ -403,7 +372,7 @@ Add a header to label sections of actions in any menu.
 Separate groups of related menu items with a divider.
 
 <CodeExample>
-    <MenuPanel className="position-static max-w-100" style={{ width: 'fit-content' }} show>
+    <MenuPanel className="position-static max-w-100 w-fit" show>
         <MenuItem href="#menu-items">Action</MenuItem>
         <MenuItem href="#menu-items">Another action</MenuItem>
         <MenuItem href="#menu-items">Something else here</MenuItem>
@@ -418,8 +387,8 @@ Place any freeform text within a menu with text and use [margin][4] and [padding
 
 <CodeExample>
     <MenuPanel
-        className="position-static max-w-100"
-        style={{ width: 'fit-content', ...{ '--bs-menu-min-width': 'min(240px, 100%)' } }}
+        className="position-static max-w-100 w-fit"
+        style={{ '--bs-menu-min-width': 'min(240px, 100%)' }}
         show
     >
         <div className="p-3 text-body-secondary">
