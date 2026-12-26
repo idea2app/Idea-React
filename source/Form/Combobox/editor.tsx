@@ -2,6 +2,7 @@
 
 import type BootstrapCombobox from 'bootstrap/js/src/combobox.js';
 import classNames from 'classnames';
+import { ignoreFlowCancellation, latest, waitFor } from 'mobx-restful';
 import { Component, ComponentPropsWithRef, createRef, ElementType } from 'react';
 
 import { AsProps, PolymorphicClassProps } from '../../Helper/Polymorphic';
@@ -124,7 +125,6 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     private observer?: MutationObserver;
     private chipObserver?: MutationObserver;
     private initialValues?: string[];
-    private revision = 0;
     private resetTimeouts = new Set<number>();
 
     private get options(): Readonly<ComboboxProps & AsProps> {
@@ -138,7 +138,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     }
 
     componentDidMount() {
-        this.initialize();
+        ignoreFlowCancellation(this.initialize());
     }
 
     componentDidUpdate(previous: Readonly<ComboboxProps>) {
@@ -165,7 +165,7 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
         ) {
             const preserve = Boolean(this.instance);
             this.dispose();
-            this.initialize(preserve);
+            ignoreFlowCancellation(this.initialize(preserve));
 
             return;
         }
@@ -196,14 +196,15 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
     clearSelection = () => this.plugin.clearSelection();
     removeSelected = () => this.plugin.removeSelected();
 
-    private initialize = async (preserve = false) => {
-        const revision = ++this.revision;
-        const [{ default: Plugin }, { getElement }] = await Promise.all([
-            import('bootstrap/js/src/combobox.js'),
-            import('bootstrap/js/src/util/index.js')
-        ]);
+    private initialize = latest(function* (this: Combobox<T>, preserve = false) {
+        const [{ default: Plugin }, { getElement }] = yield* waitFor(
+            Promise.all([
+                import('bootstrap/js/src/combobox.js'),
+                import('bootstrap/js/src/util/index.js')
+            ])
+        );
         const field = this.field.current;
-        if (revision !== this.revision || !field || !this.menu.current) return;
+        if (!field || !this.menu.current) return;
 
         const {
             value,
@@ -258,10 +259,10 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
             childList: true,
             subtree: true
         });
-    };
+    });
 
     private dispose() {
-        this.revision++;
+        this.initialize.cancel();
 
         for (const timeout of this.resetTimeouts) window.clearTimeout(timeout);
         this.resetTimeouts.clear();
@@ -368,13 +369,13 @@ export class Combobox<T extends ElementType | undefined = 'div'> extends Compone
 
     private handleChange = (event: Event) => {
         const changeEvent = event as ComboboxChangeEvent;
-        const { revision } = this;
+        const { instance } = this;
 
         this.options.onChange?.(changeEvent.value, changeEvent);
 
         if (this.options.value !== undefined)
             queueMicrotask(() => {
-                if (revision !== this.revision || this.options.value === undefined) return;
+                if (instance !== this.instance || this.options.value === undefined) return;
 
                 this.selectValues(this.options.value);
                 this.instance?.update();

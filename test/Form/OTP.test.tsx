@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
+import { setTimeout } from 'node:timers/promises';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
@@ -124,4 +125,22 @@ it('updates controlled values and rebuilds changed configurations without duplic
     await waitFor(() => assert.equal(wrapper.querySelectorAll('.otp-slot').length, 3));
     assert.equal(wrapper.querySelectorAll('.otp-slot-filled').length, 3);
     assert.equal(input.getAttribute('inputmode'), 'text');
+});
+
+it('cancels obsolete initialization on reconfiguration and unmount', async () => {
+    const { default: Plugin } = await import('bootstrap/js/src/otp-input.js');
+
+    const { rerender, unmount } = render(<OTPInput aria-label="Code" length={4} />);
+    const wrapper = screen.getByLabelText('Code').parentElement!;
+
+    rerender(<OTPInput aria-label="Code" length={6} />);
+
+    await waitFor(() => assert.equal(wrapper.querySelectorAll('.otp-slot').length, 6));
+    assert.ok(Plugin.getInstance(wrapper));
+
+    rerender(<OTPInput aria-label="Code" length={3} />);
+    unmount();
+    await setTimeout(0);
+    assert.equal(Plugin.getInstance(wrapper), null);
+    assert.equal(wrapper.querySelectorAll('.otp-slot').length, 0);
 });

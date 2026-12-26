@@ -1,4 +1,5 @@
 import css from '@shikijs/langs/css';
+import csv from '@shikijs/langs/csv';
 import html from '@shikijs/langs/html';
 import js from '@shikijs/langs/javascript';
 import json from '@shikijs/langs/json';
@@ -17,7 +18,7 @@ import { polymorphic } from '../Helper/Polymorphic';
 
 const highlighter = createHighlighterCoreSync({
     themes: [githubLight, githubDark],
-    langs: [css, html, js, json, jsx, sh, ts, tsx],
+    langs: [css, csv, html, js, json, jsx, sh, ts, tsx],
     engine: createJavaScriptRegexEngine()
 });
 

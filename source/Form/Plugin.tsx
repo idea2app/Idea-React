@@ -1,5 +1,6 @@
 'use client';
 
+import { ignoreFlowCancellation, latest, waitFor } from 'mobx-restful';
 import { Component, createRef } from 'react';
 
 interface Disposable {
@@ -13,7 +14,6 @@ export abstract class FormPlugin<
 > extends Component<P> {
     protected element = createRef<E>();
     protected instance?: I;
-    private revision = 0;
 
     protected abstract load(): Promise<(element: E) => I>;
     protected abstract configurationChanged(previous: P): boolean;
@@ -21,13 +21,13 @@ export abstract class FormPlugin<
     protected updatePlugin() {}
 
     componentDidMount() {
-        this.initialize();
+        ignoreFlowCancellation(this.initialize());
     }
 
     componentDidUpdate(previous: P) {
         if (this.configurationChanged(previous)) {
             this.dispose();
-            this.initialize();
+            ignoreFlowCancellation(this.initialize());
         } else this.updatePlugin();
     }
 
@@ -35,18 +35,18 @@ export abstract class FormPlugin<
         this.dispose();
     }
 
-    private initialize = async () => {
-        const revision = ++this.revision;
-        const create = await this.load();
+    private initialize = latest(function* (this: FormPlugin<P, I, E>) {
+        const create = yield* waitFor(this.load());
 
-        if (revision !== this.revision || !this.element.current) return;
+        const element = this.element.current;
+        if (!element) return;
 
-        this.instance = create(this.element.current);
+        this.instance = create(element);
         this.updatePlugin();
-    };
+    });
 
     protected dispose() {
-        this.revision++;
+        this.initialize.cancel();
         this.instance?.dispose();
         this.instance = undefined;
     }
