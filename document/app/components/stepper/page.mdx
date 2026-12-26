@@ -30,10 +30,9 @@ Here’s a simple example of a vertical stepper.
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper>
-            <StepperItem active>Create account</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['Create account', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -43,13 +42,12 @@ Here’s a simple example of a vertical stepper.
 For container-query-based horizontal layouts, place `Stepper` inside a parent with the `contains-inline` utility applied through `className`, then set the `horizontal` prop to the desired breakpoint.
 
 <CodeExample>
-    <div className="d-block overflow-auto p-2" style={{ resize: 'horizontal', maxWidth: '100%' }}>
+    <div className="d-block overflow-auto p-2 max-w-100" style={{ resize: 'horizontal' }}>
         <div className="contains-inline">
             <Stepper horizontal="sm">
-                <StepperItem active>Create account</StepperItem>
-                <StepperItem active>Confirm email</StepperItem>
-                <StepperItem>Update profile</StepperItem>
-                <StepperItem>Finish</StepperItem>
+                {['Create account', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                    <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+                ))}
             </Stepper>
         </div>
     </div>
@@ -62,10 +60,9 @@ Customize the gap with styles that override the `--bs-stepper-gap` CSS variable.
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper style={Object.fromEntries([['--bs-stepper-gap', '3rem']])}>
-            <StepperItem active>Create account</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['Create account', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -75,16 +72,14 @@ Customize the gap with styles that override the `--bs-stepper-gap` CSS variable.
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper horizontal>
-            <StepperItem theme="accent" active>
-                Create account
-            </StepperItem>
-            <StepperItem>Confirm email</StepperItem>
-            <StepperItem theme="success" active>
-                Update profile
-            </StepperItem>
-            <StepperItem theme="danger" active>
-                Finish
-            </StepperItem>
+            {[
+                { label: 'Create account', theme: 'accent', active: true },
+                { label: 'Confirm email' },
+                { label: 'Update profile', theme: 'success', active: true },
+                { label: 'Finish', theme: 'danger', active: true }
+            ].map(({ label, theme, active }) => (
+                <StepperItem key={label} theme={theme} active={active}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -97,12 +92,16 @@ Wrap a horizontal stepper in `StepperOverflow` to enable horizontal scrolling wh
     <div className="d-block overflow-auto">
         <StepperOverflow>
             <Stepper horizontal>
-                <StepperItem active>Create account</StepperItem>
-                <StepperItem active>Verify email address</StepperItem>
-                <StepperItem>Complete profile setup</StepperItem>
-                <StepperItem>Add payment method</StepperItem>
-                <StepperItem>Review and confirm</StepperItem>
-                <StepperItem>Finish onboarding</StepperItem>
+                {[
+                    'Create account',
+                    'Verify email address',
+                    'Complete profile setup',
+                    'Add payment method',
+                    'Review and confirm',
+                    'Finish onboarding'
+                ].map((label, index) => (
+                    <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+                ))}
             </Stepper>
         </StepperOverflow>
     </div>
@@ -115,30 +114,19 @@ Add additional content beyond labels to provide more context within each step, s
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper>
-            <StepperItem active className="align-items-start">
-                <div className="pt-1">
-                    <div className="fw-semibold">Create</div>
-                    <small className="fg-3">Create an account.</small>
-                </div>
-            </StepperItem>
-            <StepperItem active className="align-items-start">
-                <div className="pt-1">
-                    <div className="fw-semibold">Confirm</div>
-                    <small className="fg-3">Confirm your email.</small>
-                </div>
-            </StepperItem>
-            <StepperItem className="align-items-start">
-                <div className="pt-1">
-                    <div className="fw-semibold">Set-up</div>
-                    <small className="fg-3">Configure your profile.</small>
-                </div>
-            </StepperItem>
-            <StepperItem className="align-items-start">
-                <div className="pt-1">
-                    <div className="fw-semibold">Finish</div>
-                    <small className="fg-3">Welcome aboard!</small>
-                </div>
-            </StepperItem>
+            {[
+                ['Create', 'Create an account.'],
+                ['Confirm', 'Confirm your email.'],
+                ['Set-up', 'Configure your profile.'],
+                ['Finish', 'Welcome aboard!']
+            ].map(([label, description], index) => (
+                <StepperItem key={label} className="align-items-start" active={index < 2}>
+                    <div className="pt-1">
+                        <div className="fw-semibold">{label}</div>
+                        <small className="fg-3">{description}</small>
+                    </div>
+                </StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -148,30 +136,19 @@ Mix with other components, like badges, and our theme helpers to create a more u
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper horizontal className="w-100">
-            <StepperItem theme="success" active>
-                <div>
-                    <div>Create account</div>
-                    <Badge variant="subtle">Complete</Badge>
-                </div>
-            </StepperItem>
-            <StepperItem theme="success" active>
-                <div>
-                    <div>Confirm email</div>
-                    <Badge variant="subtle">Complete</Badge>
-                </div>
-            </StepperItem>
-            <StepperItem theme="primary" active>
-                <div>
-                    <div>Update profile</div>
-                    <Badge variant="subtle">In-progress</Badge>
-                </div>
-            </StepperItem>
-            <StepperItem theme="secondary">
-                <div>
-                    <div>Finish</div>
-                    <Badge variant="subtle">Pending</Badge>
-                </div>
-            </StepperItem>
+            {[
+                { label: 'Create account', theme: 'success', status: 'Complete' },
+                { label: 'Confirm email', theme: 'success', status: 'Complete' },
+                { label: 'Update profile', theme: 'primary', status: 'In-progress' },
+                { label: 'Finish', theme: 'secondary', status: 'Pending' }
+            ].map(({ label, theme, status }, index) => (
+                <StepperItem key={label} theme={theme} active={index < 3}>
+                    <div>
+                        <div>{label}</div>
+                        <Badge variant="subtle">{status}</Badge>
+                    </div>
+                </StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -185,10 +162,9 @@ are rendered correctly.
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper horizontal>
-            <StepperItem active>Default stepper</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['Default stepper', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -196,10 +172,9 @@ are rendered correctly.
 <CodeExample>
     <div className="text-center overflow-auto">
         <Stepper horizontal>
-            <StepperItem active>Center stepper</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['Center stepper', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -207,10 +182,9 @@ are rendered correctly.
 <CodeExample>
     <div className="text-end overflow-auto">
         <Stepper horizontal>
-            <StepperItem active>End stepper</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['End stepper', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -220,10 +194,9 @@ Apply a full-width utility through `Stepper`'s `className` to make it span the a
 <CodeExample>
     <div className="d-block overflow-auto">
         <Stepper horizontal className="w-100">
-            <StepperItem active>Create account</StepperItem>
-            <StepperItem active>Confirm email</StepperItem>
-            <StepperItem>Update profile</StepperItem>
-            <StepperItem>Finish</StepperItem>
+            {['Create account', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperItem key={label} active={index < 2}>{label}</StepperItem>
+            ))}
         </Stepper>
     </div>
 </CodeExample>
@@ -237,18 +210,17 @@ Use link utilities through `StepperLink`'s `className` for quick color control.
 <CodeExample>
     <div className="d-block overflow-auto">
         <StepperNav>
-            <StepperLink active href="#" role="button">
-                Create account
-            </StepperLink>
-            <StepperLink active href="#" role="button">
-                Confirm email
-            </StepperLink>
-            <StepperLink theme="secondary" href="#" role="button">
-                Update profile
-            </StepperLink>
-            <StepperLink theme="secondary" href="#" role="button">
-                Finish
-            </StepperLink>
+            {['Create account', 'Confirm email', 'Update profile', 'Finish'].map((label, index) => (
+                <StepperLink
+                    key={label}
+                    theme={index < 2 ? undefined : 'secondary'}
+                    active={index < 2}
+                    href="#"
+                    role="button"
+                >
+                    {label}
+                </StepperLink>
+            ))}
         </StepperNav>
     </div>
 </CodeExample>

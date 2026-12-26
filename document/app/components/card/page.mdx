@@ -632,123 +632,29 @@ Customize cards by setting the `theme` prop. By default, cards use `bg` for thei
 
 <CodeExample>
     <Grid cols={{ xs: 1, md: 2 }} className="gap-4 overflow-auto">
-        <Card theme="primary">
-            <CardHeader>Primary</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="accent">
-            <CardHeader>Accent</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="secondary">
-            <CardHeader>Secondary</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="success">
-            <CardHeader>Success</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="danger">
-            <CardHeader>Danger</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="warning">
-            <CardHeader>Warning</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="info">
-            <CardHeader>Info</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card theme="inverse">
-            <CardHeader>Inverse</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
+        {['Primary', 'Accent', 'Secondary', 'Success', 'Danger', 'Warning', 'Info', 'Inverse'].map(label => (
+            <Card key={label} theme={label.toLowerCase()}>
+                <CardHeader>{label}</CardHeader>
+                <CardBody>
+                    <CardTitle>Card title</CardTitle>
+                    <CardText>Card text…</CardText>
+                </CardBody>
+            </Card>
+        ))}
     </Grid>
 </CodeExample>
 
 <CodeExample>
     <Grid cols={{ xs: 1, md: 2 }} className="gap-4 overflow-auto">
-        <Card subtle theme="primary">
-            <CardHeader>Primary</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="accent">
-            <CardHeader>Accent</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="secondary">
-            <CardHeader>Secondary</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="success">
-            <CardHeader>Success</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="danger">
-            <CardHeader>Danger</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="warning">
-            <CardHeader>Warning</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="info">
-            <CardHeader>Info</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
-        <Card subtle theme="inverse">
-            <CardHeader>Inverse</CardHeader>
-            <CardBody>
-                <CardTitle>Card title</CardTitle>
-                <CardText>Card text…</CardText>
-            </CardBody>
-        </Card>
+        {['Primary', 'Accent', 'Secondary', 'Success', 'Danger', 'Warning', 'Info', 'Inverse'].map(label => (
+            <Card key={label} subtle theme={label.toLowerCase()}>
+                <CardHeader>{label}</CardHeader>
+                <CardBody>
+                    <CardTitle>Card title</CardTitle>
+                    <CardText>Card text…</CardText>
+                </CardBody>
+            </Card>
+        ))}
     </Grid>
 </CodeExample>
 

@@ -14,8 +14,31 @@ as-is, while React elements are serialized to JSX source first.
 
 ## Language
 
-`language` accepts `javascript`, `jsx`, `typescript`, `tsx`, `css`, `html`, `json`, `sh`, or `text`.
+`language` accepts `javascript`, `jsx`, `typescript`, `tsx`, `css`, `html`, `json`, `markdown`,
+`mdx`, `sh`, `yaml`, or `text`, as well as other registered language names.
 The highlighted markup is injected inline, so the block needs no client-side JavaScript.
+
+Register additional languages and themes with the exported Shiki `highlighter` before rendering.
+Include any embedded languages required by a language definition.
+
+<CodeCard>{`import python from '@shikijs/langs/python';
+import vitesseDark from '@shikijs/themes/vitesse-dark';
+import vitesseLight from '@shikijs/themes/vitesse-light';
+import { CodeBlock, highlighter } from 'idea-react';
+
+highlighter.loadLanguageSync(python);
+highlighter.loadThemeSync(vitesseLight, vitesseDark);
+
+<CodeBlock
+    language="python"
+    themes={{ light: 'vitesse-light', dark: 'vitesse-dark' }}
+>
+    {'print("Hello, Idea React!")'}
+</CodeBlock>`}</CodeCard>
+
+The highlighter is shared across code blocks. Register each name once: Shiki replaces themes with
+the same name. When rendering on both server and client, register the same definitions in each
+environment before rendering.
 
 ## Color scheme
 
@@ -23,6 +46,9 @@ Highlight colors follow the inherited CSS `color-scheme`: `light`, `dark`, or `l
 to follow the system preference. Bootstrap theme containers work automatically, including
 nested containers with a different theme. Changing the scheme updates highlighting without
 rerendering the component.
+
+Use `themes.light` and `themes.dark` to select registered theme names. Omitted themes default to
+GitHub Light and GitHub Dark.
 
 <CodeCard>{`<CodeBlock language="ts">{\`const answer: number = 42;\`}</CodeBlock>`}</CodeCard>
 

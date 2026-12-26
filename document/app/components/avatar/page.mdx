@@ -41,15 +41,21 @@ Use text content inside `Avatar` for initials-based avatars.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Avatar>AB</Avatar>
-        <Avatar theme="primary">CD</Avatar>
-        <Avatar theme="accent">EF</Avatar>
-        <Avatar theme="success">GG</Avatar>
-        <Avatar theme="danger">GH</Avatar>
-        <Avatar theme="warning">IJ</Avatar>
-        <Avatar theme="info">KL</Avatar>
-        <Avatar theme="inverse">MN</Avatar>
-        <Avatar theme="secondary">OP</Avatar>
+        {[
+            { initials: 'AB' },
+            { initials: 'CD', theme: 'primary' },
+            { initials: 'EF', theme: 'accent' },
+            { initials: 'GG', theme: 'success' },
+            { initials: 'GH', theme: 'danger' },
+            { initials: 'IJ', theme: 'warning' },
+            { initials: 'KL', theme: 'info' },
+            { initials: 'MN', theme: 'inverse' },
+            { initials: 'OP', theme: 'secondary' }
+        ].map(({ initials, theme }) => (
+            <Avatar key={initials} theme={theme}>
+                {initials}
+            </Avatar>
+        ))}
     </div>
 </CodeExample>
 
@@ -58,30 +64,20 @@ Set the `subtle` prop to create a subtle avatar.
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
         <Avatar>AB</Avatar>
-        <Avatar subtle theme="primary">
-            CD
-        </Avatar>
-        <Avatar subtle theme="accent">
-            EF
-        </Avatar>
-        <Avatar subtle theme="success">
-            GG
-        </Avatar>
-        <Avatar subtle theme="danger">
-            GH
-        </Avatar>
-        <Avatar subtle theme="warning">
-            IJ
-        </Avatar>
-        <Avatar subtle theme="info">
-            KL
-        </Avatar>
-        <Avatar subtle theme="inverse">
-            MN
-        </Avatar>
-        <Avatar subtle theme="secondary">
-            OP
-        </Avatar>
+        {[
+            { initials: 'CD', theme: 'primary' },
+            { initials: 'EF', theme: 'accent' },
+            { initials: 'GG', theme: 'success' },
+            { initials: 'GH', theme: 'danger' },
+            { initials: 'IJ', theme: 'warning' },
+            { initials: 'KL', theme: 'info' },
+            { initials: 'MN', theme: 'inverse' },
+            { initials: 'OP', theme: 'secondary' }
+        ].map(({ initials, theme }) => (
+            <Avatar key={initials} subtle theme={theme}>
+                {initials}
+            </Avatar>
+        ))}
     </div>
 </CodeExample>
 
@@ -91,11 +87,9 @@ Avatars come in multiple sizes: extra small, small, default, large, and extra la
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Avatar size="xs" src="https://github.com/mdo.png" alt="mdo" />
-        <Avatar size="sm" src="https://github.com/mdo.png" alt="mdo" />
-        <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        <Avatar size="lg" src="https://github.com/mdo.png" alt="mdo" />
-        <Avatar size="xl" src="https://github.com/mdo.png" alt="mdo" />
+        {['xs', 'sm', undefined, 'lg', 'xl'].map(size => (
+            <Avatar key={size || 'default'} size={size} src="https://github.com/mdo.png" alt="mdo" />
+        ))}
     </div>
 </CodeExample>
 
@@ -120,10 +114,15 @@ Because the status is conveyed purely through color and shape, provide a `status
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Avatar src="https://github.com/mdo.png" alt="mdo" status="online" statusLabel="Online" />
-        <Avatar src="https://github.com/mdo.png" alt="mdo" status="offline" statusLabel="Offline" />
-        <Avatar src="https://github.com/mdo.png" alt="mdo" status="busy" statusLabel="Busy" />
-        <Avatar src="https://github.com/mdo.png" alt="mdo" status="away" statusLabel="Away" />
+        {['online', 'offline', 'busy', 'away'].map(status => (
+            <Avatar
+                key={status}
+                src="https://github.com/mdo.png"
+                alt="mdo"
+                status={status}
+                statusLabel={status[0].toUpperCase() + status.slice(1)}
+            />
+        ))}
     </div>
 </CodeExample>
 
@@ -133,35 +132,16 @@ The status indicator scales with the avatar size.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
-        <Avatar
-            size="xs"
-            src="https://github.com/mdo.png"
-            alt="mdo"
-            status="online"
-            statusLabel="Online"
-        />
-        <Avatar
-            size="sm"
-            src="https://github.com/mdo.png"
-            alt="mdo"
-            status="online"
-            statusLabel="Online"
-        />
-        <Avatar src="https://github.com/mdo.png" alt="mdo" status="online" statusLabel="Online" />
-        <Avatar
-            size="lg"
-            src="https://github.com/mdo.png"
-            alt="mdo"
-            status="online"
-            statusLabel="Online"
-        />
-        <Avatar
-            size="xl"
-            src="https://github.com/mdo.png"
-            alt="mdo"
-            status="online"
-            statusLabel="Online"
-        />
+        {['xs', 'sm', undefined, 'lg', 'xl'].map(size => (
+            <Avatar
+                key={size || 'default'}
+                size={size}
+                src="https://github.com/mdo.png"
+                alt="mdo"
+                status="online"
+                statusLabel="Online"
+            />
+        ))}
     </div>
 </CodeExample>
 
@@ -172,11 +152,9 @@ Use `AvatarStack` to group multiple avatars together with overlapping effect. Av
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
         <AvatarStack>
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
+            {[1, 2, 3, 4, 5].map(index => (
+                <Avatar key={index} src="https://github.com/mdo.png" alt="mdo" />
+            ))}
         </AvatarStack>
     </div>
 </CodeExample>
@@ -187,31 +165,13 @@ As a shorthand, `size` props are available for `AvatarStack` and `Avatar`.
 
 <CodeExample>
     <Stack gap={3} className="align-items-start">
-        <AvatarStack size="xs">
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        </AvatarStack>
-        <AvatarStack size="sm">
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        </AvatarStack>
-        <AvatarStack>
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        </AvatarStack>
-        <AvatarStack size="lg">
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        </AvatarStack>
-        <AvatarStack size="xl">
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-            <Avatar src="https://github.com/mdo.png" alt="mdo" />
-        </AvatarStack>
+        {['xs', 'sm', undefined, 'lg', 'xl'].map(size => (
+            <AvatarStack key={size || 'default'} size={size}>
+                {[1, 2, 3].map(index => (
+                    <Avatar key={index} src="https://github.com/mdo.png" alt="mdo" />
+                ))}
+            </AvatarStack>
+        ))}
     </Stack>
 </CodeExample>
 

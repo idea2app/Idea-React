@@ -288,18 +288,9 @@ utilities through the `className` of the toolbar or its children.
     <div className="d-flex flex-wrap gap-2 align-items-center">
         <ButtonToolbar role="toolbar" aria-label="Toolbar with button groups">
             <ButtonGroup role="group" aria-label="First group">
-                <Button variant="solid" theme="primary">
-                    1
-                </Button>
-                <Button variant="solid" theme="primary">
-                    2
-                </Button>
-                <Button variant="solid" theme="primary">
-                    3
-                </Button>
-                <Button variant="solid" theme="primary">
-                    4
-                </Button>
+                {[1, 2, 3, 4].map(number => (
+                    <Button key={number} variant="solid" theme="primary">{number}</Button>
+                ))}
             </ButtonGroup>
             <ButtonGroup role="group" aria-label="Second group">
                 <Button variant="solid" theme="secondary">
@@ -328,18 +319,9 @@ need spacing utilities through `className` to lay them out.
     <Stack gap={3}>
         <ButtonToolbar role="toolbar" aria-label="Toolbar with button groups">
             <ButtonGroup role="group" aria-label="First group">
-                <Button variant="outline" theme="secondary">
-                    1
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    2
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    3
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    4
-                </Button>
+                {[1, 2, 3, 4].map(number => (
+                    <Button key={number} variant="outline" theme="secondary">{number}</Button>
+                ))}
             </ButtonGroup>
             <InputGroup>
                 <InputGroupText id="btnGroupAddon">@</InputGroupText>
@@ -357,18 +339,9 @@ need spacing utilities through `className` to lay them out.
             className="justify-content-between"
         >
             <ButtonGroup role="group" aria-label="First group">
-                <Button variant="outline" theme="secondary">
-                    1
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    2
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    3
-                </Button>
-                <Button variant="outline" theme="secondary">
-                    4
-                </Button>
+                {[1, 2, 3, 4].map(number => (
+                    <Button key={number} variant="outline" theme="secondary">{number}</Button>
+                ))}
             </ButtonGroup>
             <InputGroup>
                 <InputGroupText id="btnGroupAddon2">@</InputGroupText>
@@ -389,50 +362,18 @@ Set the `size` prop on `ButtonGroup` to resize its buttons together. Set it on e
 
 <CodeExample>
     <Stack gap={3} className="align-items-start">
-        <ButtonGroup size="lg" role="group" aria-label="Large button group">
-            <Button variant="outline" theme="primary">
-                Left
-            </Button>
-            <Button variant="outline" theme="primary">
-                Middle
-            </Button>
-            <Button variant="outline" theme="primary">
-                Right
-            </Button>
-        </ButtonGroup>
-        <ButtonGroup role="group" aria-label="Default button group">
-            <Button variant="outline" theme="primary">
-                Left
-            </Button>
-            <Button variant="outline" theme="primary">
-                Middle
-            </Button>
-            <Button variant="outline" theme="primary">
-                Right
-            </Button>
-        </ButtonGroup>
-        <ButtonGroup size="sm" role="group" aria-label="Small button group">
-            <Button variant="outline" theme="primary">
-                Left
-            </Button>
-            <Button variant="outline" theme="primary">
-                Middle
-            </Button>
-            <Button variant="outline" theme="primary">
-                Right
-            </Button>
-        </ButtonGroup>
-        <ButtonGroup size="xs" role="group" aria-label="Extra small button group">
-            <Button variant="outline" theme="primary">
-                Left
-            </Button>
-            <Button variant="outline" theme="primary">
-                Middle
-            </Button>
-            <Button variant="outline" theme="primary">
-                Right
-            </Button>
-        </ButtonGroup>
+        {[
+            { size: 'lg', label: 'Large' },
+            { size: undefined, label: 'Default' },
+            { size: 'sm', label: 'Small' },
+            { size: 'xs', label: 'Extra small' }
+        ].map(({ size, label }) => (
+            <ButtonGroup key={label} size={size} role="group" aria-label={`${label} button group`}>
+                <Button variant="outline" theme="primary">Left</Button>
+                <Button variant="outline" theme="primary">Middle</Button>
+                <Button variant="outline" theme="primary">Right</Button>
+            </ButtonGroup>
+        ))}
     </Stack>
 </CodeExample>
 
@@ -468,18 +409,11 @@ Make a set of buttons appear vertically stacked rather than horizontally. **Spli
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center">
         <ButtonGroup vertical role="group" aria-label="Vertical button group">
-            <Button variant="solid" theme="primary">
-                Button
-            </Button>
-            <Button variant="solid" theme="primary">
-                Button
-            </Button>
-            <Button variant="solid" theme="primary">
-                Button
-            </Button>
-            <Button variant="solid" theme="primary">
-                Button
-            </Button>
+            {Array.from({ length: 4 }, (_, index) => (
+                <Button key={index} variant="solid" theme="primary">
+                    Button
+                </Button>
+            ))}
         </ButtonGroup>
     </div>
 </CodeExample>

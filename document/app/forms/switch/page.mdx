@@ -34,70 +34,18 @@ Wrap `FormSwitch` in a [`FormField`][1] layout wrapper and add your label. The g
 
 ## Theme colors
 
-Modify the appearance of switches by adding the `theme` prop to the `.switch` element. This will set the checked background and border color to the theme color.
+Modify the appearance of switches by setting the `theme` prop on `FormSwitch`. This will set the checked background and border color to the theme color.
 
 <CodeExample>
     <Stack gap={2}>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchprimary" defaultChecked theme="primary" />
-            <FormLabel htmlFor="switchprimary" plain>
-                Example primary switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchaccent" defaultChecked theme="accent" />
-            <FormLabel htmlFor="switchaccent" plain>
-                Example accent switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchsecondary" defaultChecked theme="secondary" />
-            <FormLabel htmlFor="switchsecondary" plain>
-                Example secondary switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchsuccess" defaultChecked theme="success" />
-            <FormLabel htmlFor="switchsuccess" plain>
-                Example success switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchdanger" defaultChecked theme="danger" />
-            <FormLabel htmlFor="switchdanger" plain>
-                Example danger switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchwarning" defaultChecked theme="warning" />
-            <FormLabel htmlFor="switchwarning" plain>
-                Example warning switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchinfo" defaultChecked theme="info" />
-            <FormLabel htmlFor="switchinfo" plain>
-                Example info switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchdark" defaultChecked theme="dark" />
-            <FormLabel htmlFor="switchdark" plain>
-                Example dark switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchlight" defaultChecked theme="light" />
-            <FormLabel htmlFor="switchlight" plain>
-                Example light switch
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <FormSwitch defaultValue="" inputId="switchinverse" defaultChecked theme="inverse" />
-            <FormLabel htmlFor="switchinverse" plain>
-                Example inverse switch
-            </FormLabel>
-        </FormField>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <FormField key={theme}>
+                <FormSwitch defaultValue="" inputId={`switch${theme}`} defaultChecked theme={theme} />
+                <FormLabel htmlFor={`switch${theme}`} plain>
+                    {`Example ${theme} switch`}
+                </FormLabel>
+            </FormField>
+        ))}
     </Stack>
 </CodeExample>
 
@@ -124,7 +72,7 @@ Set the `disabled` prop on `FormSwitch`; its label is automatically styled in a 
 
 ## Sizes
 
-Add a size modifier class to make your switch appear smaller or larger.
+Set `size="sm"` or `size="lg"` to make your switch appear smaller or larger.
 
 <CodeExample>
     <Stack gap={3}>

@@ -73,66 +73,14 @@ Modify the appearance of checked checkboxes with the `theme` prop. This will set
 
 <CodeExample>
     <Stack gap={2}>
-        <FormField>
-            <Checkbox id="checkprimary" defaultChecked theme="primary" />
-            <FormLabel htmlFor="checkprimary" plain>
-                Example primary checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkaccent" defaultChecked theme="accent" />
-            <FormLabel htmlFor="checkaccent" plain>
-                Example accent checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checksecondary" defaultChecked theme="secondary" />
-            <FormLabel htmlFor="checksecondary" plain>
-                Example secondary checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checksuccess" defaultChecked theme="success" />
-            <FormLabel htmlFor="checksuccess" plain>
-                Example success checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkdanger" defaultChecked theme="danger" />
-            <FormLabel htmlFor="checkdanger" plain>
-                Example danger checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkwarning" defaultChecked theme="warning" />
-            <FormLabel htmlFor="checkwarning" plain>
-                Example warning checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkinfo" defaultChecked theme="info" />
-            <FormLabel htmlFor="checkinfo" plain>
-                Example info checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkdark" defaultChecked theme="dark" />
-            <FormLabel htmlFor="checkdark" plain>
-                Example dark checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checklight" defaultChecked theme="light" />
-            <FormLabel htmlFor="checklight" plain>
-                Example light checkbox
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Checkbox id="checkinverse" defaultChecked theme="inverse" />
-            <FormLabel htmlFor="checkinverse" plain>
-                Example inverse checkbox
-            </FormLabel>
-        </FormField>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <FormField key={theme}>
+                <Checkbox id={`check${theme}`} defaultChecked theme={theme} />
+                <FormLabel htmlFor={`check${theme}`} plain>
+                    {`Example ${theme} checkbox`}
+                </FormLabel>
+            </FormField>
+        ))}
     </Stack>
 </CodeExample>
 

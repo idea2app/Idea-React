@@ -1,6 +1,4 @@
-import { Button } from '../../../../source/Base/Button';
-import { OverlayBox } from '../../../../source/Extension/OverlayBox';
-import { DialogDemo } from '../../../component/Document/DialogDemo';
+import { Popover } from '../../../../source/Base/Popover';
 import styles from '../../../component/Document/OverlayGuideDemo/style.module.css';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { CodeExample } from '../../../component/Document/Example';
@@ -9,37 +7,34 @@ import { CodeExample } from '../../../component/Document/Example';
 
 # Popover
 
-Small, contextual overlays for displaying custom content and information via JavaScript.
+Small, contextual overlays for displaying custom content and information.
 
 ## Overview
 
-Click the button below to show and close a popover.
+`Popover` renders the popover panel. Use [`OverlayBox`][1] when the panel needs an interactive
+trigger. The `position-relative` utility keeps these static examples in the page flow;
+`OverlayBox` handles trigger positioning for interactive popovers.
 
 <CodeExample>
-    <OverlayBox
-        title="Popover title"
-        detail="This is the popover content—make it as long as you want."
-        trigger="click"
-    >
-        <Button variant="solid" theme="secondary">
-            Toggle popover
-        </Button>
-    </OverlayBox>
+    <Popover className="position-relative" title="Popover title">
+        This is the popover content—make it as long as you want.
+    </Popover>
 </CodeExample>
 
 Things to know when using popovers with [`OverlayBox`][1]:
 
 - Provide meaningful `title` and `detail` content; use `detail` for the popover body.
-- Specify `container="body"` to avoid rendering problems in more complex components (like our input groups, button groups, etc).
+- Specify `container="body"` to avoid rendering problems in more complex components, such as input
+  groups and button groups.
 - Triggering popovers on hidden elements will not work.
-- Popovers for `disabled` elements must be triggered on a wrapper element.
-- When triggered from links whose text wraps across multiple lines, popovers will be centered
-  between the links' overall width. Apply `white-space: nowrap` to the link's styles to avoid this
+- Trigger popovers for disabled elements from a wrapper.
+- When triggered from links whose text wraps across multiple lines, popovers are centered between
+  the links' overall width. Apply `white-space: nowrap` to the link's styles to avoid this
   behavior.
-- Unmount [`OverlayBox`][1] together with its trigger so the popover and positioning listeners are cleaned up.
-- Popovers can be triggered thanks to an element inside a shadow DOM.
+- Popovers can be triggered from an element inside a shadow DOM.
 
-Pass rich content as React nodes instead of injecting untrusted HTML. React escapes text content by default.
+Pass rich content as React nodes instead of injecting untrusted HTML. React escapes text content by
+default.
 
 The animation effect of this component is dependent on the `prefers-reduced-motion` media query.
 
@@ -49,20 +44,15 @@ Keep reading to see how popovers work with some examples.
 
 ### Live demo
 
-Titles are set via `title` and body content is set via `detail` on [`OverlayBox`][1].
+Set the header with `title` and the body with `children`. Unlike [`OverlayBox`][1], `Popover` does
+not manage a trigger, position itself, or add an `aria-describedby` association.
 
-Use the `title` prop on [`OverlayBox`][1], rather than the native `title` attribute on the trigger, to avoid duplicate browser tooltips.
+Use [`OverlayBox`][1] to associate a popover with a trigger.
 
 <CodeExample>
-    <OverlayBox
-        title="Popover title"
-        detail="And here’s some amazing content. It’s very engaging. Right?"
-        trigger="click"
-    >
-        <Button variant="solid" theme="secondary">
-            Toggle popover
-        </Button>
-    </OverlayBox>
+    <Popover className="position-relative" title="Popover title">
+        And here’s some amazing content. It’s very engaging. Right?
+    </Popover>
 </CodeExample>
 
 ### Placement
@@ -71,178 +61,65 @@ Set `placement` to change the direction. Four options are available: top, right,
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
-        <OverlayBox
-            title="Popover on left"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="left"
-        >
-            <Button variant="solid" theme="secondary">
-                Popover on left
-            </Button>
-        </OverlayBox>
-        <OverlayBox
-            title="Popover on top"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="top"
-        >
-            <Button variant="solid" theme="secondary">
-                Popover on top
-            </Button>
-        </OverlayBox>
-        <OverlayBox
-            title="Popover on bottom"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="bottom"
-        >
-            <Button variant="solid" theme="secondary">
-                Popover on bottom
-            </Button>
-        </OverlayBox>
-        <OverlayBox
-            title="Popover on right"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="right"
-        >
-            <Button variant="solid" theme="secondary">
-                Popover on right
-            </Button>
-        </OverlayBox>
+        {['left', 'top', 'bottom', 'right'].map(placement => (
+            <Popover
+                key={placement}
+                className="position-relative"
+                title={`Popover on ${placement}`}
+                placement={placement}
+            >
+                And here’s some amazing content. It’s very engaging. Right?
+            </Popover>
+        ))}
     </div>
 </CodeExample>
 
 ### Responsive placement
 
-Change placement at different breakpoints using `responsivePlacement={{ md: 'right', lg: 'bottom' }}`, where each breakpoint is one of `sm`, `md`, `lg`, `xl`, or `2xl`.
-
-<CodeExample>
-    <div className="d-flex flex-wrap gap-3">
-        <OverlayBox
-            title="Popover title"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="top"
-            responsivePlacement={{ md: 'right', lg: 'bottom' }}
-        >
-            <Button variant="solid" theme="secondary">
-                Top → md:right → lg:bottom
-            </Button>
-        </OverlayBox>
-        <OverlayBox
-            title="Popover title"
-            detail="And here’s some amazing content. It’s very engaging. Right?"
-            trigger="click"
-            placement="left"
-            responsivePlacement={{ lg: 'top' }}
-        >
-            <Button variant="solid" theme="secondary">
-                Left → lg:top
-            </Button>
-        </OverlayBox>
-    </div>
-</CodeExample>
-
-Resize your browser to see the popover placement change at different breakpoints.
+`Popover` accepts one `placement` at a time. [`OverlayBox`][1] supports responsive placement with
+breakpoint prefixes such as `responsivePlacement={{ md: 'right', lg: 'bottom' }}`. See the
+[OverlayBox guide][1] for a working example.
 
 ### Custom `container`
 
-When you have some styles on a parent element that interfere with a popover, you’ll want to specify a custom `container` so that the popover’s HTML appears within that element instead. This is common in responsive tables, input groups, and the like.
-
-<CodeExample>
-    <OverlayBox
-        title="Popover title"
-        detail="And here’s some amazing content. It’s very engaging. Right?"
-        trigger="click"
-        container="body"
-    >
-        <Button variant="solid" theme="secondary">
-            Popover in body
-        </Button>
-    </OverlayBox>
-</CodeExample>
-
-Another situation where you’ll want to set an explicit custom `container` are popovers inside a [dialog][2], to make sure that the popover itself is appended to the dialog. This is particularly important for popovers that contain interactive elements – dialogs will trap focus, so unless the popover is a child element of the dialog, users won’t be able to focus or activate these interactive elements.
-
-<CodeExample source="document/component/Document/DialogDemo.tsx">
-    <DialogDemo id="popoverContainerDialog" label="Popover inside dialog" title="Popover container">
-        <OverlayBox
-            title="Popover title"
-            detail="This popover stays in the dialog’s top layer."
-            trigger="click"
-            container="#popoverContainerDialog"
-        >
-            <Button variant="solid" theme="secondary">
-                Toggle popover
-            </Button>
-        </OverlayBox>
-    </DialogDemo>
-</CodeExample>
+`Popover` renders where it appears in the React tree and does not create a portal. If a parent
+interferes with positioning, set a custom `container` on [`OverlayBox`][1]. This is especially
+useful inside a [dialog][2] that traps focus; keep the popover within the same dialog.
 
 ### Custom popovers
 
-You can customize the appearance of popovers using [CSS variables][3]. We pass a CSS module class through `overlayClassName` to scope our custom appearance and use it to override some of the local CSS variables.
+You can customize the appearance of popovers using [CSS variables][3]. Pass a CSS module class
+through `className` to scope your overrides.
 
 <CodeExample>
-    <OverlayBox
+    <Popover
         title="Custom popover"
-        detail="This popover is themed via CSS variables."
-        trigger="click"
         placement="right"
-        overlayClassName={styles.popover}
+        className={`${styles.popover} position-relative`}
     >
-        <Button variant="solid" theme="secondary">
-            Custom popover
-        </Button>
-    </OverlayBox>
+        This popover is themed via CSS variables.
+    </Popover>
 </CodeExample>
 
 ### Dismiss on next click
 
-Use the `focus` trigger to dismiss popovers on the user’s next click of an element other than the toggle element.
-**Clicks and focus inside the popover itself do not dismiss it**, so users can select text or use controls in the content.
-
-**Dismissing on next click requires specific HTML for proper cross-browser and cross-platform behavior.** For an anchor trigger, include a [`tabindex`][4].
-
-<CodeExample>
-    <OverlayBox
-        title="Dismissible popover"
-        detail="And here’s some amazing content. It’s very engaging. Right?"
-        trigger="focus"
-    >
-        <Button href="#dismiss-on-next-click" tabIndex={0} variant="solid" theme="secondary">
-            Dismissible popover
-        </Button>
-    </OverlayBox>
-</CodeExample>
-
-A shown popover can also be dismissed by pressing the <kbd>Escape</kbd> key. As with dropdown menus, a popover shown inside a dialog is dismissed on its own: the first <kbd>Escape</kbd> closes the popover and a subsequent one closes the dialog.
+`Popover` is presentational and does not manage dismissal. Use the `focus` trigger on
+[`OverlayBox`][1] to dismiss on the next click outside the trigger and popover. Clicks and focus
+inside the popover do not dismiss it, so users can select text or use controls. When using an anchor
+trigger, include `tabIndex={0}` for reliable keyboard behavior.
 
 ### Disabled elements
 
-Disabled controls are not interactive, so users cannot hover or click them to trigger a popover. As
-a workaround, place the control inside a keyboard-focusable wrapper and use that wrapper as the
-[`OverlayBox`][1] trigger.
-
-For disabled popover triggers, you may also prefer `trigger={["hover", "focus"]}` so that the popover appears as immediate visual feedback to your users as they may not expect to _click_ on a disabled element.
-
-<CodeExample>
-    <OverlayBox title="Disabled popover" detail="Disabled popover" trigger={['hover', 'focus']}>
-        <span className="d-inline-block rounded-3" tabIndex={0}>
-            <Button variant="solid" theme="primary" disabled>
-                Disabled button
-            </Button>
-        </span>
-    </OverlayBox>
-</CodeExample>
+Disabled controls cannot trigger a popover. When using [`OverlayBox`][1], wrap the control in a
+keyboard-focusable child and consider a `['hover', 'focus']` trigger for immediate feedback.
 
 ## CSS
 
 ### Variables
 
-Local CSS custom properties expose the component’s colors, spacing, borders, and transitions. Override them through `style` or a CSS module. The defaults below come from the Bootstrap stylesheet used by Idea React; see the [upstream variable reference][5].
+Local CSS custom properties expose the component’s colors, spacing, borders, and transitions.
+Override them through `style` or a CSS module. The defaults below come from the Bootstrap stylesheet
+used by Idea React; see the [upstream variable reference][4].
 
 | Variable                           | Default                                             |
 | ---------------------------------- | --------------------------------------------------- |
@@ -272,34 +149,77 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 
 ## Usage
 
-`OverlayBox` accepts `onShow`, `onInserted`, `onShown`, `onHide`, and `onHidden` for popover events. Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
+`Popover` renders the panel markup without initializing a Bootstrap JavaScript plugin. Use
+[`OverlayBox`][1] when you need trigger behavior, positioning, and lifecycle callbacks.
 
-**Keep popovers accessible to keyboard and assistive technology users** by only adding them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While other HTML elements can be made focusable by adding `tabIndex={0}`, this can create annoying and confusing tab stops on non-interactive elements for keyboard users, and most assistive technologies currently do not announce popovers in this situation. Additionally, do not rely solely on `hover` as the trigger for your popovers as this will make them impossible to trigger for keyboard users.
+**When attaching popovers to triggers, keep them accessible to keyboard and assistive technology
+users.** Prefer HTML elements that are traditionally keyboard-focusable and interactive, such as
+links or form controls. Making other elements focusable with `tabIndex={0}` can create confusing
+tab stops. Do not rely solely on `hover` as the trigger.
 
-Avoid adding an excessive amount of rich content in popovers. Once popovers are displayed, their content is tied to the trigger element with the `aria-describedby` attribute, causing all of the popover’s content to be announced to assistive technology users as one long, uninterrupted stream.
+Avoid adding an excessive amount of rich content to a popover managed by [`OverlayBox`][1]. Its
+`aria-describedby` association causes assistive technologies to announce all of the content as one
+continuous stream.
 
-Popovers do not manage keyboard focus order, and their placement can be random in the DOM, so be careful when adding interactive elements (like forms or links), as it may lead to an illogical focus order or make the popover content itself completely unreachable for keyboard users. In cases where you must use these elements, consider using a dialog instead.
+Popovers do not manage keyboard focus order. Interactive content such as forms and links can create
+an illogical focus order or become unreachable. Consider using a dialog instead.
 
-### Options
+### Via data attributes
 
-| [`OverlayBox`][1] prop | Default           | Description                                                                                                |
-| ---------------------- | ----------------- | ---------------------------------------------------------------------------------------------------------- |
-| `title`                | required          | Popover heading as a React node.                                                                           |
-| `detail`               | —                 | Popover body as a React node. Without it, [`OverlayBox`][1] renders a tooltip.                             |
-| `trigger`              | hover and focus   | Use `"click"` for the click-to-toggle examples, `"focus"` to dismiss on blur, or an array of triggers.     |
-| `placement`            | `"top"`           | Preferred direction: `top`, `right`, `bottom`, or `left`.                                                  |
-| `responsivePlacement`  | —                 | Override direction at named breakpoints.                                                                   |
-| `container`            | alongside trigger | A selector, DOM element, or callback returning an element. Keep dialog overlays in the dialog’s top layer. |
-| `delay`                | `0`               | Show/hide delay in milliseconds, or `{ show: 500, hide: 100 }`.                                            |
-| `offset`               | `12`              | Distance from the trigger, or a `[crossAxis, mainAxis]` pair.                                              |
-| `padding`              | `8`               | Viewport inset for overflow avoidance.                                                                     |
-| `flip`                 | `true`            | Flip direction when space is constrained.                                                                  |
-| `overlayClassName`     | —                 | Apply a CSS module class to the popover.                                                                   |
+The static `Popover` component does not read Bootstrap `data-bs-*` attributes. Use its React props
+or [`OverlayBox`][1] for trigger behavior:
+
+| Bootstrap attribute    | React API                                             |
+| ---------------------- | ----------------------------------------------------- |
+| `data-bs-toggle`       | Use [`OverlayBox`][1] for trigger behavior.           |
+| `data-bs-title`        | `Popover.title` (header)                              |
+| `data-bs-content`      | `Popover.children` (body)                             |
+| `data-bs-placement`    | `placement`                                           |
+| `data-bs-trigger`      | `OverlayBox.trigger`                                  |
+| `data-bs-custom-class` | `className` or `OverlayBox.overlayClassName`          |
+| `data-bs-html`         | Pass React nodes; string content is escaped by React. |
+| `data-bs-container`    | `OverlayBox.container`                                |
+
+### Dependencies
+
+The examples use Bootstrap CSS, supplied by the documentation layout. `Popover` does not require
+Bootstrap's JavaScript plugin or Floating UI to render its markup.
+
+### Props
+
+| Prop        | Type                                     | Default | Description                                      |
+| ----------- | ---------------------------------------- | ------- | ------------------------------------------------ |
+| `title`     | `ReactNode`                              | —       | Optional popover header.                         |
+| `children`  | `ReactNode`                              | —       | Popover body content.                            |
+| `placement` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Side indicated by the popover arrow.             |
+| `show`      | `boolean`                                | `true`  | Adds the visible state; `false` hides the panel. |
+| `className` | `string`                                 | —       | Class names applied to the root element.         |
+
+The component also accepts standard `div` props and an `as` prop to choose its root element.
+
+### Methods
+
+`Popover` has no imperative methods. Set `show` or render it conditionally to control visibility.
+Use [`OverlayBox`][1] when visibility should respond to user interactions.
+
+### Events
+
+`Popover` does not emit Bootstrap plugin events. [`OverlayBox`][1] forwards the corresponding
+lifecycle callbacks:
+
+| Bootstrap event       | `OverlayBox` prop |
+| --------------------- | ----------------- |
+| `show.bs.popover`     | `onShow`          |
+| `inserted.bs.popover` | `onInserted`      |
+| `shown.bs.popover`    | `onShown`         |
+| `hide.bs.popover`     | `onHide`          |
+| `hidden.bs.popover`   | `onHidden`        |
+
+Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
 
 </DocumentLayout>
 
 [1]: ../../extensions/overlay-box/
 [2]: https://getbootstrap.com/docs/6.0/components/dialog/
 [3]: #variables
-[4]: https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex
-[5]: https://getbootstrap.com/docs/6.0/components/popover/#variables
+[4]: https://getbootstrap.com/docs/6.0/components/popover/#variables

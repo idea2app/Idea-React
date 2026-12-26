@@ -1,6 +1,7 @@
 import { Col, Container, Row } from '../../../../source/Layout/Grid';
 import { Table } from '../../../../source/Content/Tables';
 
+import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import * as style from '../../../component/Document/style.module.less';
 
@@ -22,15 +23,17 @@ Bootstrap's grid system uses a series of containers, rows, and columns to layout
 It's built with flexbox and is fully responsive. Below is an example and an in-depth explanation for
 how the grid system comes together.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col>Column</Col>
+                <Col>Column</Col>
+                <Col>Column</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 The above example creates three equal-width columns across all devices and viewports using the
 default `Col` sizing. The `Container` centers them in the page.
@@ -200,19 +203,21 @@ For example, here are two grid layouts that apply to every device and viewport, 
 Add any number of unit-less classes for each breakpoint you need and every column will be the same
 width.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col>1 of 2</Col>
-            <Col>2 of 2</Col>
-        </Row>
-        <Row>
-            <Col>1 of 3</Col>
-            <Col>2 of 3</Col>
-            <Col>3 of 3</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col>1 of 2</Col>
+                <Col>2 of 2</Col>
+            </Row>
+            <Row>
+                <Col>1 of 3</Col>
+                <Col>2 of 3</Col>
+                <Col>3 of 3</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Setting one column width
 
@@ -220,46 +225,50 @@ Auto-layout for flexbox grid columns also means you can set the width of one col
 sibling columns automatically resize around it. You may use predefined grid classes, grid mixins, or
 inline widths. Note that the other columns will resize no matter the width of the center column.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col>1 of 3</Col>
-            <Col xs={6}>2 of 3 (wider)</Col>
-            <Col>3 of 3</Col>
-        </Row>
-        <Row>
-            <Col>1 of 3</Col>
-            <Col xs={5}>2 of 3 (wider)</Col>
-            <Col>3 of 3</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col>1 of 3</Col>
+                <Col xs={6}>2 of 3 (wider)</Col>
+                <Col>3 of 3</Col>
+            </Row>
+            <Row>
+                <Col>1 of 3</Col>
+                <Col xs={5}>2 of 3 (wider)</Col>
+                <Col>3 of 3</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Variable width content
 
 Use the `auto` value on a breakpoint prop to size columns based on the natural width of their
 content.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row className="md:justify-content-center">
-            <Col xs lg={2}>
-                1 of 3
-            </Col>
-            <Col md="auto">Variable width content</Col>
-            <Col xs lg={2}>
-                3 of 3
-            </Col>
-        </Row>
-        <Row>
-            <Col>1 of 3</Col>
-            <Col md="auto">Variable width content</Col>
-            <Col xs lg={2}>
-                3 of 3
-            </Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row className="md:justify-content-center">
+                <Col xs lg={2}>
+                    1 of 3
+                </Col>
+                <Col md="auto">Variable width content</Col>
+                <Col xs lg={2}>
+                    3 of 3
+                </Col>
+            </Row>
+            <Row>
+                <Col>1 of 3</Col>
+                <Col md="auto">Variable width content</Col>
+                <Col xs lg={2}>
+                    3 of 3
+                </Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ## Responsive classes
 
@@ -272,70 +281,75 @@ however you see fit.
 For grids that are the same from the smallest of devices to the largest, use the `xs` prop or leave
 it out for an equal-width column.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col>col</Col>
-            <Col>col</Col>
-            <Col>col</Col>
-            <Col>col</Col>
-        </Row>
-        <Row>
-            <Col xs={8}>col-8</Col>
-            <Col xs={4}>col-4</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                {[1, 2, 3, 4].map(index => (
+                    <Col key={index}>col</Col>
+                ))}
+            </Row>
+            <Row>
+                <Col xs={8}>col-8</Col>
+                <Col xs={4}>col-4</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Stacked to horizontal
 
 Using a single set of `sm` props, you can create a basic grid system that starts out stacked and
 becomes horizontal at the small breakpoint (`sm`).
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col sm={8}>sm:col-8</Col>
-            <Col sm={4}>sm:col-4</Col>
-        </Row>
-        <Row>
-            <Col sm>sm:col</Col>
-            <Col sm>sm:col</Col>
-            <Col sm>sm:col</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col sm={8}>sm:col-8</Col>
+                <Col sm={4}>sm:col-4</Col>
+            </Row>
+            <Row>
+                <Col sm>sm:col</Col>
+                <Col sm>sm:col</Col>
+                <Col sm>sm:col</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Mix and match
 
 Don't want your columns to simply stack in some grid tiers? Use a combination of different props for
 each tier as needed. See the example below for a better idea of how it all works.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col md={8}>.md:col-8</Col>
-            <Col xs={6} md={4}>
-                {'.col-6 .md:col-4'}
-            </Col>
-        </Row>
-        <Row>
-            <Col xs={6} md={4}>
-                {'.col-6 .md:col-4'}
-            </Col>
-            <Col xs={6} md={4}>
-                {'.col-6 .md:col-4'}
-            </Col>
-            <Col xs={6} md={4}>
-                {'.col-6 .md:col-4'}
-            </Col>
-        </Row>
-        <Row>
-            <Col xs={6}>.col-6</Col>
-            <Col xs={6}>.col-6</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col md={8}>.md:col-8</Col>
+                <Col xs={6} md={4}>
+                    {'.col-6 .md:col-4'}
+                </Col>
+            </Row>
+            <Row>
+                <Col xs={6} md={4}>
+                    {'.col-6 .md:col-4'}
+                </Col>
+                <Col xs={6} md={4}>
+                    {'.col-6 .md:col-4'}
+                </Col>
+                <Col xs={6} md={4}>
+                    {'.col-6 .md:col-4'}
+                </Col>
+            </Row>
+            <Row>
+                <Col xs={6}>.col-6</Col>
+                <Col xs={6}>.col-6</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Offsets and ordering
 
@@ -343,18 +357,20 @@ Pass a responsive object to a `Col` breakpoint prop to combine a column span wit
 visual order. Each option is independent, so you can also set only an offset or order at a
 breakpoint. Order accepts a number, `"first"`, or `"last"`.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col xs={6}>Unordered column</Col>
-            <Col md={{ span: 4, offset: 2, order: 'last' }}>Offset and reordered column</Col>
-        </Row>
-        <Row>
-            <Col sm={{ offset: 2 }}>Offset auto-layout column</Col>
-            <Col sm={{ order: 'first' }}>First on small screens and up</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col xs={6}>Unordered column</Col>
+                <Col md={{ span: 4, offset: 2, order: 'last' }}>Offset and reordered column</Col>
+            </Row>
+            <Row>
+                <Col sm={{ offset: 2 }}>Offset auto-layout column</Col>
+                <Col sm={{ order: 'first' }}>First on small screens and up</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ### Row columns
 
@@ -362,70 +378,78 @@ Set `xs`, `sm`, `md`, `lg`, `xl`, or `2xl` on `Row` to control the number of col
 breakpoint. This is a shortcut for setting each column's width; use `xs="auto"` to give columns
 their natural width.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs={2}>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs={2}>
+                {[1, 2, 3, 4].map(index => (
+                    <Col key={index}>Column</Col>
+                ))}
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs={3}>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs={3}>
+                {[1, 2, 3, 4].map(index => (
+                    <Col key={index}>Column</Col>
+                ))}
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs="auto">
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs="auto">
+                {[1, 2, 3, 4].map(index => (
+                    <Col key={index}>Column</Col>
+                ))}
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs={4}>
-            {Array.from({ length: 4 }, (_, index) => (
-                <Col key={index}>Column</Col>
-            ))}
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs={4}>
+                {Array.from({ length: 4 }, (_, index) => (
+                    <Col key={index}>Column</Col>
+                ))}
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs={4}>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col xs={6}>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs={4}>
+                <Col>Column</Col>
+                <Col>Column</Col>
+                <Col xs={6}>Column</Col>
+                <Col>Column</Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row xs={1} sm={2} md={4}>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-            <Col>Column</Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row xs={1} sm={2} md={4}>
+                {[1, 2, 3, 4].map(index => (
+                    <Col key={index}>Column</Col>
+                ))}
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 ## Nesting
 
@@ -433,23 +457,25 @@ To nest your content with the default grid, add a new `Row` and set of columns w
 column. Nested rows should include a set of columns that add up to 12 or fewer (it is not required
 that you use all 12 available columns). Nested rows fit inside the parent column's content box.
 
-<div className={style.gridRow}>
-    <Container className="text-center">
-        <Row>
-            <Col sm={3}>Level 1: .sm:col-3</Col>
-            <Col sm={9}>
-                <Row>
-                    <Col xs={8} sm={6}>
-                        {'Level 2: .col-8 .sm:col-6'}
-                    </Col>
-                    <Col xs={4} sm={6}>
-                        {'Level 2: .col-4 .sm:col-6'}
-                    </Col>
-                </Row>
-            </Col>
-        </Row>
-    </Container>
-</div>
+<CodeExample>
+    <div className={style.gridRow}>
+        <Container className="text-center">
+            <Row>
+                <Col sm={3}>Level 1: .sm:col-3</Col>
+                <Col sm={9}>
+                    <Row>
+                        <Col xs={8} sm={6}>
+                            {'Level 2: .col-8 .sm:col-6'}
+                        </Col>
+                        <Col xs={4} sm={6}>
+                            {'Level 2: .col-4 .sm:col-6'}
+                        </Col>
+                    </Row>
+                </Col>
+            </Row>
+        </Container>
+    </div>
+</CodeExample>
 
 When migrating from older grid gutters, add any desired content padding to an inner wrapper and
 remove wrappers used only to clip gutter overflow. Container padding is unchanged. A full-width

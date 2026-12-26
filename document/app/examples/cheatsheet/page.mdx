@@ -14,6 +14,7 @@ import {
     CardBody,
     CardFooter,
     CardHeader,
+    CardImage,
     CardText,
     CardTitle
 } from '../../../../source/Base/Card';
@@ -227,8 +228,7 @@ export const navigationGroups = [
                 {navigationGroups.map(({ id, title, links }) => (
                     <li key={id} className="my-2">
                         <CollapseToggle
-                            className="btn d-inline-flex align-items-center border-0"
-                            variant={false}
+                            className="d-inline-flex align-items-center border-0"
                             target={`#${id}-collapse`}
                         >
                             <Icon name="chevron-right" className="me-1" />
@@ -973,13 +973,14 @@ export const navigationGroups = [
                         <Col key={variant}>
                             <Card>
                                 {variant === 'image' && (
-                                    <ExamplePlaceholder
+                                    <CardImage
+                                        as={ExamplePlaceholder}
+                                        placement="top"
                                         width="100%"
                                         height="180"
-                                        className="card-img-top"
                                     >
                                         Image cap
-                                    </ExamplePlaceholder>
+                                    </CardImage>
                                 )}
                                 {variant === 'featured' && <CardHeader>Featured</CardHeader>}
                                 {variant === 'horizontal' ? (

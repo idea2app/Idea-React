@@ -157,7 +157,7 @@ For the current alpha release, use `idea-react@next` instead of `idea-react`.
 
 ### `tsconfig.json`
 
-Compatible with MobX 6/7:
+Compatible with MobX 6.11+ and 7:
 
 ```json
 {

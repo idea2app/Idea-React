@@ -296,16 +296,13 @@ Enable filtering with `search`. The component adds a search input and no-results
 
 <CodeExample>
     <ButtonCombobox name="country" placeholder="Select a country…" search>
-        <ComboboxOption value="us">United States</ComboboxOption>
-        <ComboboxOption value="uk">United Kingdom</ComboboxOption>
-        <ComboboxOption value="ca">Canada</ComboboxOption>
-        <ComboboxOption value="au">Australia</ComboboxOption>
-        <ComboboxOption value="de">Germany</ComboboxOption>
-        <ComboboxOption value="fr">France</ComboboxOption>
-        <ComboboxOption value="jp">Japan</ComboboxOption>
-        <ComboboxOption value="br">Brazil</ComboboxOption>
-        <ComboboxOption value="in">India</ComboboxOption>
-        <ComboboxOption value="mx">Mexico</ComboboxOption>
+        {[
+            ['us', 'United States'], ['uk', 'United Kingdom'], ['ca', 'Canada'],
+            ['au', 'Australia'], ['de', 'Germany'], ['fr', 'France'], ['jp', 'Japan'],
+            ['br', 'Brazil'], ['in', 'India'], ['mx', 'Mexico']
+        ].map(([value, label]) => (
+            <ComboboxOption key={value} value={value}>{label}</ComboboxOption>
+        ))}
     </ButtonCombobox>
 </CodeExample>
 
@@ -315,21 +312,12 @@ Set `multiple` for multi-select behavior. Selected items are toggled on click an
 
 <CodeExample>
     <ButtonCombobox name="skills" placeholder="Select skills…" multiple>
-        <ComboboxOption value="html" checkedIcon>
-            HTML
-        </ComboboxOption>
-        <ComboboxOption value="css" checkedIcon>
-            CSS
-        </ComboboxOption>
-        <ComboboxOption value="js" checkedIcon>
-            JavaScript
-        </ComboboxOption>
-        <ComboboxOption value="python" checkedIcon>
-            Python
-        </ComboboxOption>
-        <ComboboxOption value="ruby" checkedIcon>
-            Ruby
-        </ComboboxOption>
+        {[
+            ['html', 'HTML'], ['css', 'CSS'], ['js', 'JavaScript'],
+            ['python', 'Python'], ['ruby', 'Ruby']
+        ].map(([value, label]) => (
+            <ComboboxOption key={value} value={value} checkedIcon>{label}</ComboboxOption>
+        ))}
     </ButtonCombobox>
 </CodeExample>
 

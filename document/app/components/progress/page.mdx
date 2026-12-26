@@ -21,17 +21,11 @@ Use `Progress` and `ProgressStack` to display progress bars, including stacked b
 
 Put that all together, and you have the following examples.
 
-`Progress` generates both elements and the value attributes from `value`, `min`, and `max`.
-Provide an accessible name; pass labels as children and inner-bar utilities through `barProps`.
-`ProgressStack` uses CSS to place each segment’s calculated width on its outer element.
-
 <CodeExample>
     <Stack gap={3}>
-        <Progress value={0.0} aria-label="Basic example" />
-        <Progress value={25.0} aria-label="Basic example" />
-        <Progress value={50.0} aria-label="Basic example" />
-        <Progress value={75.0} aria-label="Basic example" />
-        <Progress value={100.0} aria-label="Basic example" />
+        {[0, 25, 50, 75, 100].map(value => (
+            <Progress key={value} value={value} aria-label="Basic example" />
+        ))}
     </Stack>
 </CodeExample>
 
@@ -84,18 +78,14 @@ Set `theme` on `Progress` to choose a theme color for its bar. For custom colors
 
 <CodeExample>
     <Stack gap={3}>
-        <Progress
-            value={25.0}
-            barProps={{ className: 'bg-success' }}
-            aria-label="Success example"
-        />
-        <Progress value={50.0} barProps={{ className: 'bg-info' }} aria-label="Info example" />
-        <Progress
-            value={75.0}
-            barProps={{ className: 'bg-warning' }}
-            aria-label="Warning example"
-        />
-        <Progress value={100.0} barProps={{ className: 'bg-danger' }} aria-label="Danger example" />
+        {['success', 'info', 'warning', 'danger'].map((theme, index) => (
+            <Progress
+                key={theme}
+                value={(index + 1) * 25}
+                barProps={{ className: `bg-${theme}` }}
+                aria-label={`${theme[0].toUpperCase() + theme.slice(1)} example`}
+            />
+        ))}
     </Stack>
 </CodeExample>
 
@@ -105,18 +95,16 @@ If you’re adding labels to progress bars with a custom background color, make 
 
 <CodeExample>
     <Stack gap={3}>
-        <Progress value={25.0} theme="success" aria-label="Success example">
-            25%
-        </Progress>
-        <Progress value={50.0} theme="info" aria-label="Info example">
-            50%
-        </Progress>
-        <Progress value={75.0} theme="warning" aria-label="Warning example">
-            75%
-        </Progress>
-        <Progress value={100.0} theme="danger" aria-label="Danger example">
-            100%
-        </Progress>
+        {['success', 'info', 'warning', 'danger'].map((theme, index) => (
+            <Progress
+                key={theme}
+                value={(index + 1) * 25}
+                theme={theme}
+                aria-label={`${theme[0].toUpperCase() + theme.slice(1)} example`}
+            >
+                {(index + 1) * 25}%
+            </Progress>
+        ))}
     </Stack>
 </CodeExample>
 
@@ -145,30 +133,15 @@ Set `striped` on `Progress` to apply a gradient stripe over the bar's background
 <CodeExample>
     <Stack gap={3}>
         <Progress value={10.0} striped aria-label="Default striped example" />
-        <Progress
-            value={25.0}
-            striped
-            barProps={{ className: 'bg-success' }}
-            aria-label="Success striped example"
-        />
-        <Progress
-            value={50.0}
-            striped
-            barProps={{ className: 'bg-info' }}
-            aria-label="Info striped example"
-        />
-        <Progress
-            value={75.0}
-            striped
-            barProps={{ className: 'bg-warning' }}
-            aria-label="Warning striped example"
-        />
-        <Progress
-            value={100.0}
-            striped
-            barProps={{ className: 'bg-danger' }}
-            aria-label="Danger striped example"
-        />
+        {['success', 'info', 'warning', 'danger'].map((theme, index) => (
+            <Progress
+                key={theme}
+                value={(index + 1) * 25}
+                striped
+                barProps={{ className: `bg-${theme}` }}
+                aria-label={`${theme[0].toUpperCase() + theme.slice(1)} striped example`}
+            />
+        ))}
     </Stack>
 </CodeExample>
 

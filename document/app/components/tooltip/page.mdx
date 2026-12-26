@@ -1,6 +1,5 @@
-import { Button } from '../../../../source/Base/Button';
 import { Icon } from '../../../../source/Extension/Icon';
-import { OverlayBox } from '../../../../source/Extension/OverlayBox';
+import { Tooltip } from '../../../../source/Base/Tooltip';
 import styles from '../../../component/Document/OverlayGuideDemo/style.module.css';
 import { DocumentLayout } from '../../../component/Document/Layout';
 import { CodeExample } from '../../../component/Document/Example';
@@ -9,29 +8,27 @@ import { CodeExample } from '../../../component/Document/Example';
 
 # Tooltips
 
-Custom replacement for browser tooltips—themed with CSS variables and positioned by Idea React’s [`OverlayBox`][1].
+`Tooltip` renders Bootstrap tooltip markup. Use Idea React’s [`OverlayBox`][1] for hover and focus
+triggers, positioning, and dismissal.
 
 ## Overview
 
-Hover the button below to see a tooltip. By default, the tooltip will appear above their trigger element (the child of [`OverlayBox`][1]).
+`Tooltip` renders the tip itself; by default it points above its content.
 
 <CodeExample>
-    <OverlayBox title="Tooltip on top">
-        <Button variant="solid" theme="secondary">
-            Hover me
-        </Button>
-    </OverlayBox>
+    <Tooltip className="position-relative">Tooltip on top</Tooltip>
 </CodeExample>
 
 Things to know when using tooltips with [`OverlayBox`][1]:
 
-- Provide a non-empty `title` so the tooltip has a meaningful accessible description.
-- Specify `container="body"` to avoid rendering problems in more complex components (like our input groups, button groups, etc).
+- Provide meaningful, non-empty tooltip content.
+- Specify `container="body"` to avoid rendering problems in more complex components, such as input
+  groups and button groups.
 - Triggering tooltips on hidden elements will not work.
-- Tooltips for `disabled` elements must be triggered on a wrapper element.
-- When triggered from links whose text spans multiple lines, tooltips will be centered. Use `white-space: nowrap` in the link's styles to avoid this behavior.
-- Unmount [`OverlayBox`][1] together with its trigger so the tooltip and positioning listeners are cleaned up.
-- Tooltips can be triggered thanks to an element inside a shadow DOM.
+- Trigger tooltips for disabled elements from a wrapper.
+- When triggered from links whose text spans multiple lines, tooltips are centered. Use
+  `white-space: nowrap` on the link to avoid this behavior.
+- Tooltips can be triggered from an element inside a shadow DOM.
 
 Got all that? Great, let’s see how they work with some examples.
 
@@ -43,168 +40,83 @@ The animation effect of this component is dependent on the `prefers-reduced-moti
 
 ### Tooltips on links
 
-Hover over the links below to see tooltips:
+Associate a static `Tooltip` with a link using `aria-describedby`. Link-triggered behavior is
+provided by [`OverlayBox`][1].
 
 <CodeExample>
-    <p className="text-body-secondary">
-        Placeholder text to demonstrate some{' '}
-        <OverlayBox title="Default tooltip">
-            <a href="#tooltips-on-links">inline links</a>
-        </OverlayBox>{' '}
-        with tooltips. This is now just filler, no killer. Content placed here just to mimic the
-        presence of{' '}
-        <OverlayBox title="Another tooltip">
-            <a href="#tooltips-on-links">real text</a>
-        </OverlayBox>
-        . And all that to give you an idea of how tooltips would look when used in real-world
-        situations. So hopefully you’ve now seen how{' '}
-        <OverlayBox title="Another one here too">
-            <a href="#tooltips-on-links">these tooltips on links</a>
-        </OverlayBox>{' '}
-        can work in practice, once you use them on{' '}
-        <OverlayBox title="The last tip!">
-            <a href="#tooltips-on-links">your own</a>
-        </OverlayBox>{' '}
-        site or project.
-    </p>
+    <div>
+        <a href="#tooltips-on-links" aria-describedby="link-tooltip">
+            inline link
+        </a>
+        <Tooltip id="link-tooltip" className="position-relative">
+            Default tooltip
+        </Tooltip>
+    </div>
 </CodeExample>
 
-Use the `title` prop on [`OverlayBox`][1], rather than the native `title` attribute on the trigger, to avoid duplicate browser tooltips.
+To avoid duplicate browser tooltips, set the `title` prop on [`OverlayBox`][1] instead of the
+trigger’s native `title` attribute.
 
 ### Custom tooltips
 
-You can customize the appearance of tooltips using [CSS variables][2]. We pass a CSS module class through `overlayClassName` to scope our custom appearance and use it to override a local CSS variable.
+You can customize the appearance of tooltips using [CSS variables][2]. Pass a CSS module class
+through `className` to scope your overrides.
 
 <CodeExample>
-    <OverlayBox
-        title="This top tooltip is themed via CSS variables."
-        overlayClassName={styles.tooltip}
-    >
-        <Button variant="solid" theme="secondary">
-            Custom tooltip
-        </Button>
-    </OverlayBox>
+    <Tooltip className={`${styles.tooltip} position-relative`}>
+        This tooltip is themed via CSS variables.
+    </Tooltip>
 </CodeExample>
 
 ### Placement
 
-Set `placement` to change the direction. Hover over the buttons below to see the four tooltips directions: top, right, bottom, and left. Directions are mirrored when using Bootstrap in RTL.
+Set `placement` to change the direction. The four options are top, right, bottom, and left.
+Directions are mirrored when using Bootstrap in RTL.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
-        <OverlayBox title="Tooltip on top" placement="top">
-            <Button variant="solid" theme="secondary">
-                Tooltip on top
-            </Button>
-        </OverlayBox>
-        <OverlayBox title="Tooltip on right" placement="right">
-            <Button variant="solid" theme="secondary">
-                Tooltip on right
-            </Button>
-        </OverlayBox>
-        <OverlayBox title="Tooltip on bottom" placement="bottom">
-            <Button variant="solid" theme="secondary">
-                Tooltip on bottom
-            </Button>
-        </OverlayBox>
-        <OverlayBox title="Tooltip on left" placement="left">
-            <Button variant="solid" theme="secondary">
-                Tooltip on left
-            </Button>
-        </OverlayBox>
+        {['top', 'right', 'bottom', 'left'].map(placement => (
+            <Tooltip key={placement} className="position-relative" placement={placement}>
+                Tooltip on {placement}
+            </Tooltip>
+        ))}
     </div>
 </CodeExample>
 
 ### Responsive placement
 
-Change placement at different breakpoints using `responsivePlacement={{ md: 'right', lg: 'bottom' }}`, where each breakpoint is one of `sm`, `md`, `lg`, `xl`, or `2xl`.
-
-<CodeExample>
-    <div className="d-flex flex-wrap gap-3">
-        <OverlayBox
-            title="Responsive tooltip"
-            placement="top"
-            responsivePlacement={{ md: 'right', lg: 'bottom' }}
-        >
-            <Button variant="solid" theme="secondary">
-                Top → md:right → lg:bottom
-            </Button>
-        </OverlayBox>
-        <OverlayBox title="Responsive tooltip" placement="left" responsivePlacement={{ lg: 'top' }}>
-            <Button variant="solid" theme="secondary">
-                Left → lg:top
-            </Button>
-        </OverlayBox>
-    </div>
-</CodeExample>
-
-Resize your browser to see the tooltip placement change at different breakpoints.
+`Tooltip` accepts one `placement` at a time. [`OverlayBox`][1] supports responsive placement with
+breakpoint prefixes such as `responsivePlacement={{ md: 'right', lg: 'bottom' }}`. See the
+[OverlayBox guide][1] for a working example.
 
 ### Custom HTML
 
 And with custom HTML added:
 
 <CodeExample>
-    <OverlayBox
-        title={
-            <>
-                <em>Tooltip</em> <u>with</u> <b>HTML</b>
-            </>
-        }
-    >
-        <Button variant="solid" theme="secondary">
-            Tooltip with HTML
-        </Button>
-    </OverlayBox>
+    <Tooltip className="position-relative">
+        <em>Tooltip</em> <u>with</u> <b>HTML</b>
+    </Tooltip>
 </CodeExample>
 
 With an icon (rendered through [`Icon`][3]):
 
 <CodeExample>
-    <OverlayBox
-        title={
-            <>
-                <Icon name="heart-fill" /> Tooltip with an icon
-            </>
-        }
-    >
-        <Button variant="solid" theme="secondary">
-            Tooltip with icon
-        </Button>
-    </OverlayBox>
+    <Tooltip className="position-relative">
+        <Icon name="heart-fill" /> Tooltip with an icon
+    </Tooltip>
 </CodeExample>
 
 ### Interactive tooltips
 
-Move the pointer onto the tip to reach interactive content inside it, such as a link. The tooltip stays open while the pointer is over the trigger or the tip. It hides when the pointer leaves both, or when you press the <kbd>Escape</kbd> key. This helps satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion.
-
-<CodeExample>
-    <OverlayBox
-        title={
-            <>
-                Need more details? <a href="#interactive-tooltips">Read the documentation</a>.
-            </>
-        }
-    >
-        <Button variant="solid" theme="secondary">
-            Interactive tooltip
-        </Button>
-    </OverlayBox>
-</CodeExample>
+`Tooltip` does not manage pointer movement or dismissal. For an interactive tip that remains open
+while users move onto its content and closes on <kbd>Escape</kbd>, use [`OverlayBox`][1]. This helps
+satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion.
 
 ### Disabled elements
 
-Disabled controls are not interactive, so users cannot focus, hover, or click them to trigger a tooltip. As a workaround, place the control inside a keyboard-focusable wrapper and use that wrapper as the [`OverlayBox`][1] trigger.
-
-<CodeExample>
-    <OverlayBox title="Disabled tooltip">
-        <span className="d-inline-block rounded-3" tabIndex={0}>
-            <Button variant="solid" theme="primary" disabled>
-                Disabled button
-            </Button>
-        </span>
-    </OverlayBox>
-</CodeExample>
+Disabled controls cannot trigger a tooltip. When using [`OverlayBox`][1], place the control in a
+keyboard-focusable child wrapper and use that wrapper as the trigger.
 
 ## CSS
 
@@ -231,46 +143,92 @@ Local CSS custom properties expose the component’s colors, spacing, borders, a
 
 ## Usage
 
-`OverlayBox` accepts `onShow`, `onInserted`, `onShown`, `onHide`, and `onHidden` for tooltip events. Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
+`Tooltip` renders markup only and does not initialize a Bootstrap JavaScript plugin. Use
+[`OverlayBox`][1] when you need trigger behavior, positioning, and lifecycle callbacks.
+
+The static component has no Floating UI boundary option. [`OverlayBox`][1] adjusts placement within
+the viewport; configure its `padding`, `offset`, `flip`, and `container` props as needed.
 
 ### Delegated tooltips
 
-To enable tooltips on many triggers at once—including elements added to the DOM later—render an [`OverlayBox`][1] for each trigger in your React list. React mounts and removes the overlays with their triggers; no selector-based plugin initialization is needed.
+Bootstrap's selector-based plugin delegation is not needed in React. To add tooltip behavior to
+multiple or dynamically rendered triggers, render an [`OverlayBox`][1] for each item. See the
+[OverlayBox guide][1] for interactive examples. The native component can also render repeated
+tooltip panels:
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-3">
         {['First', 'Second', 'Third'].map(label => (
-            <OverlayBox key={label} title={`${label} tooltip`}>
-                <Button variant="solid" theme="secondary">
-                    {label} trigger
-                </Button>
-            </OverlayBox>
+            <Tooltip key={label} className="position-relative">
+                {label} tooltip
+            </Tooltip>
         ))}
     </div>
 </CodeExample>
 
+### Via data attributes
+
+The static `Tooltip` component does not read Bootstrap `data-bs-*` attributes. Use its React props
+or [`OverlayBox`][1] for trigger behavior:
+
+| Bootstrap attribute    | React API                                             |
+| ---------------------- | ----------------------------------------------------- |
+| `data-bs-toggle`       | Use [`OverlayBox`][1] for trigger behavior.           |
+| `data-bs-title`        | `OverlayBox.title` or `Tooltip.children`              |
+| `data-bs-placement`    | `placement`                                           |
+| `data-bs-trigger`      | `OverlayBox.trigger`                                  |
+| `data-bs-custom-class` | `className` or `OverlayBox.overlayClassName`          |
+| `data-bs-html`         | Pass React nodes; string content is escaped by React. |
+| `data-bs-container`    | `OverlayBox.container`                                |
+
 ### Markup
 
-Wrap the trigger in [`OverlayBox`][1] and provide its `title`. It renders the `Tooltip` markup, places it relative to the trigger, and connects it with `aria-describedby`.
+`Tooltip` renders the tip content and markup. To position it relative to a trigger and connect it
+with `aria-describedby`, use [`OverlayBox`][1]. The wrapper also manages hiding the tip when it is
+closed or unmounted.
 
-**Keep tooltips accessible to keyboard and assistive technology users** by only adding them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While other HTML elements can be made focusable by adding `tabIndex={0}`, this can create annoying and confusing tab stops on non-interactive elements for keyboard users, and most assistive technologies currently do not announce tooltips in this situation. Additionally, do not rely solely on `hover` as the trigger for your tooltips as this will make them impossible to trigger for keyboard users.
+**Keep trigger-based tooltips accessible to keyboard and assistive technology users** by attaching them to HTML elements that are traditionally keyboard-focusable and interactive (such as links or form controls). While other elements can be made focusable by adding `tabIndex={0}`, this can create confusing tab stops. Do not rely solely on `hover` as the trigger; use [`OverlayBox`][1] to provide keyboard access.
 
-A shown tooltip can be dismissed by pressing the <kbd>Escape</kbd> key, helping satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion. The tooltip also stays open while the pointer moves onto the tip, so users can reach interactive content inside it. As with dropdown menus, a tooltip shown inside a dialog is dismissed on its own: the first <kbd>Escape</kbd> closes the tooltip and a subsequent one closes the dialog.
+A tooltip managed by [`OverlayBox`][1] can be dismissed by pressing <kbd>Escape</kbd>, helping
+satisfy the [WCAG 1.4.13 “Content on Hover or Focus”][4] success criterion. It also stays open
+while the pointer moves onto the tip, so users can reach interactive content. Inside a dialog, the
+first <kbd>Escape</kbd> closes the tooltip and a subsequent one closes the dialog.
+
+### Dependencies
+
+The examples use Bootstrap CSS, supplied by the documentation layout. `Tooltip` does not require
+Bootstrap's JavaScript plugin or Floating UI to render its markup.
 
 ### Options
 
-| [`OverlayBox`][1] prop | Default           | Description                                                           |
-| ---------------------- | ----------------- | --------------------------------------------------------------------- |
-| `title`                | required          | Tooltip text or rich React content.                                   |
-| `trigger`              | hover and focus   | Choose `"click"`, `"hover"`, `"focus"`, or a combination as an array. |
-| `placement`            | `"top"`           | Preferred direction: `top`, `right`, `bottom`, or `left`.             |
-| `responsivePlacement`  | —                 | Override direction at named breakpoints.                              |
-| `container`            | alongside trigger | A selector, DOM element, or callback returning an element.            |
-| `delay`                | `0`               | Show/hide delay in milliseconds, or `{ show: 500, hide: 100 }`.       |
-| `offset`               | `8`               | Distance from the trigger, or a `[crossAxis, mainAxis]` pair.         |
-| `padding`              | `8`               | Viewport inset for overflow avoidance.                                |
-| `flip`                 | `true`            | Flip direction when space is constrained.                             |
-| `overlayClassName`     | —                 | Apply a CSS module class to the tooltip.                              |
+| Prop        | Type                                     | Default | Description                               |
+| ----------- | ---------------------------------------- | ------- | ----------------------------------------- |
+| `children`  | `ReactNode`                              | —       | Tooltip text or rich React content.       |
+| `placement` | `'top' \| 'right' \| 'bottom' \| 'left'` | `'top'` | Side indicated by the tooltip arrow.      |
+| `show`      | `boolean`                                | `true`  | Adds the visible state; `false` hides it. |
+| `className` | `string`                                 | —       | Class names applied to the root element.  |
+
+The component also accepts standard `div` props and an `as` prop to choose its root element.
+
+### Methods
+
+`Tooltip` has no imperative methods. Set `show` or render it conditionally to control visibility.
+Use [`OverlayBox`][1] when visibility should respond to user interactions.
+
+### Events
+
+`Tooltip` does not emit Bootstrap plugin events. [`OverlayBox`][1] forwards the corresponding
+lifecycle callbacks:
+
+| Bootstrap event       | `OverlayBox` prop |
+| --------------------- | ----------------- |
+| `show.bs.tooltip`     | `onShow`          |
+| `inserted.bs.tooltip` | `onInserted`      |
+| `shown.bs.tooltip`    | `onShown`         |
+| `hide.bs.tooltip`     | `onHide`          |
+| `hidden.bs.tooltip`   | `onHidden`        |
+
+Call `preventDefault()` in `onShow` or `onHide` to cancel the operation.
 
 </DocumentLayout>
 

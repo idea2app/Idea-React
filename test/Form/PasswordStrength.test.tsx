@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { it, mock } from 'node:test';
+import { setTimeout } from 'node:timers/promises';
 
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { createRef } from 'react';
@@ -51,6 +52,23 @@ it('renders all static strength levels in segmented and bar shapes without JavaS
     assert.equal(meter.dataset.bsStrength, 'strong');
     assert.equal(meter.getAttribute('aria-valuenow'), '4');
     assert.equal(meter.children.length, 0);
+});
+
+it('cancels pending initialization when switching to static strength or unmounting', async () => {
+    const { default: Strength } = await import('bootstrap/js/src/strength.js');
+
+    const { rerender, unmount } = render(<PasswordStrength />);
+    const meter = screen.getByRole('meter');
+
+    rerender(<PasswordStrength strength="strong" />);
+    await setTimeout(0);
+    assert.equal(Strength.getInstance(meter), null);
+    assert.equal(meter.getAttribute('aria-valuetext'), 'strong');
+
+    rerender(<PasswordStrength />);
+    unmount();
+    await setTimeout(0);
+    assert.equal(Strength.getInstance(meter), null);
 });
 
 it('forwards strength changes and their scoring data', async () => {

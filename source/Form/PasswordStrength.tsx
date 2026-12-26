@@ -1,6 +1,7 @@
 'use client';
 
 import classNames from 'classnames';
+import { ignoreFlowCancellation, latest, waitFor } from 'mobx-restful';
 import { Component, ComponentPropsWithoutRef, forwardRef, Ref } from 'react';
 
 export type PasswordStrengthLevel = 'weak' | 'fair' | 'good' | 'strong';
@@ -40,11 +41,10 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
     private instanceElement?: HTMLDivElement;
     private passwordInput?: HTMLInputElement;
     private mounted = false;
-    private revision = 0;
 
     componentDidMount() {
         this.mounted = true;
-        this.initialize();
+        ignoreFlowCancellation(this.initialize());
     }
 
     componentDidUpdate(previousProps: PasswordStrengthProps) {
@@ -60,7 +60,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
             previousProps.showText !== this.props.showText
         ) {
             this.dispose();
-            this.initialize();
+            ignoreFlowCancellation(this.initialize());
         } else if (this.props.strength === undefined) this.handleInput();
     }
 
@@ -69,12 +69,11 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
         this.dispose();
     }
 
-    private initialize = async () => {
-        const revision = ++this.revision;
+    private initialize = latest(function* (this: PasswordStrengthComponent) {
         const element = this.meter;
         if (!element || this.props.strength !== undefined) return;
 
-        const { default: Strength } = await import('bootstrap/js/src/strength.js');
+        const { default: Strength } = yield* waitFor(import('bootstrap/js/src/strength.js'));
         const { input, minLength, messages, weights, thresholds, scorer } = this.props;
         const config = {
             ...(input !== undefined && { input }),
@@ -86,7 +85,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
             ...(thresholds !== undefined && { thresholds }),
             ...(scorer !== undefined && { scorer })
         };
-        if (!this.mounted || this.meter !== element || revision !== this.revision) return;
+        if (!this.mounted || this.meter !== element) return;
 
         this.instanceElement = element;
         element.addEventListener('strengthChange.bs.strength', this.handleStrengthChange);
@@ -102,7 +101,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
         this.passwordInput?.addEventListener('input', this.handleInput);
         this.passwordInput?.addEventListener('change', this.handleInput);
         this.handleInput();
-    };
+    });
 
     private handleInput = () => {
         const strength = this.instance?.getStrength();
@@ -117,7 +116,7 @@ class PasswordStrengthComponent extends Component<PasswordStrengthComponentProps
         this.props.onStrengthChange?.(event as PasswordStrengthEvent);
 
     private dispose = () => {
-        this.revision++;
+        this.initialize.cancel();
         this.instanceElement?.removeEventListener(
             'strengthChange.bs.strength',
             this.handleStrengthChange

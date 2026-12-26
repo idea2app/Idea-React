@@ -18,15 +18,11 @@ The most basic list group combines `ListGroup` with `ListGroupItem` children. Bu
 
 <CodeExample>
     <ListGroup>
-        <ListGroupItem>{'An item'}</ListGroupItem>
-
-        <ListGroupItem>{'A second item'}</ListGroupItem>
-
-        <ListGroupItem>{'A third item'}</ListGroupItem>
-
-        <ListGroupItem>{'A fourth item'}</ListGroupItem>
-
-        <ListGroupItem>{'And a fifth one'}</ListGroupItem>
+        {['An item', 'A second item', 'A third item', 'A fourth item', 'And a fifth one'].map(
+            label => (
+                <ListGroupItem key={label}>{label}</ListGroupItem>
+            )
+        )}
     </ListGroup>
 
 </CodeExample>
@@ -37,17 +33,13 @@ Set `active` on `ListGroupItem` to indicate the current selection.
 
 <CodeExample>
     <ListGroup>
-        <ListGroupItem active aria-current="true">
-            {'An active item'}
-        </ListGroupItem>
-
-        <ListGroupItem>{'A second item'}</ListGroupItem>
-
-        <ListGroupItem>{'A third item'}</ListGroupItem>
-
-        <ListGroupItem>{'A fourth item'}</ListGroupItem>
-
-        <ListGroupItem>{'And a fifth one'}</ListGroupItem>
+        {['An active item', 'A second item', 'A third item', 'A fourth item', 'And a fifth one'].map(
+            (label, index) => (
+                <ListGroupItem key={label} active={index === 0} aria-current={index === 0 || undefined}>
+                    {label}
+                </ListGroupItem>
+            )
+        )}
     </ListGroup>
 
 </CodeExample>
@@ -62,25 +54,25 @@ Do not use [`Button`][1] styles for list group items.
 
 <CodeExample>
     <ListGroup as="div">
-        <ListGroupItem action active href="#" aria-current="true">
-            {' The current link item '}
-        </ListGroupItem>
-
-        <ListGroupItem action href="#">
-            {'A second link item'}
-        </ListGroupItem>
-
-        <ListGroupItem action href="#">
-            {'A third link item'}
-        </ListGroupItem>
-
-        <ListGroupItem action href="#">
-            {'A fourth link item'}
-        </ListGroupItem>
-
-        <ListGroupItem action disabled href="#" aria-disabled="true">
-            {'A disabled link item'}
-        </ListGroupItem>
+        {[
+            'The current link item',
+            'A second link item',
+            'A third link item',
+            'A fourth link item',
+            'A disabled link item'
+        ].map((label, index) => (
+            <ListGroupItem
+                key={label}
+                action
+                active={index === 0}
+                disabled={index === 4}
+                href="#"
+                aria-current={index === 0 || undefined}
+                aria-disabled={index === 4 || undefined}
+            >
+                {label}
+            </ListGroupItem>
+        ))}
     </ListGroup>
 
 </CodeExample>
@@ -89,25 +81,24 @@ For button items, `ListGroupItem` passes `disabled` to the native button. Link i
 
 <CodeExample>
     <ListGroup as="div">
-        <ListGroupItem type="button" action active aria-current="true">
-            {' The current button '}
-        </ListGroupItem>
-
-        <ListGroupItem type="button" action>
-            {'A second button item'}
-        </ListGroupItem>
-
-        <ListGroupItem type="button" action>
-            {'A third button item'}
-        </ListGroupItem>
-
-        <ListGroupItem type="button" action>
-            {'A fourth button item'}
-        </ListGroupItem>
-
-        <ListGroupItem type="button" action disabled>
-            {'A disabled button item'}
-        </ListGroupItem>
+        {[
+            'The current button',
+            'A second button item',
+            'A third button item',
+            'A fourth button item',
+            'A disabled button item'
+        ].map((label, index) => (
+            <ListGroupItem
+                key={label}
+                type="button"
+                action
+                active={index === 0}
+                disabled={index === 4}
+                aria-current={index === 0 || undefined}
+            >
+                {label}
+            </ListGroupItem>
+        ))}
     </ListGroup>
 
 </CodeExample>
@@ -118,15 +109,11 @@ Set `flush` on `ListGroup` to remove some borders and rounded corners so its ite
 
 <CodeExample>
     <ListGroup flush>
-        <ListGroupItem>{'An item'}</ListGroupItem>
-
-        <ListGroupItem>{'A second item'}</ListGroupItem>
-
-        <ListGroupItem>{'A third item'}</ListGroupItem>
-
-        <ListGroupItem>{'A fourth item'}</ListGroupItem>
-
-        <ListGroupItem>{'And a fifth one'}</ListGroupItem>
+        {['An item', 'A second item', 'A third item', 'A fourth item', 'And a fifth one'].map(
+            label => (
+                <ListGroupItem key={label}>{label}</ListGroupItem>
+            )
+        )}
     </ListGroup>
 
 </CodeExample>
@@ -192,65 +179,15 @@ The responsive variants use [container queries][2], so place the list group in a
 
 <CodeExample>
     <Stack gap={3}>
-        <div className="contains-inline">
-            <ListGroup horizontal>
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
-
-        <div className="contains-inline">
-            <ListGroup horizontal="sm">
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
-
-        <div className="contains-inline">
-            <ListGroup horizontal="md">
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
-
-        <div className="contains-inline">
-            <ListGroup horizontal="lg">
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
-
-        <div className="contains-inline">
-            <ListGroup horizontal="xl">
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
-
-        <div className="contains-inline">
-            <ListGroup horizontal="2xl">
-                <ListGroupItem>{'An item'}</ListGroupItem>
-
-                <ListGroupItem>{'A second item'}</ListGroupItem>
-
-                <ListGroupItem>{'A third item'}</ListGroupItem>
-            </ListGroup>
-        </div>
+        {[true, 'sm', 'md', 'lg', 'xl', '2xl'].map(breakpoint => (
+            <div key={String(breakpoint)} className="contains-inline">
+                <ListGroup horizontal={breakpoint}>
+                    <ListGroupItem>{'An item'}</ListGroupItem>
+                    <ListGroupItem>{'A second item'}</ListGroupItem>
+                    <ListGroupItem>{'A third item'}</ListGroupItem>
+                </ListGroup>
+            </div>
+        ))}
     </Stack>
 
 </CodeExample>
@@ -276,29 +213,11 @@ Set the `theme` prop on `ListGroupItem` to give an item a contextual background 
 
 <CodeExample>
     <ListGroup>
-        <ListGroupItem>{'A simple default list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="primary">{'A simple primary list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="accent">{'A simple accent list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="secondary">
-            {'A simple secondary list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem theme="success">{'A simple success list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="danger">{'A simple danger list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="warning">{'A simple warning list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="info">{'A simple info list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="dark">{'A simple dark list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="light">{'A simple light list group item'}</ListGroupItem>
-
-        <ListGroupItem theme="inverse">{'A simple inverse list group item'}</ListGroupItem>
+        {['default', 'primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <ListGroupItem key={theme} theme={theme === 'default' ? undefined : theme}>
+                {`A simple ${theme} list group item`}
+            </ListGroupItem>
+        ))}
     </ListGroup>
 
 </CodeExample>
@@ -309,49 +228,11 @@ Theme colors also work with interactive `ListGroupItem` components. Notice the h
 
 <CodeExample>
     <ListGroup as="div">
-        <ListGroupItem action href="#">
-            {'A simple default list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="primary" href="#">
-            {'A simple primary list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="accent" href="#">
-            {'A simple accent list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="secondary" href="#">
-            {'A simple secondary list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="success" href="#">
-            {'A simple success list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="danger" href="#">
-            {'A simple danger list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="warning" href="#">
-            {'A simple warning list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="info" href="#">
-            {'A simple info list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="dark" href="#">
-            {'A simple dark list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="light" href="#">
-            {'A simple light list group item'}
-        </ListGroupItem>
-
-        <ListGroupItem action theme="inverse" href="#">
-            {'A simple inverse list group item'}
-        </ListGroupItem>
+        {['default', 'primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <ListGroupItem key={theme} action theme={theme === 'default' ? undefined : theme} href="#">
+                {`A simple ${theme} list group item`}
+            </ListGroupItem>
+        ))}
     </ListGroup>
 
 </CodeExample>

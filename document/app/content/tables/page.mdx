@@ -1,5 +1,6 @@
 import { Table } from '../../../../source/Content/Tables';
 
+import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
 <DocumentLayout active="tables" upstreamPath="content/tables/">
@@ -28,413 +29,8 @@ Due to the widespread use of tables across third-party widgets like calendars an
 
 Here is the default appearance of `Table`.
 
-<Table>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-## Variants
-
-Use theme color utilities through `className` to style a table, row, or cell. These adapt to color
-modes as well.
-
-<Table>
-    <thead>
-        <tr>
-            <th scope="col">Class</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">Default</th>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-        {[
-            ['primary', 'Primary'],
-            ['accent', 'Accent'],
-            ['secondary', 'Secondary'],
-            ['success', 'Success'],
-            ['danger', 'Danger'],
-            ['warning', 'Warning'],
-            ['info', 'Info'],
-            ['light', 'Light'],
-            ['dark', 'Dark'],
-            ['inverse', 'Inverse']
-        ].map(([theme, title]) => (
-            <tr key={theme} className={`theme-${theme}`}>
-                <th scope="row">{title}</th>
-                <td>Cell</td>
-                <td>Cell</td>
-            </tr>
-        ))}
-    </tbody>
-</Table>
-
-## Accented tables
-
-### Striped rows
-
-Use the `striped` prop to add zebra-striping to any table row within the `<tbody>`.
-
-<Table striped>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-### Striped columns
-
-Use the `stripedColumns` prop to add zebra-striping to any table column.
-
-<Table stripedColumns>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-These props can also be combined with table variants:
-
-<Table striped className="theme-success">
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-### Hoverable rows
-
-Add the `hover` prop to enable a hover state on table rows within a `<tbody>`.
-
-<Table hover>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-These hoverable rows can also be combined with the striped rows variant:
-
-<Table striped hover>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-### Active tables
-
-Highlight a row or cell by passing `className="table-active"` to it.
-
-<Table>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr className="table-active">
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td className="table-active">@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-## How do the variants and accented tables work?
-
-For the accented tables (striped rows, striped columns, hoverable rows, and active tables), we start
-by setting the background of a table cell to `var(--bs-theme-bg-subtle, var(--bs-table-bg))`. The
-theme utility classes each set `--bs-theme-bg-subtle` and `--bs-theme-fg` on the table, row, or cell
-whose `className` includes the utility, and the cells inside pick them up. This way, we don't get
-into trouble if semi-transparent colors are used as table backgrounds.
-
-A box shadow is layered on top of any specified `background-color`, and the stripe, active, and hover
-factors mix the theme foreground into the cells. Text colors are generated the same way, and borders
-use `--bs-theme-border` when a theme class sets it, or `--bs-table-border-color` otherwise.
-
-## Table borders
-
-### Bordered tables
-
-Add the `bordered` prop for borders on all sides of the table and cells.
-
-<Table bordered>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-Pass border-color utilities through `className` to change colors:
-
-<Table bordered className="border-primary">
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-### Tables without borders
-
-Add the `borderless` prop for a table without borders.
-
-<Table borderless>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
-
-## Card-like tables
-
-Need a bordered, rounded table without nesting it in a card? Wrap the table and clip the corners.
-
-### With utilities
-
-Use border, border-radius, and overflow utilities through the wrapper's `className`. Pass a margin
-utility through `Table`'s `className` to remove its bottom margin.
-
-<div className="border rounded overflow-hidden">
-    <Table striped className="mb-0">
+<CodeExample>
+    <Table>
         <thead>
             <tr>
                 <th scope="col">#</th>
@@ -464,114 +60,549 @@ utility through `Table`'s `className` to remove its bottom margin.
             </tr>
         </tbody>
     </Table>
-</div>
+</CodeExample>
+
+## Variants
+
+Use theme color utilities through `className` to style a table, row, or cell. These adapt to color
+modes as well.
+
+<CodeExample>
+    <Table>
+        <thead>
+            <tr>
+                <th scope="col">Class</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Default</th>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+            {[
+                ['primary', 'Primary'],
+                ['accent', 'Accent'],
+                ['secondary', 'Secondary'],
+                ['success', 'Success'],
+                ['danger', 'Danger'],
+                ['warning', 'Warning'],
+                ['info', 'Info'],
+                ['light', 'Light'],
+                ['dark', 'Dark'],
+                ['inverse', 'Inverse']
+            ].map(([theme, title]) => (
+                <tr key={theme} className={`theme-${theme}`}>
+                    <th scope="row">{title}</th>
+                    <td>Cell</td>
+                    <td>Cell</td>
+                </tr>
+            ))}
+        </tbody>
+    </Table>
+</CodeExample>
+
+## Accented tables
+
+### Striped rows
+
+Use the `striped` prop to add zebra-striping to any table row within the `<tbody>`.
+
+<CodeExample>
+    <Table striped>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+### Striped columns
+
+Use the `stripedColumns` prop to add zebra-striping to any table column.
+
+<CodeExample>
+    <Table stripedColumns>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+These props can also be combined with table variants:
+
+<CodeExample>
+    <Table striped className="theme-success">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+### Hoverable rows
+
+Add the `hover` prop to enable a hover state on table rows within a `<tbody>`.
+
+<CodeExample>
+    <Table hover>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+These hoverable rows can also be combined with the striped rows variant:
+
+<CodeExample>
+    <Table striped hover>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+### Active tables
+
+Highlight a row or cell by passing `className="table-active"` to it.
+
+<CodeExample>
+    <Table>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr className="table-active">
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td className="table-active">@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+## How do the variants and accented tables work?
+
+For the accented tables (striped rows, striped columns, hoverable rows, and active tables), we start
+by setting the background of a table cell to `var(--bs-theme-bg-subtle, var(--bs-table-bg))`. The
+theme utility classes each set `--bs-theme-bg-subtle` and `--bs-theme-fg` on the table, row, or cell
+whose `className` includes the utility, and the cells inside pick them up. This way, we don't get
+into trouble if semi-transparent colors are used as table backgrounds.
+
+A box shadow is layered on top of any specified `background-color`, and the stripe, active, and hover
+factors mix the theme foreground into the cells. Text colors are generated the same way, and borders
+use `--bs-theme-border` when a theme class sets it, or `--bs-table-border-color` otherwise.
+
+## Table borders
+
+### Bordered tables
+
+Add the `bordered` prop for borders on all sides of the table and cells.
+
+<CodeExample>
+    <Table bordered>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+Pass border-color utilities through `className` to change colors:
+
+<CodeExample>
+    <Table bordered className="border-primary">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+### Tables without borders
+
+Add the `borderless` prop for a table without borders.
+
+<CodeExample>
+    <Table borderless>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
+
+## Card-like tables
+
+Need a bordered, rounded table without nesting it in a card? Wrap the table and clip the corners.
+
+### With utilities
+
+Use border, border-radius, and overflow utilities through the wrapper's `className`. Pass a margin
+utility through `Table`'s `className` to remove its bottom margin.
+
+<CodeExample>
+    <div className="border rounded overflow-hidden">
+        <Table striped className="mb-0">
+            <thead>
+                <tr>
+                    <th scope="col">#</th>
+                    <th scope="col">First</th>
+                    <th scope="col">Last</th>
+                    <th scope="col">Handle</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <th scope="row">1</th>
+                    <td>Mark</td>
+                    <td>Otto</td>
+                    <td>@mdo</td>
+                </tr>
+                <tr>
+                    <th scope="row">2</th>
+                    <td>Jacob</td>
+                    <td>Thornton</td>
+                    <td>@fat</td>
+                </tr>
+                <tr>
+                    <th scope="row">3</th>
+                    <td>John</td>
+                    <td>Doe</td>
+                    <td>@social</td>
+                </tr>
+            </tbody>
+        </Table>
+    </div>
+</CodeExample>
 
 ### With a card wrapper
 
 Set `card` on `Table` to add a wrapper that rounds corners like a card, clips cell backgrounds,
 and removes the last row's bottom border so it does not stack on the wrapper.
 
-<Table card hover>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table card hover>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Small tables
 
 Set the `small` prop on `Table` to make it more compact by cutting all cell padding in half.
 
-<Table small>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table small>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Table group dividers
 
 Add `className="table-group-divider"` to a row group to add a thicker, darker border between table
 groups. Customize its color with the `border-top-color` style.
 
-<Table>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody className="table-group-divider">
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody className="table-group-divider">
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Vertical alignment
 
@@ -580,128 +611,132 @@ table and are aligned to the top by default. Set `verticalAlign` on `Table` to c
 alignment; vertical-alignment utility classes can still be passed through `className` on individual
 rows or cells.
 
-<Table responsive verticalAlign="middle">
-    <thead>
-        <tr>
-            <th scope="col" className="w-25">
-                Heading 1
-            </th>
-            <th scope="col" className="w-25">
-                Heading 2
-            </th>
-            <th scope="col" className="w-25">
-                Heading 3
-            </th>
-            <th scope="col" className="w-25">
-                Heading 4
-            </th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td>
-                This cell inherits <code>vertical-align: middle;</code> from the table
-            </td>
-            <td>
-                This cell inherits <code>vertical-align: middle;</code> from the table
-            </td>
-            <td>
-                This cell inherits <code>vertical-align: middle;</code> from the table
-            </td>
-            <td>
-                This here is some placeholder text, intended to take up quite a bit of vertical
-                space, to demonstrate how the vertical alignment works in the preceding cells.
-            </td>
-        </tr>
-        <tr className="align-bottom">
-            <td>
-                This cell inherits <code>vertical-align: bottom;</code> from the table row
-            </td>
-            <td>
-                This cell inherits <code>vertical-align: bottom;</code> from the table row
-            </td>
-            <td>
-                This cell inherits <code>vertical-align: bottom;</code> from the table row
-            </td>
-            <td>
-                This here is some placeholder text, intended to take up quite a bit of vertical
-                space, to demonstrate how the vertical alignment works in the preceding cells.
-            </td>
-        </tr>
-        <tr>
-            <td>
-                This cell inherits <code>vertical-align: middle;</code> from the table
-            </td>
-            <td>
-                This cell inherits <code>vertical-align: middle;</code> from the table
-            </td>
-            <td className="align-top">This cell is aligned to the top.</td>
-            <td>
-                This here is some placeholder text, intended to take up quite a bit of vertical
-                space, to demonstrate how the vertical alignment works in the preceding cells.
-            </td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table responsive verticalAlign="middle">
+        <thead>
+            <tr>
+                <th scope="col" className="w-25">
+                    Heading 1
+                </th>
+                <th scope="col" className="w-25">
+                    Heading 2
+                </th>
+                <th scope="col" className="w-25">
+                    Heading 3
+                </th>
+                <th scope="col" className="w-25">
+                    Heading 4
+                </th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    This cell inherits <code>vertical-align: middle;</code> from the table
+                </td>
+                <td>
+                    This cell inherits <code>vertical-align: middle;</code> from the table
+                </td>
+                <td>
+                    This cell inherits <code>vertical-align: middle;</code> from the table
+                </td>
+                <td>
+                    This here is some placeholder text, intended to take up quite a bit of vertical
+                    space, to demonstrate how the vertical alignment works in the preceding cells.
+                </td>
+            </tr>
+            <tr className="align-bottom">
+                <td>
+                    This cell inherits <code>vertical-align: bottom;</code> from the table row
+                </td>
+                <td>
+                    This cell inherits <code>vertical-align: bottom;</code> from the table row
+                </td>
+                <td>
+                    This cell inherits <code>vertical-align: bottom;</code> from the table row
+                </td>
+                <td>
+                    This here is some placeholder text, intended to take up quite a bit of vertical
+                    space, to demonstrate how the vertical alignment works in the preceding cells.
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    This cell inherits <code>vertical-align: middle;</code> from the table
+                </td>
+                <td>
+                    This cell inherits <code>vertical-align: middle;</code> from the table
+                </td>
+                <td className="align-top">This cell is aligned to the top.</td>
+                <td>
+                    This here is some placeholder text, intended to take up quite a bit of vertical
+                    space, to demonstrate how the vertical alignment works in the preceding cells.
+                </td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Nesting
 
 Border styles, active styles, and table variants are not inherited by nested tables.
 
-<Table striped bordered>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <td colSpan={4}>
-                <Table className="mb-0">
-                    <thead>
-                        <tr>
-                            <th scope="col">Header</th>
-                            <th scope="col">Header</th>
-                            <th scope="col">Header</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <th scope="row">A</th>
-                            <td>First</td>
-                            <td>Last</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">B</th>
-                            <td>First</td>
-                            <td>Last</td>
-                        </tr>
-                        <tr>
-                            <th scope="row">C</th>
-                            <td>First</td>
-                            <td>Last</td>
-                        </tr>
-                    </tbody>
-                </Table>
-            </td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table striped bordered>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <td colSpan={4}>
+                    <Table className="mb-0">
+                        <thead>
+                            <tr>
+                                <th scope="col">Header</th>
+                                <th scope="col">Header</th>
+                                <th scope="col">Header</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">A</th>
+                                <td>First</td>
+                                <td>Last</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">B</th>
+                                <td>First</td>
+                                <td>Last</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">C</th>
+                                <td>First</td>
+                                <td>Last</td>
+                            </tr>
+                        </tbody>
+                    </Table>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## How nesting works
 
@@ -716,115 +751,121 @@ Note that if you add `<tr>`s as direct children of a table, those `<tr>` will be
 
 ## Footer
 
-<Table>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-    <tfoot>
-        <tr>
-            <td>Footer</td>
-            <td>Footer</td>
-            <td>Footer</td>
-            <td>Footer</td>
-        </tr>
-    </tfoot>
-</Table>
+<CodeExample>
+    <Table>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Footer</td>
+                <td>Footer</td>
+                <td>Footer</td>
+                <td>Footer</td>
+            </tr>
+        </tfoot>
+    </Table>
+</CodeExample>
 
 ## Caption
 
 A `<caption>` functions like a heading for a table. It helps users with screen readers to find a
 table and understand what it's about and decide if they want to read it.
 
-<Table>
-    <caption>List of users</caption>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table>
+        <caption>List of users</caption>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 Set the `captionTop` prop on `Table` to place its caption above the table.
 
-<Table captionTop>
-    <caption>List of users</caption>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">First</th>
-            <th scope="col">Last</th>
-            <th scope="col">Handle</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Mark</td>
-            <td>Otto</td>
-            <td>@mdo</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Jacob</td>
-            <td>Thornton</td>
-            <td>@fat</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>John</td>
-            <td>Doe</td>
-            <td>@social</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table captionTop>
+        <caption>List of users</caption>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">First</th>
+                <th scope="col">Last</th>
+                <th scope="col">Handle</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Mark</td>
+                <td>Otto</td>
+                <td>@mdo</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Jacob</td>
+                <td>Thornton</td>
+                <td>@fat</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>John</td>
+                <td>Doe</td>
+                <td>@social</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Stacked tables
 
@@ -836,39 +877,41 @@ The `responsive` prop provides the container query required for responsive stack
 `stacked="md"` or another breakpoint to stack only below a specific container width. Without a
 breakpoint, the rows are always stacked.
 
-<Table responsive stacked="md">
-    <thead>
-        <tr>
-            <th scope="col">Name</th>
-            <th scope="col">Type</th>
-            <th scope="col">Default</th>
-            <th scope="col">Description</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <td data-cell="Name">backdrop</td>
-            <td data-cell="Type">boolean or 'static'</td>
-            <td data-cell="Default">true</td>
-            <td data-cell="Description">
-                Includes a backdrop element. Specify static for a backdrop which doesn't close on
-                click.
-            </td>
-        </tr>
-        <tr>
-            <td data-cell="Name">keyboard</td>
-            <td data-cell="Type">boolean</td>
-            <td data-cell="Default">true</td>
-            <td data-cell="Description">Closes the component when escape key is pressed.</td>
-        </tr>
-        <tr>
-            <td data-cell="Name">focus</td>
-            <td data-cell="Type">boolean</td>
-            <td data-cell="Default">true</td>
-            <td data-cell="Description">Puts the focus on the component when initialized.</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table responsive stacked="md">
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Type</th>
+                <th scope="col">Default</th>
+                <th scope="col">Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td data-cell="Name">backdrop</td>
+                <td data-cell="Type">boolean or 'static'</td>
+                <td data-cell="Default">true</td>
+                <td data-cell="Description">
+                    Includes a backdrop element. Specify static for a backdrop which doesn't close on
+                    click.
+                </td>
+            </tr>
+            <tr>
+                <td data-cell="Name">keyboard</td>
+                <td data-cell="Type">boolean</td>
+                <td data-cell="Default">true</td>
+                <td data-cell="Description">Closes the component when escape key is pressed.</td>
+            </tr>
+            <tr>
+                <td data-cell="Name">focus</td>
+                <td data-cell="Type">boolean</td>
+                <td data-cell="Default">true</td>
+                <td data-cell="Description">Puts the focus on the component when initialized.</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## Responsive tables
 
@@ -887,60 +930,62 @@ widgets.
 
 Across every breakpoint, use `responsive` for horizontally scrolling tables.
 
-<Table responsive>
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table responsive>
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ### Breakpoint specific
 
@@ -948,56 +993,58 @@ Use `responsive="sm"`, `responsive="md"`, `responsive="lg"`, `responsive="xl"`, 
 `responsive="2xl"` as needed to create responsive tables up to a particular breakpoint. From that
 breakpoint and up, the table will behave normally and not scroll horizontally.
 
-<Table responsive="md">
-    <thead>
-        <tr>
-            <th scope="col">#</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-            <th scope="col">Heading</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr>
-            <th scope="row">1</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-        <tr>
-            <th scope="row">2</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-        <tr>
-            <th scope="row">3</th>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-            <td>Cell</td>
-        </tr>
-    </tbody>
-</Table>
+<CodeExample>
+    <Table responsive="md">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+                <th scope="col">Heading</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">1</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+            <tr>
+                <th scope="row">2</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+            <tr>
+                <th scope="row">3</th>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+                <td>Cell</td>
+            </tr>
+        </tbody>
+    </Table>
+</CodeExample>
 
 ## CSS
 

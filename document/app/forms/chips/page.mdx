@@ -2,7 +2,7 @@ import { Chip, ChipDismiss, ChipIcon, ChipImage } from '../../../../source/Form/
 import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
-<DocumentLayout active="chips" upstreamPath="forms/chips/">
+<DocumentLayout active="chips" upstreamPath="components/chips/">
 
 # Chips
 
@@ -48,7 +48,7 @@ Use a button for an action or a link for navigation. Interactive chips have hove
         <Chip as="button" theme="success">
             Action chip
         </Chip>
-        <Chip as="a" href="#chip-input" theme="danger">
+        <Chip as="a" href="#multiple-value-inputs" theme="danger">
             Link chip
         </Chip>
     </div>
@@ -60,17 +60,11 @@ Set `theme` to color your chips. Chips are subtle by default as this allows for 
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2">
-        <Chip>Default</Chip>
-        <Chip theme="primary">Primary</Chip>
-        <Chip theme="accent">Accent</Chip>
-        <Chip theme="secondary">Secondary</Chip>
-        <Chip theme="success">Success</Chip>
-        <Chip theme="danger">Danger</Chip>
-        <Chip theme="warning">Warning</Chip>
-        <Chip theme="info">Info</Chip>
-        <Chip theme="dark">Dark</Chip>
-        <Chip theme="light">Light</Chip>
-        <Chip theme="inverse">Inverse</Chip>
+        {['Default', 'Primary', 'Accent', 'Secondary', 'Success', 'Danger', 'Warning', 'Info', 'Dark', 'Light', 'Inverse'].map(label => (
+            <Chip key={label} theme={label === 'Default' ? undefined : label.toLowerCase()}>
+                {label}
+            </Chip>
+        ))}
     </div>
 </CodeExample>
 
@@ -91,7 +85,7 @@ Set `active` to make chips use the solid appearance (bg/contrast). This is usefu
     </div>
 </CodeExample>
 
-## Chip input
+## Multiple-value inputs
 
 Editable chip fields are now part of [Combobox][3]. Use `multiple` and `allowCustom` for free-entry chips, and `defaultValue` or `value` for initial selections.
 

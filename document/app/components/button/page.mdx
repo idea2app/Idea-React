@@ -40,102 +40,14 @@ Compare all button variants and styles at once:
 
 <CodeExample>
     <div className="md:justify-items-start d-grid grid-cols-4 gap-2 overflow-auto">
-        <Button variant="solid" theme="primary">
-            Primary
-        </Button>
-        <Button variant="outline" theme="primary">
-            Primary
-        </Button>
-        <Button variant="subtle" theme="primary">
-            Primary
-        </Button>
-        <Button variant="text" theme="primary">
-            Primary
-        </Button>
-        <Button variant="solid" theme="accent">
-            Accent
-        </Button>
-        <Button variant="outline" theme="accent">
-            Accent
-        </Button>
-        <Button variant="subtle" theme="accent">
-            Accent
-        </Button>
-        <Button variant="text" theme="accent">
-            Accent
-        </Button>
-        <Button variant="solid" theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="outline" theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="subtle" theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="text" theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="solid" theme="success">
-            Success
-        </Button>
-        <Button variant="outline" theme="success">
-            Success
-        </Button>
-        <Button variant="subtle" theme="success">
-            Success
-        </Button>
-        <Button variant="text" theme="success">
-            Success
-        </Button>
-        <Button variant="solid" theme="danger">
-            Danger
-        </Button>
-        <Button variant="outline" theme="danger">
-            Danger
-        </Button>
-        <Button variant="subtle" theme="danger">
-            Danger
-        </Button>
-        <Button variant="text" theme="danger">
-            Danger
-        </Button>
-        <Button variant="solid" theme="warning">
-            Warning
-        </Button>
-        <Button variant="outline" theme="warning">
-            Warning
-        </Button>
-        <Button variant="subtle" theme="warning">
-            Warning
-        </Button>
-        <Button variant="text" theme="warning">
-            Warning
-        </Button>
-        <Button variant="solid" theme="info">
-            Info
-        </Button>
-        <Button variant="outline" theme="info">
-            Info
-        </Button>
-        <Button variant="subtle" theme="info">
-            Info
-        </Button>
-        <Button variant="text" theme="info">
-            Info
-        </Button>
-        <Button variant="solid" theme="inverse">
-            Inverse
-        </Button>
-        <Button variant="outline" theme="inverse">
-            Inverse
-        </Button>
-        <Button variant="subtle" theme="inverse">
-            Inverse
-        </Button>
-        <Button variant="text" theme="inverse">
-            Inverse
-        </Button>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme =>
+                ['solid', 'outline', 'subtle', 'text'].map(variant => (
+                    <Button key={theme + variant} variant={variant} theme={theme}>
+                        {theme[0].toUpperCase() + theme.slice(1)}
+                    </Button>
+                ))
+        )}
     </div>
 </CodeExample>
 
@@ -156,30 +68,13 @@ Link buttons can also be styled with the theme colors.
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center overflow-auto">
-        <Button variant="link" theme="primary">
-            Primary
-        </Button>
-        <Button variant="link" theme="accent">
-            Accent
-        </Button>
-        <Button variant="link" theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="link" theme="success">
-            Success
-        </Button>
-        <Button variant="link" theme="danger">
-            Danger
-        </Button>
-        <Button variant="link" theme="warning">
-            Warning
-        </Button>
-        <Button variant="link" theme="info">
-            Info
-        </Button>
-        <Button variant="link" theme="inverse">
-            Inverse
-        </Button>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Button key={theme} variant="link" theme={theme}>
+                    {theme[0].toUpperCase() + theme.slice(1)}
+                </Button>
+            )
+        )}
     </div>
 </CodeExample>
 
@@ -189,30 +84,13 @@ Set the `styled` prop on a solid `Button` to add gradients and shadows for visua
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 overflow-auto">
-        <Button variant="solid" styled theme="primary">
-            Primary
-        </Button>
-        <Button variant="solid" styled theme="accent">
-            Accent
-        </Button>
-        <Button variant="solid" styled theme="secondary">
-            Secondary
-        </Button>
-        <Button variant="solid" styled theme="success">
-            Success
-        </Button>
-        <Button variant="solid" styled theme="danger">
-            Danger
-        </Button>
-        <Button variant="solid" styled theme="warning">
-            Warning
-        </Button>
-        <Button variant="solid" styled theme="info">
-            Info
-        </Button>
-        <Button variant="solid" styled theme="inverse">
-            Inverse
-        </Button>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'inverse'].map(
+            theme => (
+                <Button key={theme} variant="solid" styled theme={theme}>
+                    {theme[0].toUpperCase() + theme.slice(1)}
+                </Button>
+            )
+        )}
     </div>
 </CodeExample>
 
@@ -329,18 +207,11 @@ Combine with the `size` prop for different icon button sizes:
 
 <CodeExample>
     <div className="d-flex flex-wrap gap-2 align-items-center overflow-auto">
-        <Button variant="solid" icon size="xs" theme="primary" aria-label="Confirm">
-            <Icon name="check2" aria-hidden />
-        </Button>
-        <Button variant="solid" icon size="sm" theme="primary" aria-label="Confirm">
-            <Icon name="check2" aria-hidden />
-        </Button>
-        <Button variant="solid" icon theme="primary" aria-label="Confirm">
-            <Icon name="check2" aria-hidden />
-        </Button>
-        <Button variant="solid" icon size="lg" theme="primary" aria-label="Confirm">
-            <Icon name="check2" aria-hidden />
-        </Button>
+        {['xs', 'sm', undefined, 'lg'].map(size => (
+            <Button key={size || 'default'} variant="solid" icon size={size} theme="primary" aria-label="Confirm">
+                <Icon name="check2" aria-hidden />
+            </Button>
+        ))}
     </div>
 </CodeExample>
 

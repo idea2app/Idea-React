@@ -60,66 +60,14 @@ Modify the appearance of checked radios with the `theme` prop. This will set the
 
 <CodeExample>
     <Stack gap={2}>
-        <FormField>
-            <Radio id="radioprimary" defaultChecked theme="primary" />
-            <FormLabel htmlFor="radioprimary" plain>
-                Example primary radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radioaccent" defaultChecked theme="accent" />
-            <FormLabel htmlFor="radioaccent" plain>
-                Example accent radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiosecondary" defaultChecked theme="secondary" />
-            <FormLabel htmlFor="radiosecondary" plain>
-                Example secondary radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiosuccess" defaultChecked theme="success" />
-            <FormLabel htmlFor="radiosuccess" plain>
-                Example success radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiodanger" defaultChecked theme="danger" />
-            <FormLabel htmlFor="radiodanger" plain>
-                Example danger radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiowarning" defaultChecked theme="warning" />
-            <FormLabel htmlFor="radiowarning" plain>
-                Example warning radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radioinfo" defaultChecked theme="info" />
-            <FormLabel htmlFor="radioinfo" plain>
-                Example info radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiodark" defaultChecked theme="dark" />
-            <FormLabel htmlFor="radiodark" plain>
-                Example dark radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radiolight" defaultChecked theme="light" />
-            <FormLabel htmlFor="radiolight" plain>
-                Example light radio
-            </FormLabel>
-        </FormField>
-        <FormField>
-            <Radio id="radioinverse" defaultChecked theme="inverse" />
-            <FormLabel htmlFor="radioinverse" plain>
-                Example inverse radio
-            </FormLabel>
-        </FormField>
+        {['primary', 'accent', 'secondary', 'success', 'danger', 'warning', 'info', 'dark', 'light', 'inverse'].map(theme => (
+            <FormField key={theme}>
+                <Radio id={`radio${theme}`} defaultChecked theme={theme} />
+                <FormLabel htmlFor={`radio${theme}`} plain>
+                    {`Example ${theme} radio`}
+                </FormLabel>
+            </FormField>
+        ))}
     </Stack>
 </CodeExample>
 

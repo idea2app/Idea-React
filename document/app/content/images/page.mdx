@@ -1,6 +1,7 @@
 import { Image } from '../../../../source/Content/Image';
 import { Figure, FigureCaption, FigureImage } from '../../../../source/Content/Figure';
 
+import { CodeExample } from '../../../component/Document/Example';
 import { DocumentLayout } from '../../../component/Document/Layout';
 
 <DocumentLayout active="images" upstreamPath="content/images/">
@@ -21,66 +22,76 @@ For semantic image-and-caption groups, use [`Figure`, `FigureImage`, and `Figure
 
 Set `fluid` on `Image` to constrain its width to the parent while preserving its aspect ratio.
 
-<Image
-    fluid
-    src="https://picsum.photos/seed/idea-react-responsive/800/250"
-    alt="Responsive image"
-/>
+<CodeExample>
+    <Image
+        fluid
+        src="https://picsum.photos/seed/idea-react-responsive/800/250"
+        alt="Responsive image"
+    />
+</CodeExample>
 
 ## Image thumbnails
 
 Set `thumbnail` on `Image` to give it a framed, rounded appearance.
 
-<Image
-    thumbnail
-    src="https://picsum.photos/seed/idea-react-thumbnail/200/200"
-    alt="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera"
-/>
+<CodeExample>
+    <Image
+        thumbnail
+        src="https://picsum.photos/seed/idea-react-thumbnail/200/200"
+        alt="A generic square placeholder image with a white border around it, making it resemble a photograph taken with an old instant camera"
+    />
+</CodeExample>
 
 ## Aligning images
 
 Use layout utilities through `className` to float or align images. To center an image as a block,
 combine `mx-auto` and `d-block`; a parent with text alignment can center an inline image.
 
-<div className="clearfix">
-    <Image
-        src="https://picsum.photos/seed/idea-react-start/200/200"
-        alt="Image aligned to the start"
-        width={200}
-        height={200}
-        className="float-start"
-        rounded
-    />
-    <Image
-        src="https://picsum.photos/seed/idea-react-end/200/200"
-        alt="Image aligned to the end"
-        width={200}
-        height={200}
-        className="float-end"
-        roundedCircle
-    />
-</div>
+<CodeExample>
+    <div className="clearfix">
+        <Image
+            src="https://picsum.photos/seed/idea-react-start/200/200"
+            alt="Image aligned to the start"
+            width={200}
+            height={200}
+            className="float-start"
+            rounded
+        />
+        <Image
+            src="https://picsum.photos/seed/idea-react-end/200/200"
+            alt="Image aligned to the end"
+            width={200}
+            height={200}
+            className="float-end"
+            roundedCircle
+        />
+    </div>
+</CodeExample>
 
-<div className="my-3">
-    <Image
-        src="https://picsum.photos/seed/idea-react-center/200/200"
-        alt="Image centered as a block"
-        width={200}
-        height={200}
-        className="mx-auto d-block"
-        rounded
-    />
-</div>
+<CodeExample>
+    <div className="my-3">
+        <Image
+            src="https://picsum.photos/seed/idea-react-center/200/200"
+            alt="Image centered as a block"
+            width={200}
+            height={200}
+            className="mx-auto d-block"
+            rounded
+        />
+    </div>
+</CodeExample>
 
-<div className="text-center">
-    <Image
-        src="https://picsum.photos/seed/idea-react-text-center/200/200"
-        alt="Image centered by its parent's text alignment"
-        width={200}
-        height={200}
-        rounded
-    />
-</div>
+<CodeExample>
+    <div className="text-center">
+        <Image
+            src="https://picsum.photos/seed/idea-react-text-center/200/200"
+            alt="Image centered by its parent's text alignment"
+            width={200}
+            height={200}
+            rounded
+        />
+    </div>
+</CodeExample>
 
 ## Figures
 
@@ -89,25 +100,29 @@ is a flex container, so layout and alignment utilities can be passed through its
 
 `FigureImage` is responsive by default; set `fluid={false}` to opt out.
 
-<Figure>
-    <FigureImage
-        className="rounded-3"
-        src="https://picsum.photos/seed/idea-react-figure/400/300"
-        alt="A sample image inside a figure"
-    />
-    <FigureCaption>A caption for the above image.</FigureCaption>
-</Figure>
+<CodeExample>
+    <Figure>
+        <FigureImage
+            className="rounded-3"
+            src="https://picsum.photos/seed/idea-react-figure/400/300"
+            alt="A sample image inside a figure"
+        />
+        <FigureCaption>A caption for the above image.</FigureCaption>
+    </Figure>
+</CodeExample>
 
 And with a reverse alignment:
 
-<Figure className="align-items-end">
-    <FigureImage
-        className="rounded-3"
-        src="https://picsum.photos/seed/idea-react-figure-reverse/400/300"
-        alt="A sample image inside a reverse-aligned figure"
-    />
-    <FigureCaption>A caption for the above image.</FigureCaption>
-</Figure>
+<CodeExample>
+    <Figure className="align-items-end">
+        <FigureImage
+            className="rounded-3"
+            src="https://picsum.photos/seed/idea-react-figure-reverse/400/300"
+            alt="A sample image inside a reverse-aligned figure"
+        />
+        <FigureCaption>A caption for the above image.</FigureCaption>
+    </Figure>
+</CodeExample>
 
 ## Picture
 
