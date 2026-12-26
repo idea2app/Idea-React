@@ -1,12 +1,14 @@
 import css from '@shikijs/langs/css';
-import csv from '@shikijs/langs/csv';
 import html from '@shikijs/langs/html';
 import js from '@shikijs/langs/javascript';
 import json from '@shikijs/langs/json';
 import jsx from '@shikijs/langs/jsx';
+import markdown from '@shikijs/langs/markdown';
+import mdx from '@shikijs/langs/mdx';
 import sh from '@shikijs/langs/sh';
 import tsx from '@shikijs/langs/tsx';
 import ts from '@shikijs/langs/typescript';
+import yaml from '@shikijs/langs/yaml';
 import githubDark from '@shikijs/themes/github-dark';
 import githubLight from '@shikijs/themes/github-light';
 import { HTMLAttributes, isValidElement, ReactNode } from 'react';
@@ -16,19 +18,20 @@ import { createJavaScriptRegexEngine } from 'shiki/engine/javascript';
 
 import { polymorphic } from '../Helper/Polymorphic';
 
-const highlighter = createHighlighterCoreSync({
+export const highlighter = createHighlighterCoreSync({
     themes: [githubLight, githubDark],
-    langs: [css, csv, html, js, json, jsx, sh, ts, tsx],
+    langs: [css, html, js, json, jsx, markdown, mdx, sh, ts, tsx, yaml],
     engine: createJavaScriptRegexEngine()
 });
 
 export interface CodeBlockProps extends HTMLAttributes<HTMLPreElement> {
     language: string;
+    themes?: Partial<Record<'light' | 'dark', string>>;
     header?: ReactNode;
 }
 
 export const CodeBlock = polymorphic<CodeBlockProps>(
-    ({ as: Root = 'pre', className = '', language, header, children, ...props }) => {
+    ({ as: Root = 'pre', className = '', language, themes, header, children, ...props }) => {
         const sourceCode =
             typeof children === 'string'
                 ? children
@@ -39,7 +42,10 @@ export const CodeBlock = polymorphic<CodeBlockProps>(
         };
         const __html = highlighter.codeToHtml(sourceCode, {
             lang: language,
-            themes: { light: 'github-light', dark: 'github-dark' },
+            themes: {
+                light: themes?.light ?? 'github-light',
+                dark: themes?.dark ?? 'github-dark'
+            },
             defaultColor: false,
             structure: 'inline',
             transformers: [{ span }]

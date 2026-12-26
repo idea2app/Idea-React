@@ -1,9 +1,13 @@
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
 
+import python from '@shikijs/langs/python';
+import vitesseDark from '@shikijs/themes/vitesse-dark';
+import vitesseLight from '@shikijs/themes/vitesse-light';
 import { render, screen } from '@testing-library/react';
+import { renderToStaticMarkup } from 'react-dom/server';
 
-import { CodeBlock } from '../../source/Extension/CodeBlock';
+import { CodeBlock, highlighter } from '../../source/Extension/CodeBlock';
 
 it('emits both highlight palettes with dynamic inline token colors', () => {
     const code = 'const answer: number = 42;';
@@ -60,6 +64,63 @@ it('highlights languages used by Markdown code fences', () => {
         assert.equal(container.querySelector('code')?.textContent, 'const value = 42;');
         unmount();
     }
+});
+
+it('highlights YAML, Markdown and MDX without additional registration', () => {
+    for (const [language, code] of [
+        ['yaml', 'name: Idea React'],
+        ['yml', 'name: Idea React'],
+        ['markdown', 'Hello **world**'],
+        ['md', 'Hello **world**'],
+        ['mdx', '<Button disabled={true}>Example</Button>']
+    ]) {
+        const { container, unmount } = render(<CodeBlock language={language}>{code}</CodeBlock>);
+
+        assert.equal(container.querySelector('code')?.textContent, code);
+        assert.ok(container.querySelectorAll('span[style]').length > 1);
+        unmount();
+    }
+    assert.throws(
+        () => renderToStaticMarkup(<CodeBlock language="csv">name,value</CodeBlock>),
+        /csv/
+    );
+});
+
+it('uses externally registered languages and themes in server and client rendering', () => {
+    const code = 'def greet(): return "hello"';
+
+    highlighter.loadLanguageSync(python);
+    highlighter.loadThemeSync(vitesseLight, vitesseDark);
+
+    const first = renderToStaticMarkup(
+        <CodeBlock language="python" themes={{ light: 'vitesse-light', dark: 'vitesse-dark' }}>
+            {code}
+        </CodeBlock>
+    );
+    const defaults = renderToStaticMarkup(<CodeBlock language="python">{code}</CodeBlock>);
+    const { container } = render(
+        <CodeBlock language="python" themes={{ light: 'vitesse-light', dark: 'vitesse-dark' }}>
+            {code}
+        </CodeBlock>
+    );
+    assert.match(first, />def<\/span>/);
+    assert.match(first, /--shiki-light:/);
+    assert.match(first, /--shiki-dark:/);
+    assert.notEqual(first, defaults);
+    assert.equal(container.innerHTML, first);
+    assert.equal(container.querySelector('pre')?.hasAttribute('themes'), false);
+});
+
+it('rejects unregistered theme names', () => {
+    assert.throws(
+        () =>
+            renderToStaticMarkup(
+                <CodeBlock language="text" themes={{ light: 'unregistered-theme' }}>
+                    Example
+                </CodeBlock>
+            ),
+        /unregistered-theme/
+    );
 });
 
 it('renders an optional code header', () => {
