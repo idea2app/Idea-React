@@ -54,7 +54,15 @@ Layout Blueprint
 5. 色彩与对比度核验点（交由官方色彩 Skill 实现）
 ```
 
+## 样板校准
+
+- 当前仓库提供 [场景模板集][5]，用于验证风格预设能否落实到真实页面；按目标预设选择对应模板，不把模板当成可直接复制的源码。
+- 在宽屏和窄屏浏览器预览中分别检查色彩角色、字体对比、圆角与边线重量、阴影、内容宽度和信息密度，并与对应来源的整体视觉特征逐项比较。
+- 若模板无法呈现预设声称的物理质感或版面节奏，先修正对应参考规范和模板，再把该风格视为已验证；修改后复查其它预设与 Bootstrap 6 语法边界。
+- 页面仅用于设计验证；不复制源模板源码、类名或 JavaScript 属性，不因追求像素复刻而改写 Bootstrap 6 的组件 API。
+
 [1]: ./references/layout-landing.md
 [2]: ./references/tokens-presets.md
 [3]: ./references/layout-dashboard.md
 [4]: ./references/layout-editorial.md
+[5]: ../../document/app/templates/

@@ -1,0 +1,120 @@
+.page {
+    background: oklch(98% 0.004 250);
+    min-height: 100vh;
+    color: oklch(24% 0.025 255);
+}
+
+.intro {
+    max-width: 52rem;
+
+    h1 {
+        line-height: 0.98;
+        letter-spacing: -0.065em;
+    }
+}
+
+.lede {
+    max-width: 42rem;
+}
+
+.templateCard {
+    box-shadow: 0 0.25rem 1rem oklch(25% 0.02 250 / 0.045);
+    border: 1px solid oklch(91% 0.01 250);
+    border-radius: 0.75rem;
+    background: oklch(100% 0 0);
+    overflow: hidden;
+
+    a {
+        text-decoration: none;
+    }
+}
+
+.preview {
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 1.25rem;
+    min-height: 13rem;
+    overflow: hidden;
+    text-decoration: none;
+}
+
+.previewMark {
+    font-size: 0.75rem;
+    letter-spacing: 0.16em;
+}
+
+.previewTitle {
+    max-width: 12ch;
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1.05;
+}
+
+.previewLine {
+    position: absolute;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    background: currentColor;
+    width: 28%;
+    height: 0.25rem;
+}
+
+.luxury {
+    background: oklch(94% 0.02 80);
+    color: oklch(28% 0.018 70);
+    font-family: Georgia, serif;
+
+    .previewMark {
+        color: oklch(59% 0.09 75);
+    }
+}
+
+.brutalist {
+    box-shadow: 0 4px 0 oklch(12% 0 0);
+    border-bottom: 3px solid oklch(17% 0 0);
+    background: oklch(85% 0.21 130);
+    color: oklch(12% 0 0);
+    font-family: Arial, sans-serif;
+    text-transform: uppercase;
+}
+
+.minimal {
+    background: oklch(97% 0.01 250);
+    color: oklch(28% 0.04 260);
+}
+
+.paper {
+    background: oklch(96% 0.02 85);
+    color: oklch(37% 0.025 65);
+    font-family: Georgia, serif;
+
+    .previewLine {
+        height: 1px;
+        color: oklch(67% 0.16 25);
+    }
+}
+
+.dark {
+    background: oklch(20% 0.012 255);
+    color: oklch(94% 0.008 250);
+
+    .previewLine {
+        color: oklch(72% 0.08 225);
+    }
+}
+
+.business {
+    background: oklch(94% 0.012 250);
+    color: oklch(34% 0.04 250);
+
+    .previewLine {
+        color: oklch(70% 0.13 175);
+    }
+}
+
+.note {
+    border-top: 1px solid oklch(90% 0.012 250);
+    padding-top: 1.25rem;
+}

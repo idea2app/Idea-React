@@ -1,0 +1,175 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody, CardHeader } from '../../../../source/Base/Card';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Table } from '../../../../source/Content/Tables';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+export const metrics = [
+    { label: 'NET REVENUE', value: '$84,320', change: '+12.8%', icon: 'currency-dollar' },
+    { label: 'ACTIVE USERS', value: '18,492', change: '+8.2%', icon: 'people' },
+    { label: 'CONVERSION', value: '4.82%', change: '+0.6%', icon: 'funnel' },
+    { label: 'RETENTION', value: '72.4%', change: '+3.1%', icon: 'arrow-repeat' }
+];
+
+export const revenueBars = [36, 44, 38, 56, 48, 63, 54, 73, 66, 82, 70, 94];
+
+export const transactions = [
+    {
+        customer: 'Morrow Studio',
+        email: 'billing@morrow.studio',
+        date: 'Jun 16, 2026',
+        amount: '$2,400.00',
+        state: 'Settled'
+    },
+    {
+        customer: 'Fieldwork Co.',
+        email: 'accounts@fieldwork.co',
+        date: 'Jun 16, 2026',
+        amount: '$890.00',
+        state: 'Settled'
+    },
+    {
+        customer: 'Forma Objects',
+        email: 'team@forma.design',
+        date: 'Jun 15, 2026',
+        amount: '$1,250.00',
+        state: 'Processing'
+    },
+    {
+        customer: 'Northstar Labs',
+        email: 'ops@northstar.io',
+        date: 'Jun 15, 2026',
+        amount: '$640.00',
+        state: 'Settled'
+    }
+];
+
+<BaseLayout title="Obsidian analytics dashboard" className={styles.page}>
+    <div className={styles.shell}>
+        <aside className={styles.sidebar}>
+            <a className={styles.brand} href="../"><span><Icon name="asterisk" /></span> OBSIDIAN</a>
+            <p className={styles.navLabel}>WORKSPACE</p>
+            <nav className={styles.nav} aria-label="工作区导航">
+                {[
+                    { label: 'Overview', icon: 'grid-1x2-fill', active: true },
+                    { label: 'Analytics', icon: 'graph-up' },
+                    { label: 'Transactions', icon: 'arrow-left-right' },
+                    { label: 'Customers', icon: 'people' },
+                    { label: 'Reports', icon: 'file-earmark-bar-graph' }
+                ].map(({ label, icon, active }) => (
+                    <a key={label} className={active ? styles.active : ''} href="#overview" aria-current={active ? 'page' : undefined}>
+                        <Icon name={icon} /> {label}
+                    </a>
+                ))}
+            </nav>
+            <div className={styles.sidebarFoot}>
+                <div className={styles.avatar}>AM</div>
+                <div><strong>Alex Morgan</strong><small>Owner · Pro plan</small></div>
+                <Icon name="three-dots" />
+            </div>
+        </aside>
+
+        <div className={styles.workspace} id="overview">
+            <header className={styles.topbar}>
+                <div><span className={styles.breadcrumb}>WORKSPACE</span><span className={styles.slash}> / </span><strong>Overview</strong></div>
+                <div className={styles.topActions}>
+                    <Button variant="text" theme="secondary" icon aria-label="搜索"><Icon name="search" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="通知"><Icon name="bell" /></Button>
+                    <span className={styles.avatar}>AM</span>
+                </div>
+            </header>
+
+            <Container fluid className="py-4 px-3 px-lg-4">
+                <div className={`${styles.pageHeading} mb-4`}>
+                    <div>
+                        <p className={styles.kicker}>MONDAY, JUNE 16, 2026</p>
+                        <h1 className="h2 mb-1">Good morning, Alex</h1>
+                        <p className="fg-2 mb-0">Here is what is happening across your workspace.</p>
+                    </div>
+                    <Button variant="outline" theme="secondary"><Icon name="calendar3" /> Last 30 days <Icon name="chevron-down" /></Button>
+                </div>
+
+                <Row className="g-3 mb-4">
+                    {metrics.map(({ label, value, change, icon }) => (
+                        <Col key={label} xs={6} xl={3}>
+                            <Card className={styles.metric}>
+                                <CardBody>
+                                    <div className="d-flex justify-content-between align-items-center mb-3">
+                                        <span className={styles.kicker}>{label}</span>
+                                        <Icon name={icon} className={styles.metricIcon} />
+                                    </div>
+                                    <strong className={styles.metricValue}>{value}</strong>
+                                    <p className="small mb-0 mt-2"><span className={styles.positive}><Icon name="arrow-up-right" /> {change}</span><span className="fg-2"> vs. last month</span></p>
+                                </CardBody>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+
+                <Row className="g-3 mb-4">
+                    <Col xl={8}>
+                        <Card className={styles.panel}>
+                            <CardHeader className={styles.panelHeader}>
+                                <div><p className={styles.kicker}>PERFORMANCE</p><h2 className="h5 mb-0">Revenue over time</h2></div>
+                                <Badge variant="outline" theme="secondary">USD <Icon name="chevron-down" /></Badge>
+                            </CardHeader>
+                            <CardBody>
+                                <div className={styles.chartSummary}><strong>$84,320</strong><span className={styles.positive}>+12.8%</span><small> compared to previous period</small></div>
+                                <div className={styles.chart}>
+                                    {revenueBars.map((height, index) => <span key={index} style={{ height: `${height}%` }} />)}
+                                </div>
+                                <div className={styles.chartLabels}><span>MAY 18</span><span>MAY 25</span><span>JUN 01</span><span>JUN 08</span><span>JUN 16</span></div>
+                            </CardBody>
+                        </Card>
+                    </Col>
+                    <Col xl={4}>
+                        <Card className={`${styles.panel} h-100`}>
+                            <CardHeader className={styles.panelHeader}>
+                                <div><p className={styles.kicker}>ACQUISITION</p><h2 className="h5 mb-0">Traffic sources</h2></div>
+                                <Button variant="text" theme="secondary" icon aria-label="更多来源选项"><Icon name="three-dots" /></Button>
+                            </CardHeader>
+                            <CardBody className={styles.sources}>
+                                {[
+                                    { name: 'Direct', share: '42%', width: '42%' },
+                                    { name: 'Organic search', share: '31%', width: '31%' },
+                                    { name: 'Referral', share: '18%', width: '18%' },
+                                    { name: 'Social', share: '9%', width: '9%' }
+                                ].map(({ name, share, width }, index) => (
+                                    <div key={name} className={styles.sourceRow}>
+                                        <div><span className={`${styles.dot} ${styles[`dot${index}`]}`} /><span>{name}</span><strong>{share}</strong></div>
+                                        <span className={styles.track}><i style={{ width }} /></span>
+                                    </div>
+                                ))}
+                            </CardBody>
+                        </Card>
+                    </Col>
+                </Row>
+
+                <Card className={styles.panel}>
+                    <CardHeader className={styles.panelHeader}>
+                        <div><p className={styles.kicker}>LATEST ACTIVITY</p><h2 className="h5 mb-0">Recent transactions</h2></div>
+                        <a className={styles.viewAll} href="#transactions">View all <Icon name="arrow-right" /></a>
+                    </CardHeader>
+                    <Table as="div" responsive small className={styles.table}>
+                        <thead><tr>{['CUSTOMER', 'DATE', 'AMOUNT', 'STATUS'].map(label => <th key={label}>{label}</th>)}</tr></thead>
+                        <tbody>
+                            {transactions.map(({ customer, email, date, amount, state }) => (
+                                <tr key={customer}>
+                                    <td><strong>{customer}</strong><small>{email}</small></td>
+                                    <td>{date}</td>
+                                    <td>{amount}</td>
+                                    <td><Badge variant="subtle" theme={state === 'Settled' ? 'success' : 'warning'}>{state}</Badge></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </Card>
+            </Container>
+        </div>
+    </div>
+
+</BaseLayout>

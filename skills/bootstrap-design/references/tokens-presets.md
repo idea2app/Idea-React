@@ -2,7 +2,9 @@
 
 以下六套预设把 [Bootswatch][1] 的 Lux、Journal、Brite、Zephyr、Flatly 变量，以及 [Tabler][2]、[Volt][3] 和 [AdminKit][4] 的后台色彩、字体、圆角和阴影特征转译为 OKLCH 种子。数值是对上游色值的近似感知转换与场景化整理，不是逐像素复刻。
 
-每次只选一套作为基线。将选中的 `:root` 变量块放在 Bootstrap 样式之后；不要把多个完整预设依次叠加。可独立替换配色和形态变量，但保留语义角色。明暗模式应由色彩 Skill 单独校准，不能只靠更换主色推断。所有文本、交互状态和色面组合仍须做对比度检查。
+变量名对应 Bootstrap 6 的原生色彩角色：主题色使用 `*-base`、`*-fg`、`*-bg`、`*-border` 与 `*-contrast`；页面层级使用 `--bs-bg-*` 和 `--bs-fg-*`。每个色彩模式都应定义完整的背景、前景和主题角色，不能只替换主色。
+
+每次只选一套作为基线。将选中的 `:root` 变量块放在 Bootstrap 样式之后；不要把多个完整预设依次叠加。配色与形态可独立替换，但保留语义角色。所有文本、交互状态和色面组合仍须做对比度检查。
 
 ## 奢华杂志风
 
@@ -15,20 +17,40 @@
 ```css
 :root {
     color-scheme: light;
-    --bs-primary: oklch(65.7% 0.089 77);
-    --bs-secondary: oklch(55.2% 0.077 80);
-    --bs-body-bg: oklch(95.4% 0.013 82);
-    --bs-body-color: oklch(25.6% 0.004 85);
-    --bs-secondary-bg: oklch(98.2% 0.002 248);
-    --bs-tertiary-bg: oklch(92% 0.016 86);
-    --bs-border-color: oklch(88.8% 0.032 78);
-    --bs-link-color: oklch(55.2% 0.077 80);
-    --bs-link-hover-color: oklch(43% 0.07 78);
-    --bs-font-sans-serif: 'Newsreader', Georgia, serif;
-    --bs-font-serif: 'Newsreader', Georgia, serif;
-    --bs-border-radius: 0.125rem;
+    --bs-primary-base: oklch(66% 0.09 77);
+    --bs-primary-fg: oklch(43% 0.055 65);
+    --bs-primary-fg-emphasis: oklch(34% 0.05 65);
+    --bs-primary-bg: oklch(66% 0.09 77);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 10%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 20%, var(--bs-bg-body));
+    --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
+    --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
+    --bs-primary-contrast: oklch(18% 0.01 70);
+    --bs-secondary-base: oklch(54% 0.07 78);
+    --bs-secondary-fg: oklch(42% 0.055 70);
+    --bs-secondary-fg-emphasis: oklch(32% 0.045 70);
+    --bs-secondary-bg: oklch(54% 0.07 78);
+    --bs-secondary-bg-subtle: color-mix(in oklch, var(--bs-secondary-base) 9%, var(--bs-bg-body));
+    --bs-secondary-bg-muted: color-mix(in oklch, var(--bs-secondary-base) 18%, var(--bs-bg-body));
+    --bs-secondary-border: color-mix(in oklch, var(--bs-secondary-base) 45%, var(--bs-bg-body));
+    --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-secondary-base) 50%, var(--bs-bg-body));
+    --bs-secondary-contrast: oklch(18% 0.01 70);
+    --bs-bg-body: oklch(96% 0.018 83);
+    --bs-bg-1: oklch(99% 0.008 88);
+    --bs-bg-2: oklch(92% 0.022 82);
+    --bs-bg-3: oklch(88% 0.025 78);
+    --bs-fg-body: oklch(25% 0.012 70);
+    --bs-fg-1: oklch(34% 0.012 70);
+    --bs-fg-2: oklch(42% 0.018 70);
+    --bs-fg-3: oklch(48% 0.02 70);
+    --bs-border-color: oklch(85% 0.025 78);
+    --bs-link-color: oklch(43% 0.055 65);
+    --bs-link-hover-color: oklch(34% 0.05 65);
+    --bs-body-font-family: 'DM Sans', Arial, sans-serif;
+    --bs-radius-5: 0.125rem;
+    --bs-radius-7: 0.125rem;
     --bs-border-width: 1px;
-    --bs-box-shadow: 0 1px 2px oklch(25% 0.01 80 / 0.06);
+    --bs-box-shadow: 0 1px 2px oklch(25% 0.012 70 / 0.06);
 }
 ```
 
@@ -43,18 +65,38 @@
 ```css
 :root {
     color-scheme: light;
-    --bs-primary: oklch(84.4% 0.205 129);
-    --bs-secondary: oklch(17.3% 0 90);
-    --bs-body-bg: oklch(99.6% 0.009 100);
-    --bs-body-color: oklch(17.3% 0 90);
-    --bs-secondary-bg: oklch(100% 0 90);
-    --bs-tertiary-bg: oklch(92% 0.01 100);
+    --bs-primary-base: oklch(84.4% 0.205 129);
+    --bs-primary-fg: oklch(36% 0.13 130);
+    --bs-primary-fg-emphasis: oklch(28% 0.11 130);
+    --bs-primary-bg: oklch(84.4% 0.205 129);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 12%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 24%, var(--bs-bg-body));
+    --bs-primary-border: oklch(17.3% 0 90);
+    --bs-primary-focus-ring: oklch(55% 0.16 130);
+    --bs-primary-contrast: oklch(17.3% 0 90);
+    --bs-secondary-base: oklch(17.3% 0 90);
+    --bs-secondary-fg: oklch(17.3% 0 90);
+    --bs-secondary-fg-emphasis: oklch(8% 0 0);
+    --bs-secondary-bg: oklch(17.3% 0 90);
+    --bs-secondary-bg-subtle: oklch(100% 0 0);
+    --bs-secondary-bg-muted: oklch(92% 0.01 100);
+    --bs-secondary-border: oklch(17.3% 0 90);
+    --bs-secondary-focus-ring: oklch(42% 0.02 0);
+    --bs-secondary-contrast: oklch(100% 0 0);
+    --bs-bg-body: oklch(99.6% 0.009 100);
+    --bs-bg-1: oklch(100% 0 0);
+    --bs-bg-2: oklch(93% 0.02 130);
+    --bs-bg-3: oklch(88% 0.04 130);
+    --bs-fg-body: oklch(17.3% 0 90);
+    --bs-fg-1: oklch(17.3% 0 90);
+    --bs-fg-2: oklch(36% 0 0);
+    --bs-fg-3: oklch(44% 0 0);
     --bs-border-color: oklch(17.3% 0 90);
     --bs-link-color: oklch(17.3% 0 90);
-    --bs-link-hover-color: oklch(45% 0.12 130);
-    --bs-font-sans-serif: 'Space Grotesk', 'Arial Black', sans-serif;
-    --bs-font-serif: Georgia, serif;
-    --bs-border-radius: 0;
+    --bs-link-hover-color: oklch(36% 0.13 130);
+    --bs-body-font-family: Arial, sans-serif;
+    --bs-radius-5: 0;
+    --bs-radius-7: 0;
     --bs-border-width: 2px;
     --bs-box-shadow: 4px 4px 0 oklch(17.3% 0 90);
 }
@@ -71,20 +113,40 @@
 ```css
 :root {
     color-scheme: light;
-    --bs-primary: oklch(52.8% 0.217 267);
-    --bs-secondary: oklch(32.9% 0.035 246);
-    --bs-body-bg: oklch(98.4% 0.003 248);
-    --bs-body-color: oklch(26.2% 0.009 248);
-    --bs-secondary-bg: oklch(100% 0 90);
-    --bs-tertiary-bg: oklch(94.4% 0.011 252);
-    --bs-border-color: oklch(90% 0.01 252);
-    --bs-link-color: oklch(52.8% 0.217 267);
-    --bs-link-hover-color: oklch(42% 0.19 267);
-    --bs-font-sans-serif: Inter, ui-sans-serif, system-ui, sans-serif;
-    --bs-font-serif: Georgia, serif;
-    --bs-border-radius: 0.375rem;
+    --bs-primary-base: oklch(52.8% 0.217 267);
+    --bs-primary-fg: oklch(42% 0.19 267);
+    --bs-primary-fg-emphasis: oklch(34% 0.16 267);
+    --bs-primary-bg: oklch(52.8% 0.217 267);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 9%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 18%, var(--bs-bg-body));
+    --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
+    --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
+    --bs-primary-contrast: oklch(100% 0 0);
+    --bs-secondary-base: oklch(43% 0.03 250);
+    --bs-secondary-fg: oklch(40% 0.03 250);
+    --bs-secondary-fg-emphasis: oklch(30% 0.03 250);
+    --bs-secondary-bg: oklch(94% 0.01 255);
+    --bs-secondary-bg-subtle: oklch(96% 0.006 255);
+    --bs-secondary-bg-muted: oklch(90% 0.012 255);
+    --bs-secondary-border: oklch(82% 0.015 255);
+    --bs-secondary-focus-ring: oklch(72% 0.04 255);
+    --bs-secondary-contrast: oklch(25% 0.025 255);
+    --bs-bg-body: oklch(98% 0.004 250);
+    --bs-bg-1: oklch(100% 0 0);
+    --bs-bg-2: oklch(95% 0.01 255);
+    --bs-bg-3: oklch(91% 0.012 255);
+    --bs-fg-body: oklch(25% 0.025 255);
+    --bs-fg-1: oklch(34% 0.025 255);
+    --bs-fg-2: oklch(43% 0.03 250);
+    --bs-fg-3: oklch(50% 0.025 250);
+    --bs-border-color: oklch(91% 0.012 255);
+    --bs-link-color: oklch(42% 0.19 267);
+    --bs-link-hover-color: oklch(34% 0.16 267);
+    --bs-body-font-family: Inter, 'Segoe UI', sans-serif;
+    --bs-radius-5: 0.625rem;
+    --bs-radius-7: 0.625rem;
     --bs-border-width: 1px;
-    --bs-box-shadow: 0 1px 2px oklch(26% 0.02 250 / 0.06);
+    --bs-box-shadow: 0 10px 30px oklch(28% 0.04 267 / 0.08);
 }
 ```
 
@@ -99,18 +161,38 @@
 ```css
 :root {
     color-scheme: light;
-    --bs-primary: oklch(67.7% 0.163 24);
-    --bs-secondary: oklch(36.1% 0.02 58);
-    --bs-body-bg: oklch(97.4% 0.014 85);
-    --bs-body-color: oklch(36.1% 0.02 58);
-    --bs-secondary-bg: oklch(99% 0.008 85);
-    --bs-tertiary-bg: oklch(93% 0.025 82);
-    --bs-border-color: oklch(88.8% 0.032 78);
-    --bs-link-color: oklch(55% 0.14 25);
-    --bs-link-hover-color: oklch(45% 0.13 25);
-    --bs-font-sans-serif: 'Open Sans', Arial, sans-serif;
-    --bs-font-serif: Lora, Georgia, serif;
-    --bs-border-radius: 0.25rem;
+    --bs-primary-base: oklch(67.7% 0.163 24);
+    --bs-primary-fg: oklch(48% 0.14 25);
+    --bs-primary-fg-emphasis: oklch(39% 0.13 25);
+    --bs-primary-bg: oklch(67.7% 0.163 24);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 10%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 20%, var(--bs-bg-body));
+    --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
+    --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
+    --bs-primary-contrast: oklch(22% 0.02 25);
+    --bs-secondary-base: oklch(38% 0.025 65);
+    --bs-secondary-fg: oklch(38% 0.025 65);
+    --bs-secondary-fg-emphasis: oklch(28% 0.025 65);
+    --bs-secondary-bg: oklch(87% 0.03 78);
+    --bs-secondary-bg-subtle: oklch(99% 0.009 85);
+    --bs-secondary-bg-muted: oklch(93% 0.025 82);
+    --bs-secondary-border: oklch(80% 0.03 78);
+    --bs-secondary-focus-ring: oklch(68% 0.04 65);
+    --bs-secondary-contrast: oklch(25% 0.02 65);
+    --bs-bg-body: oklch(97% 0.018 85);
+    --bs-bg-1: oklch(99% 0.009 85);
+    --bs-bg-2: oklch(93% 0.025 82);
+    --bs-bg-3: oklch(88% 0.03 78);
+    --bs-fg-body: oklch(30% 0.025 65);
+    --bs-fg-1: oklch(36% 0.025 65);
+    --bs-fg-2: oklch(42% 0.025 65);
+    --bs-fg-3: oklch(49% 0.025 65);
+    --bs-border-color: oklch(87% 0.03 78);
+    --bs-link-color: oklch(48% 0.14 25);
+    --bs-link-hover-color: oklch(39% 0.13 25);
+    --bs-body-font-family: Lora, Georgia, serif;
+    --bs-radius-5: 0.25rem;
+    --bs-radius-7: 0.25rem;
     --bs-border-width: 1px;
     --bs-box-shadow: 0 2px 8px oklch(36% 0.03 70 / 0.06);
 }
@@ -120,25 +202,45 @@
 
 **Style DNA：** 取 Lux 的近黑中性色与后台产品的精确分隔；深色层次以明度差建立，低饱和蓝灰只负责定位和交互。
 
-**必须保留：** `color-scheme: dark`、深色底上的浅色正文、比背景稍亮的分层表面、清楚可见的边界，以及至少一个足够显眼的焦点色。
+**必须保留：** 深色模式、深色底上的浅色正文、比背景稍亮的分层表面、清楚可见的边界，以及至少一个足够显眼的焦点色。
 
 **禁止出现：** 纯黑覆盖所有层级、低对比灰字、全屏渐变、荧光描边、玻璃叠层和用阴影替代结构分隔。
 
 ```css
 :root {
     color-scheme: dark;
-    --bs-primary: oklch(67.4% 0.06 229);
-    --bs-secondary: oklch(71% 0.02 240);
-    --bs-body-bg: oklch(19% 0.005 248);
-    --bs-body-color: oklch(93% 0.003 106);
-    --bs-secondary-bg: oklch(23% 0.008 248);
-    --bs-tertiary-bg: oklch(29.5% 0.007 248);
+    --bs-primary-base: oklch(69% 0.075 228);
+    --bs-primary-fg: oklch(78% 0.075 225);
+    --bs-primary-fg-emphasis: oklch(86% 0.065 220);
+    --bs-primary-bg: oklch(43% 0.06 228);
+    --bs-primary-bg-subtle: oklch(25% 0.025 230);
+    --bs-primary-bg-muted: oklch(31% 0.035 230);
+    --bs-primary-border: oklch(49% 0.055 228);
+    --bs-primary-focus-ring: oklch(61% 0.065 228);
+    --bs-primary-contrast: oklch(98% 0.006 250);
+    --bs-secondary-base: oklch(72% 0.018 250);
+    --bs-secondary-fg: oklch(76% 0.018 250);
+    --bs-secondary-fg-emphasis: oklch(88% 0.012 250);
+    --bs-secondary-bg: oklch(34% 0.012 250);
+    --bs-secondary-bg-subtle: oklch(23% 0.013 255);
+    --bs-secondary-bg-muted: oklch(29% 0.014 255);
+    --bs-secondary-border: oklch(43% 0.015 250);
+    --bs-secondary-focus-ring: oklch(57% 0.02 250);
+    --bs-secondary-contrast: oklch(98% 0.006 250);
+    --bs-bg-body: oklch(18% 0.012 255);
+    --bs-bg-1: oklch(22% 0.013 255);
+    --bs-bg-2: oklch(27% 0.014 255);
+    --bs-bg-3: oklch(32% 0.014 255);
+    --bs-fg-body: oklch(91% 0.008 250);
+    --bs-fg-1: oklch(84% 0.012 250);
+    --bs-fg-2: oklch(74% 0.018 250);
+    --bs-fg-3: oklch(66% 0.018 250);
     --bs-border-color: oklch(34% 0.01 248);
-    --bs-link-color: oklch(76% 0.08 225);
-    --bs-link-hover-color: oklch(84% 0.07 220);
-    --bs-font-sans-serif: Inter, ui-sans-serif, system-ui, sans-serif;
-    --bs-font-serif: Georgia, serif;
-    --bs-border-radius: 0.25rem;
+    --bs-link-color: oklch(78% 0.075 225);
+    --bs-link-hover-color: oklch(86% 0.065 220);
+    --bs-body-font-family: Inter, 'Segoe UI', sans-serif;
+    --bs-radius-5: 0.5rem;
+    --bs-radius-7: 0.5rem;
     --bs-border-width: 1px;
     --bs-box-shadow: 0 10px 28px oklch(0% 0 0 / 0.28);
 }
@@ -155,18 +257,38 @@
 ```css
 :root {
     color-scheme: light;
-    --bs-primary: oklch(35.6% 0.039 249);
-    --bs-secondary: oklch(71.1% 0.131 174);
-    --bs-body-bg: oklch(97.6% 0.006 265);
-    --bs-body-color: oklch(32.9% 0.035 246);
-    --bs-secondary-bg: oklch(100% 0 90);
-    --bs-tertiary-bg: oklch(93% 0.007 250);
-    --bs-border-color: oklch(92.8% 0.007 234);
-    --bs-link-color: oklch(53.2% 0.156 256);
-    --bs-link-hover-color: oklch(43% 0.14 256);
-    --bs-font-sans-serif: Inter, ui-sans-serif, system-ui, sans-serif;
-    --bs-font-serif: Georgia, serif;
-    --bs-border-radius: 0.5rem;
+    --bs-primary-base: oklch(35.6% 0.039 249);
+    --bs-primary-fg: oklch(49% 0.14 256);
+    --bs-primary-fg-emphasis: oklch(39% 0.12 256);
+    --bs-primary-bg: oklch(35.6% 0.039 249);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 9%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 18%, var(--bs-bg-body));
+    --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 35%, var(--bs-bg-body));
+    --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
+    --bs-primary-contrast: oklch(100% 0 0);
+    --bs-secondary-base: oklch(71.1% 0.131 174);
+    --bs-secondary-fg: oklch(43% 0.09 174);
+    --bs-secondary-fg-emphasis: oklch(34% 0.075 174);
+    --bs-secondary-bg: oklch(71.1% 0.131 174);
+    --bs-secondary-bg-subtle: color-mix(in oklch, var(--bs-secondary-base) 12%, var(--bs-bg-body));
+    --bs-secondary-bg-muted: color-mix(in oklch, var(--bs-secondary-base) 22%, var(--bs-bg-body));
+    --bs-secondary-border: color-mix(in oklch, var(--bs-secondary-base) 42%, var(--bs-bg-body));
+    --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-secondary-base) 50%, var(--bs-bg-body));
+    --bs-secondary-contrast: oklch(22% 0.025 174);
+    --bs-bg-body: oklch(97.6% 0.006 265);
+    --bs-bg-1: oklch(100% 0 0);
+    --bs-bg-2: oklch(94% 0.009 255);
+    --bs-bg-3: oklch(91% 0.012 255);
+    --bs-fg-body: oklch(29% 0.025 250);
+    --bs-fg-1: oklch(36% 0.025 250);
+    --bs-fg-2: oklch(44% 0.025 250);
+    --bs-fg-3: oklch(51% 0.025 250);
+    --bs-border-color: oklch(89% 0.012 255);
+    --bs-link-color: oklch(43% 0.14 256);
+    --bs-link-hover-color: oklch(34% 0.12 256);
+    --bs-body-font-family: Inter, 'Segoe UI', sans-serif;
+    --bs-radius-5: 0.5rem;
+    --bs-radius-7: 0.5rem;
     --bs-border-width: 1px;
     --bs-box-shadow: 0 1px 3px oklch(25% 0.02 250 / 0.08);
 }

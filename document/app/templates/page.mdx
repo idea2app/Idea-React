@@ -1,0 +1,96 @@
+import { Badge, Card, CardBody, CardText, CardTitle } from '../../../source/Base';
+import { Container, Row, Col } from '../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+export const designTemplates = [
+    {
+        slug: 'luxury-editorial',
+        title: '奢华杂志风',
+        description: '骨白纸面、墨色标题和微量黄铜色，检验 Lux 与编辑式品牌排版的还原度。',
+        label: '编辑品牌',
+        number: '01',
+        tone: 'luxury'
+    },
+    {
+        slug: 'neo-brutalist',
+        title: '新粗野主义',
+        description: '酸橙色块、黑色硬边和实色投影，检验 Brite 变量的高对比表达。',
+        label: '创意机构',
+        number: '02',
+        tone: 'brutalist'
+    },
+    {
+        slug: 'minimal-modern',
+        title: '极简现代风',
+        description: '留白、冷灰表面和精确的蓝色焦点，检验 Zephyr 式 SaaS 营销页。',
+        label: 'SaaS 产品',
+        number: '03',
+        tone: 'minimal'
+    },
+    {
+        slug: 'warm-paper',
+        title: '温暖纸张风',
+        description: '纸白底色、珊瑚色点缀和衬线正文，检验 Clean Blog 的阅读节奏。',
+        label: '长文阅读',
+        number: '04',
+        tone: 'paper'
+    },
+    {
+        slug: 'deep-dark',
+        title: '深邃暗黑风',
+        description: '近黑分层、低饱和蓝灰和紧凑指标，检验 Tabler 式深色数据台。',
+        label: '暗色后台',
+        number: '05',
+        tone: 'dark'
+    },
+    {
+        slug: 'business-dashboard',
+        title: '清爽商务风',
+        description: '蓝灰导航、浅色工作区与高密度明细，检验 AdminKit 和 Volt 式后台。',
+        label: '商务后台',
+        number: '06',
+        tone: 'business'
+    }
+];
+
+<BaseLayout title="Bootstrap 6 design templates" className={styles.page}>
+    <Container className="py-5">
+        <header className={`${styles.intro} mb-5`}>
+            <Badge variant="outline" theme="secondary" className="mb-3">视觉校准集 · Bootstrap 6</Badge>
+            <h1 className="display-3 fw-bold">One system.<br />Six distinct voices.</h1>
+            <p className={`${styles.lede} fs-xl fg-2`}>
+                六个场景模板把设计 Skill 中的风格种子落到真实页面结构上。逐页检验配色、排版、密度与轮廓是否仍保有源站特征。
+            </p>
+        </header>
+
+        <Row xs={1} md={2} lg={3} className="g-4">
+            {designTemplates.map(({ slug, title, description, label, number, tone }) => (
+                <Col key={slug}>
+                    <Card as="article" className={`${styles.templateCard} h-100`}>
+                        <a className={`${styles.preview} ${styles[tone]}`} href={`./${slug}/`} aria-label={`打开${title}模板`}>
+                            <span className={styles.previewMark}>{number}</span>
+                            <span className={styles.previewTitle}>{title}</span>
+                            <span className={styles.previewLine} />
+                        </a>
+                        <CardBody>
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <Badge variant="subtle" theme="secondary">{label}</Badge>
+                                <span className="small fg-2">{number} / 06</span>
+                            </div>
+                            <CardTitle as="h2" className="h4">{title}</CardTitle>
+                            <CardText className="fg-2">{description}</CardText>
+                            <a className="fw-semibold" href={`./${slug}/`}>查看模板 <span aria-hidden="true">→</span></a>
+                        </CardBody>
+                    </Card>
+                </Col>
+            ))}
+        </Row>
+
+        <p className={`${styles.note} small fg-2 mt-5 mb-0`}>
+            所有页面使用项目中的 Bootstrap 6 组件包装器与局部 OKLCH 主题变量；版面及断点按语义组合，不搬运上游模板源码。
+        </p>
+    </Container>
+
+</BaseLayout>

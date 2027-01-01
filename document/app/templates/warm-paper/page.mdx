@@ -1,0 +1,117 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+export const articles = [
+    {
+        category: 'PLACES',
+        title: 'The small city that learned to walk again',
+        date: 'JUNE 12, 2026',
+        read: '8 MIN READ'
+    },
+    {
+        category: 'CULTURE',
+        title: 'What we keep when the shelves get lighter',
+        date: 'JUNE 08, 2026',
+        read: '6 MIN READ'
+    },
+    {
+        category: 'PEOPLE',
+        title: 'At home with the makers of Sunday Table',
+        date: 'MAY 29, 2026',
+        read: '11 MIN READ'
+    }
+];
+
+<BaseLayout title="The Sunday Paper" className={styles.page}>
+    <Container>
+        <header className={`${styles.header} py-4 border-bottom`}>
+            <a className={styles.wordmark} href="../">THE SUNDAY<br />PAPER<span> · EST. 1998</span></a>
+            <nav className={styles.nav} aria-label="主导航">
+                <a href="#stories">STORIES</a>
+                <a href="#dispatches">DISPATCHES</a>
+                <a href="#about">ABOUT</a>
+                <Button variant="outline" theme="secondary" size="sm" href="#subscribe">GET THE SUNDAY LETTER</Button>
+            </nav>
+        </header>
+
+        <div>
+            <section className={`${styles.masthead} py-5`} aria-labelledby="issue-title">
+                <div className={styles.issueLine}><span>VOL. 12 · NO. 24</span><span>THE SUNDAY EDITION · JUNE 14, 2026</span></div>
+                <Row className="g-4 align-items-end">
+                    <Col lg={7}>
+                        <Badge variant="outline" theme="secondary" className="mb-3">THIS WEEK'S STORY</Badge>
+                        <h1 id="issue-title" className={styles.title}>A slower kind<br />of <em>summer.</em></h1>
+                        <p className={styles.dek}>On long afternoons, open windows, and the quiet rituals that make a place feel like home.</p>
+                        <p className="small fg-2 mb-0">WORDS BY ELEANOR REED <span>·</span> PHOTOGRAPHS BY TOM ASH</p>
+                    </Col>
+                    <Col lg={5}>
+                        <div className={styles.coverArt} role="img" aria-label="纸张风格插画：日落、窗户和夏日植物">
+                            <span className={styles.window} />
+                            <span className={styles.sun} />
+                            <span className={styles.vase} />
+                            <span className={styles.coverCaption}>SOMEWHERE<br />IN THE SOUTH</span>
+                        </div>
+                    </Col>
+                </Row>
+            </section>
+
+            <section id="stories" className={`${styles.featured} py-5 border-top`}>
+                <div className={styles.sectionHeading}>
+                    <h2 className="h6 mb-0">THE LATEST</h2>
+                    <a href="#dispatches">ALL STORIES <Icon name="arrow-right" /></a>
+                </div>
+                <Row className="g-0">
+                    {articles.map(({ category, title, date, read }, index) => (
+                        <Col key={title} md={4}>
+                            <article className={styles.article}>
+                                <p className={styles.category}>{category} <span> / </span> {read}</p>
+                                <h3 className="h2 fw-normal">{title}</h3>
+                                <p className={`${styles.articleDate} small`}>{date}</p>
+                                <a href="#dispatches" aria-label={`阅读：${title}`}><Icon name="arrow-up-right" /></a>
+                            </article>
+                        </Col>
+                    ))}
+                </Row>
+            </section>
+
+            <section id="dispatches" className={`${styles.longRead} py-5 border-top`}>
+                <Row className="g-5 justify-content-center">
+                    <Col lg={8}>
+                        <p className={styles.category}>FIELD NOTES <span> / </span> 5 MIN READ</p>
+                        <h2 className={`${styles.storyTitle} display-4`}>The pleasure of making something slowly</h2>
+                        <p className={styles.byline}>BY MARGOT ELLIS <span>·</span> JUNE 02, 2026</p>
+                        <p className={styles.lead}>The first thing you notice is the light. It moves across the worktable as if it has nowhere else to be, stopping for a moment on the grain of the wood.</p>
+                        <p className={styles.bodyCopy}>In the back room of a small ceramics studio, morning arrives without an announcement. There is the kettle, the familiar arrangement of tools, the half-finished bowl waiting exactly where it was left. Nothing here is in a hurry, and that is the point.</p>
+                        <p className={styles.bodyCopy}>The work asks for attention rather than speed. A thumb finds the edge; a little water changes the surface. Outside, a delivery van passes and the street carries on. Inside, a small shape begins to feel inevitable.</p>
+                        <blockquote className={styles.pullQuote}>“A good object remembers the hands that made it.”</blockquote>
+                        <Button variant="text" theme="secondary" href="#subscribe">Continue reading <Icon name="arrow-right" /></Button>
+                    </Col>
+                    <Col lg={3}>
+                        <aside className={styles.sidebar}>
+                            <p className={styles.category}>FROM THE EDITORS</p>
+                            <p>Stories for a life with a little more room in it.</p>
+                            <hr />
+                            <p className={styles.category}>IN THIS ISSUE</p>
+                            <ol>
+                                <li>At the edge of the garden</li>
+                                <li>Sunday lunch, always</li>
+                                <li>Letters from the coast</li>
+                            </ol>
+                        </aside>
+                    </Col>
+                </Row>
+            </section>
+        </div>
+
+        <footer id="about" className={`${styles.footer} py-4 border-top`}>
+            <div><strong>THE SUNDAY PAPER</strong><p className="small mb-0">An independent journal for everyday life.</p></div>
+            <div id="subscribe"><a href="#stories">Subscribe</a><a href="../">Design studies</a><a href="#about">Contact</a></div>
+        </footer>
+    </Container>
+
+</BaseLayout>

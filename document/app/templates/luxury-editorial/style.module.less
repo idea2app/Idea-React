@@ -1,0 +1,223 @@
+.page {
+    --bs-primary-base: oklch(66% 0.09 77);
+    --bs-primary-fg: oklch(43% 0.055 65);
+    --bs-primary-fg-emphasis: oklch(34% 0.05 65);
+    --bs-primary-bg: oklch(66% 0.09 77);
+    --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 10%, var(--bs-bg-body));
+    --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 20%, var(--bs-bg-body));
+    --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
+    --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
+    --bs-primary-contrast: oklch(18% 0.01 70);
+    --bs-secondary-base: oklch(54% 0.07 78);
+    --bs-secondary-fg: oklch(42% 0.055 70);
+    --bs-secondary-fg-emphasis: oklch(32% 0.045 70);
+    --bs-secondary-bg: oklch(54% 0.07 78);
+    --bs-secondary-bg-subtle: color-mix(in oklch, var(--bs-secondary-base) 9%, var(--bs-bg-body));
+    --bs-secondary-bg-muted: color-mix(in oklch, var(--bs-secondary-base) 18%, var(--bs-bg-body));
+    --bs-secondary-border: color-mix(in oklch, var(--bs-secondary-base) 45%, var(--bs-bg-body));
+    --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-secondary-base) 50%, var(--bs-bg-body));
+    --bs-secondary-contrast: oklch(18% 0.01 70);
+    --bs-bg-body: oklch(96% 0.018 83);
+    --bs-bg-1: oklch(99% 0.008 88);
+    --bs-bg-2: oklch(92% 0.022 82);
+    --bs-bg-3: oklch(88% 0.025 78);
+    --bs-fg-body: oklch(25% 0.012 70);
+    --bs-fg-1: oklch(34% 0.012 70);
+    --bs-fg-2: oklch(42% 0.018 70);
+    --bs-fg-3: oklch(48% 0.02 70);
+    --bs-border-color: oklch(85% 0.025 78);
+    --bs-link-color: oklch(44% 0.055 65);
+    --bs-link-hover-color: oklch(34% 0.05 65);
+    --bs-body-font-family: 'DM Sans', Arial, sans-serif;
+    --bs-radius-5: 0.125rem;
+    --bs-radius-7: 0.125rem;
+    --bs-border-width: 1px;
+    --bs-box-shadow: 0 1px 2px oklch(25% 0.012 70 / 0.06);
+    background: var(--bs-bg-body);
+
+    min-height: 100vh;
+    color: var(--bs-fg-body);
+    font-family: var(--bs-body-font-family);
+}
+
+.masthead,
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.wordmark {
+    color: inherit;
+    font-weight: 700;
+    font-size: 1.2rem;
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: 0.12em;
+    text-decoration: none;
+
+    span {
+        color: var(--bs-primary-base);
+    }
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    a:not([class]) {
+        color: inherit;
+        font-size: 0.75rem;
+        letter-spacing: 0.08em;
+        text-decoration: none;
+        text-transform: uppercase;
+    }
+}
+
+.eyebrow,
+.storyNumber,
+.footer {
+    font-size: 0.68rem;
+    letter-spacing: 0.13em;
+}
+
+.eyebrow,
+.storyNumber {
+    color: var(--bs-secondary-fg);
+
+    span {
+        color: var(--bs-primary-base);
+    }
+}
+
+.hero {
+    min-height: 39rem;
+}
+
+.heroTitle {
+    line-height: 0.88;
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    letter-spacing: -0.055em;
+
+    em {
+        color: var(--bs-secondary-fg);
+        font-weight: 400;
+    }
+}
+
+.heroCopy {
+    max-width: 27rem;
+}
+
+.stillLife {
+    position: relative;
+    background: oklch(91% 0.025 82);
+    min-height: 27rem;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    top: 13%;
+    left: 18%;
+    border-radius: 50%;
+    background: oklch(71% 0.09 78);
+    aspect-ratio: 1;
+    width: 49%;
+}
+
+.stone {
+    position: absolute;
+    right: 12%;
+    bottom: 8%;
+    border-radius: 48% 48% 4% 4%;
+    background: oklch(28% 0.012 70);
+    width: 49%;
+    height: 59%;
+}
+
+.paper {
+    position: absolute;
+    bottom: 6%;
+    left: 10%;
+    transform: rotate(-8deg);
+    box-shadow: 0 1.5rem 2.5rem oklch(25% 0.012 70 / 0.12);
+    background: oklch(98% 0.008 88);
+    width: 50%;
+    height: 30%;
+}
+
+.artLabel {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    color: oklch(38% 0.035 70);
+    font-size: 0.58rem;
+    line-height: 1.7;
+    letter-spacing: 0.12em;
+}
+
+.textLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--bs-link-color);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+}
+
+.issue {
+    padding-bottom: 5rem !important;
+}
+
+.story {
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    min-height: 12rem;
+}
+
+.quote {
+    padding-block: 4rem !important;
+}
+
+.quoteText {
+    max-width: 48rem;
+    font-size: clamp(2rem, 5vw, 4rem);
+    line-height: 1;
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+}
+
+.footer {
+    color: var(--bs-secondary-fg);
+    font-size: 0.62rem;
+
+    a {
+        color: inherit;
+        text-decoration: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .masthead,
+    .footer {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .nav {
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .hero {
+        min-height: 0;
+    }
+
+    .stillLife {
+        min-height: 21rem;
+    }
+}
