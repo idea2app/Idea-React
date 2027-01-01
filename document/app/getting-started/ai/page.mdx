@@ -1,0 +1,60 @@
+import { DocumentLayout } from '../../../component/Document/Layout';
+import { site } from '../../site';
+
+<DocumentLayout active="ai" upstreamPath="getting-started/ai/">
+
+# Using Bootstrap with AI
+
+Use Bootstrap's machine-readable documentation and agent Skills alongside Idea React's
+scenario-based design guidance. This page adapts the upstream AI guide for designing and checking
+complete Bootstrap 6 interfaces with the `bootstrap-design` Skill.
+
+## LLM-ready docs
+
+Bootstrap publishes a [machine-readable documentation index][1] and a full-text documentation
+file for AI tools. Idea React's documentation site also publishes a full-text [RSS feed][2] and a
+[Sitemap][3] for discovering its pages.
+
+Use the upstream documentation when checking Bootstrap APIs. Use this site's component guides
+when implementing Idea React components, and check the published package version before relying
+on version-specific behavior.
+
+## Skills
+
+The custom `bootstrap-design` Skill turns a product brief into a distinct visual direction and
+page structure. Its routing table selects a marketing, dashboard, editorial, or brand-led layout
+reference. Six rendered templates provide concrete examples for comparing typography, color,
+surface, and information density.
+
+Use the Skill in a coding-agent session with this repository open. Ask for a specific audience,
+product goal, and page purpose; the agent should load the matching reference and use the
+[template gallery][4] as a visual calibration set. The Skill lives at
+[`skills/bootstrap-design/SKILL.md`][5] and is available in this repository's source tree.
+
+| Skill                       | Role in the workflow                                                                                |
+| --------------------------- | --------------------------------------------------------------------------------------------------- |
+| [bootstrap-design][5]       | Select the page's Style DNA, layout blueprint, and matching template reference.                     |
+| [bootstrap-component][6]    | Implement semantic components, markup, and responsive behavior using official Bootstrap 6 guidance. |
+| [bootstrap-color-system][7] | Apply color roles, theme variables, color modes, and contrast checks.                               |
+
+The design Skill does not replace Bootstrap's implementation guidance. For final code, load the
+official component and color-system Skills, follow their current instructions, and review the
+result against the corresponding component and color documentation.
+
+### Visual calibration
+
+Compare a generated page with its matching source-inspired template at desktop and narrow
+viewport sizes. Check the primary/background color relationship, typography contrast, corner and
+border weight, shadow character, content width, and information density. If a sample does not
+retain its intended source character, update the relevant Skill reference and template together
+before treating that style as validated.
+
+</DocumentLayout>
+
+[1]: https://getbootstrap.com/docs/6.0/getting-started/ai/
+[2]: ../../rss.xml
+[3]: ../../sitemap.xml
+[4]: ../../templates/
+[5]: https://github.com/idea2app/Idea-React/tree/main/skills/bootstrap-design
+[6]: https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-component
+[7]: https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-color-system

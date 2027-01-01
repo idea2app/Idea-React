@@ -41,6 +41,10 @@ brings the building blocks together so you can focus on your application.
             </>
         }
     >
+        <MenuItem href={`${site.gettingStarted}ai/`}>Using Bootstrap with AI</MenuItem>
+        <MenuItem href={`${site.repository}/tree/main/skills/bootstrap-design`}>
+            Explore the design skill
+        </MenuItem>
         <MenuItem href={`${site.repository}/blob/main/AGENTS.md`}>Read AGENTS.md</MenuItem>
         <MenuItem href={`${site.repository}/tree/main/source`}>Explore component source</MenuItem>
         <MenuItem href={site.api}>Read API reference</MenuItem>
@@ -64,12 +68,14 @@ brings the building blocks together so you can focus on your application.
     className={`${heroStyles.promotion} mt-7 w-100 d-flex align-items-center gap-5 rounded-7 bg-1 p-6 text-start`}
     aria-label="Idea React community"
 >
-<div className="flex-shrink-0 fg-accent">
-    <img width="32" height="32" src={site.logo} alt="" />
-</div>
-<p className="text-sm fg-2 mb-0">
-    Built by the idea2app community. <a href="https://github.com/idea2app/Idea-React/discussions">Join the discussion</a> and help shape what comes next.
-</p>
+    <div className="flex-shrink-0 fg-accent">
+        <img width="32" height="32" src={site.logo} alt="" />
+    </div>
+    <p className="text-sm fg-2 mb-0">
+        Built by the idea2app community.{' '}
+        <a href="https://github.com/idea2app/Idea-React/discussions">Join the discussion</a> and
+        help shape what comes next.
+    </p>
 </aside>
 
 </DocumentHero>

@@ -15,6 +15,7 @@ export const site = {
     api: 'https://idea2app.github.io/Idea-React/',
     components: `${nextConfig.basePath || ''}/components/`,
     examples: `${nextConfig.basePath || ''}/examples/`,
+    templates: `${nextConfig.basePath || ''}/templates/`,
     forms: `${nextConfig.basePath || ''}/forms/`,
     gettingStarted: `${nextConfig.basePath || ''}/getting-started/`,
     customize: `${nextConfig.basePath || ''}/customize/`,
@@ -24,6 +25,7 @@ export const site = {
 export const navigation: DocumentLink[] = [
     { label: 'Docs', href: site.docs },
     { label: 'Examples', href: site.examples },
+    { label: 'Templates', href: site.templates },
     { label: 'API', href: site.api },
     { label: 'Community', href: site.community }
 ];
@@ -47,6 +49,7 @@ export const footerColumns = [
             { label: 'Home', href: './' },
             { label: 'Docs', href: site.docs },
             { label: 'Examples', href: site.examples },
+            { label: 'Templates', href: site.templates },
             { label: 'API reference', href: site.api }
         ]
     },
