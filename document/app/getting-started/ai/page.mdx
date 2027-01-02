@@ -26,6 +26,10 @@ page structure. Its routing table selects a marketing, dashboard, editorial, or 
 reference. Six rendered templates provide concrete examples for comparing typography, color,
 surface, and information density.
 
+The `idea-react-components` Skill helps agents choose from this project's public component API and
+compose Bootstrap 6 CSS utilities on semantic HTML and wrapper components. It explicitly keeps
+Bootstrap component implementation behind Idea React wrappers.
+
 Use the Skill in a coding-agent session with this repository open. Ask for a specific audience,
 product goal, and page purpose; the agent should load the matching reference and use the
 [template gallery][4] as a visual calibration set. The Skill lives at
@@ -34,12 +38,14 @@ product goal, and page purpose; the agent should load the matching reference and
 | Skill                       | Role in the workflow                                                                                |
 | --------------------------- | --------------------------------------------------------------------------------------------------- |
 | [bootstrap-design][5]       | Select the page's Style DNA, layout blueprint, and matching template reference.                     |
+| [idea-react-components][8]  | Choose Idea React's public components and compose Bootstrap utilities on HTML and wrapper roots.    |
 | [bootstrap-component][6]    | Implement semantic components, markup, and responsive behavior using official Bootstrap 6 guidance. |
 | [bootstrap-color-system][7] | Apply color roles, theme variables, color modes, and contrast checks.                               |
 
-The design Skill does not replace Bootstrap's implementation guidance. For final code, load the
-official component and color-system Skills, follow their current instructions, and review the
-result against the corresponding component and color documentation.
+The design Skill does not replace the project's component API or Bootstrap's implementation
+guidance. For final code, use `idea-react-components` with the official component and color-system
+Skills, follow their current instructions, and review the result against the corresponding
+component and color documentation.
 
 ### Visual calibration
 
@@ -58,3 +64,4 @@ before treating that style as validated.
 [5]: https://github.com/idea2app/Idea-React/tree/main/skills/bootstrap-design
 [6]: https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-component
 [7]: https://github.com/twbs/bootstrap/tree/main/skills/bootstrap-color-system
+[8]: https://github.com/idea2app/Idea-React/tree/main/skills/idea-react-components/SKILL.md

@@ -7,49 +7,55 @@ import styles from './style.module.less';
 export const designTemplates = [
     {
         slug: 'luxury-editorial',
-        title: '奢华杂志风',
-        description: '骨白纸面、墨色标题和微量黄铜色，检验 Lux 与编辑式品牌排版的还原度。',
-        label: '编辑品牌',
+        title: 'Luxury editorial',
+        description:
+            'Bone-white surfaces, ink-dark headlines and restrained brass accents test the Lux-inspired editorial identity.',
+        label: 'Editorial brand',
         number: '01',
         tone: 'luxury'
     },
     {
         slug: 'neo-brutalist',
-        title: '新粗野主义',
-        description: '酸橙色块、黑色硬边和实色投影，检验 Brite 变量的高对比表达。',
-        label: '创意机构',
+        title: 'Neo-brutalism',
+        description:
+            'Acid-lime blocks, hard black edges and solid shadows test Brite-inspired high-contrast expression.',
+        label: 'Creative agency',
         number: '02',
         tone: 'brutalist'
     },
     {
         slug: 'minimal-modern',
-        title: '极简现代风',
-        description: '留白、冷灰表面和精确的蓝色焦点，检验 Zephyr 式 SaaS 营销页。',
-        label: 'SaaS 产品',
+        title: 'Minimal modern',
+        description:
+            'Whitespace, cool-gray surfaces and a precise blue accent test a Zephyr-inspired SaaS landing page.',
+        label: 'SaaS product',
         number: '03',
         tone: 'minimal'
     },
     {
         slug: 'warm-paper',
-        title: '温暖纸张风',
-        description: '纸白底色、珊瑚色点缀和衬线正文，检验 Clean Blog 的阅读节奏。',
-        label: '长文阅读',
+        title: 'Warm paper',
+        description:
+            'Paper-white surfaces, coral accents and serif body copy test the reading rhythm of Clean Blog.',
+        label: 'Long-form reading',
         number: '04',
         tone: 'paper'
     },
     {
         slug: 'deep-dark',
-        title: '深邃暗黑风',
-        description: '近黑分层、低饱和蓝灰和紧凑指标，检验 Tabler 式深色数据台。',
-        label: '暗色后台',
+        title: 'Deep dark',
+        description:
+            'Near-black layers, muted blue-gray and compact metrics test a Tabler-inspired dark console.',
+        label: 'Dark dashboard',
         number: '05',
         tone: 'dark'
     },
     {
         slug: 'business-dashboard',
-        title: '清爽商务风',
-        description: '蓝灰导航、浅色工作区与高密度明细，检验 AdminKit 和 Volt 式后台。',
-        label: '商务后台',
+        title: 'Clean business',
+        description:
+            'Blue-gray navigation, a light workspace and dense details test an AdminKit- and Volt-inspired dashboard.',
+        label: 'Business dashboard',
         number: '06',
         tone: 'business'
     }
@@ -58,10 +64,10 @@ export const designTemplates = [
 <BaseLayout title="Bootstrap 6 design templates" className={styles.page}>
     <Container className="py-5">
         <header className={`${styles.intro} mb-5`}>
-            <Badge variant="outline" theme="secondary" className="mb-3">视觉校准集 · Bootstrap 6</Badge>
+            <Badge variant="outline" theme="secondary" className="mb-3">Visual calibration set · Bootstrap 6</Badge>
             <h1 className="display-3 fw-bold">One system.<br />Six distinct voices.</h1>
             <p className={`${styles.lede} fs-xl fg-2`}>
-                六个场景模板把设计 Skill 中的风格种子落到真实页面结构上。逐页检验配色、排版、密度与轮廓是否仍保有源站特征。
+                These six scenario templates apply the design Skill's style seeds to real page structures. Compare each page's color, typography, density and silhouette with its source-inspired traits.
             </p>
         </header>
 
@@ -69,7 +75,7 @@ export const designTemplates = [
             {designTemplates.map(({ slug, title, description, label, number, tone }) => (
                 <Col key={slug}>
                     <Card as="article" className={`${styles.templateCard} h-100`}>
-                        <a className={`${styles.preview} ${styles[tone]}`} href={`./${slug}/`} aria-label={`打开${title}模板`}>
+                        <a className={`${styles.preview} ${styles[tone]}`} href={`./${slug}/`} aria-label={`Open the ${title} template`}>
                             <span className={styles.previewMark}>{number}</span>
                             <span className={styles.previewTitle}>{title}</span>
                             <span className={styles.previewLine} />
@@ -81,7 +87,7 @@ export const designTemplates = [
                             </div>
                             <CardTitle as="h2" className="h4">{title}</CardTitle>
                             <CardText className="fg-2">{description}</CardText>
-                            <a className="fw-semibold" href={`./${slug}/`}>查看模板 <span aria-hidden="true">→</span></a>
+                            <a className="fw-semibold" href={`./${slug}/`}>View template <span aria-hidden="true">→</span></a>
                         </CardBody>
                     </Card>
                 </Col>
@@ -89,7 +95,7 @@ export const designTemplates = [
         </Row>
 
         <p className={`${styles.note} small fg-2 mt-5 mb-0`}>
-            所有页面使用项目中的 Bootstrap 6 组件包装器与局部 OKLCH 主题变量；版面及断点按语义组合，不搬运上游模板源码。
+            Every page uses the project's Bootstrap 6 component wrappers and scoped OKLCH theme variables. Layout and breakpoints follow semantic intent; no upstream template source is copied.
         </p>
     </Container>
 

@@ -1,43 +1,43 @@
-# 后台与数据看板骨架
+# Dashboard and Data Console Blueprint
 
-本规范提炼自 [Tabler][1] 的高密度中性界面与 OKLCH 变量、[AdminKit][2] 的指标卡和分析表格，以及 [Volt][3] 的分组侧边导航与顶部工具区。以下是页面职责与排布意图，不是组件类名清单；具体标签与响应式前缀交由 Bootstrap 6 官方 Skill 实现。
+This blueprint distills the dense, neutral interface and OKLCH variables of [Tabler][1], the metric cards and analytical tables of [AdminKit][2], and the grouped side navigation and top toolbar of [Volt][3]. It describes page responsibilities and arrangement, not component class names; defer elements and responsive prefixes to Bootstrap 6's official Skill.
 
-## 应用外壳
+## Application shell
 
-1. **侧边导航：** 桌面端用固定宽度的纵向主导航承载品牌、分组、当前页面和低频设置。组名短而明确，活动位置可通过文字、图标和背景明度共同表达；子导航层级保持浅，不超过两层。
-2. **顶部工具区：** 在主内容上方提供搜索、通知、帮助或账号入口。将高频全局操作放在同一区域，避免与页面级操作混排。
-3. **工作区：** 页面标题、简短上下文和主操作位于内容起始处。随后按“指标摘要—趋势或分布—明细表格”的顺序呈现数据，先给结论再给细节。
-4. **窄屏导航：** 侧边导航改为可访问的覆盖式导航或收纳式导航，关闭入口始终可见；主内容占满可用宽度，顶部工具按优先级收拢。
+1. **Side navigation:** On desktop, use a fixed-width vertical primary navigation for the brand, groups, current location and infrequent settings. Keep group labels short; communicate the active location with text, icon and background contrast. Limit nested navigation to two levels.
+2. **Top toolbar:** Put search, notifications, help or account entry points above the main workspace. Keep frequent global actions together instead of mixing them with page-level actions.
+3. **Workspace:** Start with the page title, brief context and primary action. Then show data in the order “metric summary → trend or distribution → detail table,” giving the conclusion before the details.
+4. **Narrow navigation:** Convert the side navigation to an accessible overlay or collapsible region with a visible close path. Let the workspace use the available width and collapse toolbar items by priority.
 
-## 指标与图表
+## Metrics and charts
 
-- 指标摘要通常为三至四项并列卡片。每项只突出一个数值，辅以短标签、可选趋势和与之对应的时间范围；不要把说明、迷你图和多个百分比都挤在同一卡片。
-- 趋势区先突出主要时间序列，再补充一至两个解释性分布。标题注明指标和时间范围；颜色与图例语义一致，不能只靠颜色区分类别。
-- AdminKit 式数据卡可用克制的白色内容面配轻微边线或阴影；Tabler 式页面可进一步压低装饰，依靠清晰分隔和一致间距维持密度。
-- 图表应支持有意义的悬停或键盘可读数据摘要；没有数据、加载失败和筛选为空时都要有明确状态。
+- A metric summary usually has three or four adjacent cards. Give each one value, a short label and, optionally, a trend with its time range. Do not crowd a card with explanatory copy, a sparkline and several percentages.
+- Lead the trend area with the primary time series, followed by one or two explanatory distributions. Name the metric and time range. Make color consistent with the legend and never rely on color alone to distinguish categories.
+- An AdminKit-inspired data card can use a restrained white surface with a subtle border or shadow. A Tabler-inspired page can reduce decoration further and use consistent spacing and clear separators to preserve density.
+- Charts should provide meaningful data summaries on hover or through keyboard-accessible content. Give explicit states for no data, load failure and empty filters.
 
-## 数据表格
+## Data tables
 
-- 表格标题区先说明数据范围，再放搜索、筛选和主要批量操作；危险操作与普通浏览操作分开。
-- 默认列只展示当前决策必需的信息。数字按列对齐，长文本控制换行，状态使用文字加语义色，不单独依赖颜色。
-- 桌面可采用紧凑行高与 14px 左右的正文；不要压缩到难以点击或难以扫描。窄屏优先保留关键列，次要字段可转为详情行或单条记录视图。
-- 数据量大时提供稳定的排序、分页和总数说明；滚动区域的边界、表头固定行为和键盘焦点必须实测。
-- 空状态要给出原因和下一步；不可用的操作应说明条件，避免只显示灰色图标。
+- First explain the table's data scope in its heading area, then provide search, filters and primary bulk actions. Separate destructive actions from routine browsing.
+- By default, show only fields needed for the current decision. Align numeric columns, control wrapping for long text, and express status with both a label and semantic color.
+- On desktop, compact row height and text around 14px can work; do not compress content until it is difficult to click or scan. On narrow screens, keep key columns and move secondary fields into detail rows or a record view.
+- For large datasets, provide stable sorting, pagination and a total count. Test the boundaries of scroll regions, sticky-header behavior and keyboard focus.
+- Explain the cause and next step in empty states. State why an action is unavailable instead of showing only a gray icon.
 
-## 局部换肤
+## Scoped theming
 
-- 全局主题负责正文、表面、边界和语义状态；侧栏、强调指标或单个业务区域需要不同气质时，只在该区域根节点覆写对应的 `--bs-*` 变量。
-- 保持同一语义变量在全站含义一致。若侧栏使用深色表面，重新核验导航文本、活动状态、分隔线和焦点可见度；不要把整套全局变量改成局部专色。
-- 色彩模式、品牌强调色和页面密度彼此独立。主题切换不得改变指标卡数量、导航层级或表格信息顺序。
-- 对暗色工作区，分别定义底色、内容面、次级内容面、边线、正文和次级文本；不能只把白色底色替换成深色。
+- Let the global theme define body text, surfaces, borders and semantic states. If a sidebar, highlighted metric or business region needs a different character, override only the relevant `--bs-*` variables on that region's root.
+- Keep each semantic variable consistent across the site. For a dark sidebar, recheck navigation text, active state, separators and focus visibility; do not replace global roles with local brand colors.
+- Keep color mode, brand accent and page density independent. Switching themes must not change the number of metric cards, navigation depth or table field order.
+- For a dark workspace, define the base surface, content surface, secondary surface, borders, body text and secondary text separately. Do not merely turn a white background dark.
 
-## 自检
+## Checklist
 
-- 当前页面位置、主操作和全局导航是否一眼可辨？
-- KPI 与图表是否给出时间范围、单位和趋势含义？
-- 表格是否在真实数据量下保持可读、可滚动、可键盘操作？
-- 局部强调是否限定作用域，状态色是否有文本或图标辅助？
-- 窄屏是否按任务优先级重排，而不是让多个面板挤成微缩版？
+- Are the current location, primary action and global navigation immediately recognizable?
+- Do metrics and charts identify their time range, units and trend meaning?
+- Does the table remain readable, scrollable and keyboard-operable with realistic data volume?
+- Is local emphasis scoped? Are status colors paired with text or an icon?
+- Does the narrow layout prioritize tasks instead of squeezing panels into a miniature desktop?
 
 [1]: https://github.com/tabler/tabler
 [2]: https://github.com/adminkit/adminkit

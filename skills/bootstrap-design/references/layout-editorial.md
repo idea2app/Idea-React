@@ -1,41 +1,41 @@
-# 博客、长文与阅读型文档骨架
+# Blog, Long-Form and Reading Documentation Blueprint
 
-本规范提炼自 [Clean Blog][1] 的文章列表与长文容器、以及 [Bootswatch Journal][2] 的高对比标题与编辑式字阶。版面使用语义描述，不含旧版模板类名；具体标签与响应式前缀交由 Bootstrap 6 官方 Skill 实现。
+This blueprint distills the article list and long-form reading container of [Clean Blog][1], along with the high-contrast headings and editorial type scale of [Bootswatch Journal][2]. It uses semantic layout descriptions, not legacy template classes; defer elements and responsive prefixes to Bootstrap 6's official Skill.
 
-## 阅读容器与字体
+## Reading container and typography
 
-- 长文正文建议控制在约 42–48rem 的最大行宽，或约 60–75 个拉丁字符/行；窄屏使用自然边距，不保留宽屏空白列。
-- 标题、正文和元信息建立清楚的字号与字重对比。文章列表标题可用较粗的无衬线体；正文适合 Lora 一类衬线字体，导航、标签和元信息使用干净的无衬线字体。
-- Journal 式编辑标题可采用窄体或高辨识度标题字，但正文仍以长时间阅读舒适为先。最多确定一组正文与标题字体搭配，提供系统回退。
-- 正文行高保持宽松，段落间距大于单行内部间距；辅助文字可降低视觉权重，不得把字号和对比度同时压低。
+- Keep long-form copy to a maximum line width of about 42–48rem, or around 60–75 Latin characters per line. On narrow screens, use natural margins rather than preserving empty desktop columns.
+- Establish clear size and weight contrast between headings, body copy and metadata. Article-list titles can use a stronger sans serif; long-form text can use a serif such as Lora, while navigation, labels and metadata use a clean sans serif.
+- Journal-inspired editorial headings may use a condensed or distinctive display face, but optimize body copy for extended reading. Choose at most one heading/body pairing and provide system fallbacks.
+- Keep body line height generous and paragraph spacing larger than within-line spacing. Secondary text may be quieter, but do not reduce both its size and contrast.
 
-## 文章列表
+## Article list
 
-1. **站点导航：** 品牌、少量主分类和搜索入口组成轻量顶栏；导航不应比文章标题更醒目。
-2. **主题首屏：** 可用宽幅主题图加标题、副标题和可选作者信息。背景影像上要确保标题对比度，不以遮罩叠层替代清晰选图。
-3. **文章流：** 以标题、可选摘要、作者/日期等元信息构成纵向序列。文章之间使用留白或细分隔线，不为每个条目增加独立厚重容器。
-4. **翻页与页尾：** 列表末尾放置清楚的前后页操作；页尾容纳版权、订阅和社交入口等次级内容。
+1. **Site navigation:** Build a light top bar from the brand, a few primary sections and search. Navigation should not outshine article titles.
+2. **Issue hero:** Use a wide thematic image with a title, subtitle and optional author details. Maintain title contrast over photography; do not rely on an overlay to rescue an unsuitable image.
+3. **Article stream:** Arrange titles, optional summaries and metadata such as author and date in a vertical sequence. Separate stories with whitespace or fine rules instead of giving each a heavy container.
+4. **Pagination and footer:** Put clear previous/next controls at the end of the list. Use the footer for secondary details such as credits, subscriptions and social links.
 
-## 文章详情
+## Article detail
 
-- 文章头部依次呈现分类或栏目、唯一主标题、可选副标题、作者和发布日期；阅读时间只在确有估算依据时显示。
-- 正文开篇可用导语建立上下文，之后按有意义的章节推进。段落、列表、引用、代码和图片之间留出可辨节奏。
-- 图片按阅读容器宽度或明确的全宽章节图展示；配图说明紧邻图片，文字内容不嵌入图片。
-- 长篇目录可在宽屏作为辅助导航，移动端收纳在正文前或提供可展开入口；目录不得挤压正文行宽。
-- 结束位置可提供相关文章或下一篇入口；不要在结尾堆叠多个互相竞争的订阅和转化面板。
+- Order the article header as category or section, one primary title, optional subtitle, author and publication date. Show reading time only when it is based on a real estimate.
+- Open with a dek that establishes context, then progress through meaningful sections. Give paragraphs, lists, quotations, code and images a deliberate rhythm.
+- Keep images within the reading column or make them intentional full-width chapter art. Place captions beside their images and never embed essential text in an image.
+- A long article may use a desktop table of contents as secondary navigation. On mobile, place it before the body or provide an expandable entry point; do not squeeze the reading column.
+- End with related stories or a next-article link. Do not stack several competing subscription and conversion panels at the bottom.
 
-## 文档型内容
+## Documentation content
 
-- 帮助中心和指南保留文章阅读列；只有层级清晰且具有定位价值时才添加侧边目录。
-- 代码或表格可按内容需要局部扩展宽度，正文主体仍维持稳定行长。
-- 标题层级、链接、引用和提示块要可快速扫描；长页面可提供目录与当前章节定位，但不能重复正文标题。
-- 阅读模式适合低饱和纸白/墨色主题；品牌强调色主要用于链接、选中位置和少量重点，不侵入长段正文。
+- Keep the article reading column for help centers and guides; add a side table of contents only when the hierarchy is clear and useful for navigation.
+- Code and tables may expand locally when needed, while the main text keeps a stable line length.
+- Make heading levels, links, quotations and callouts easy to scan. A long page may provide a table of contents and current-section marker, but should not duplicate body headings.
+- Reading mode suits a low-saturation paper-and-ink theme. Reserve brand accents mainly for links, selected locations and a few highlights; keep them out of long paragraphs.
 
-## 反同质化约束
+## Anti-generic constraints
 
-**必须保留：** 稳定的单栏阅读宽度、衬线正文与无衬线辅助信息之间的角色分工、段落节奏、可辨元信息和清晰的标题层级。
+**Preserve:** A stable single-column reading width, distinct roles for serif body copy and sans-serif secondary information, paragraph rhythm, legible metadata and a clear heading hierarchy.
 
-**禁止出现：** 把每段正文装进独立卡片、全篇居中、过宽行长、毛玻璃阅读面板、紫蓝渐变背景、用装饰插画替代内容层级，以及所有标题都使用同一超大字号。
+**Avoid:** Putting every paragraph in its own card, centering the whole article, excessively long lines, frosted-glass reading panels, purple-blue gradients, decorative illustrations in place of content hierarchy, and setting every heading at the same oversized scale.
 
 [1]: https://github.com/StartBootstrap/startbootstrap-clean-blog
 [2]: https://github.com/thomaspark/bootswatch

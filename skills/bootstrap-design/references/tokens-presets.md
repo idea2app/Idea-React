@@ -1,18 +1,18 @@
-# Bootstrap 6 色彩与形态预设
+# Bootstrap 6 Color and Shape Presets
 
-以下六套预设把 [Bootswatch][1] 的 Lux、Journal、Brite、Zephyr、Flatly 变量，以及 [Tabler][2]、[Volt][3] 和 [AdminKit][4] 的后台色彩、字体、圆角和阴影特征转译为 OKLCH 种子。数值是对上游色值的近似感知转换与场景化整理，不是逐像素复刻。
+These six presets translate the Lux, Journal, Brite, Zephyr and Flatly variables from [Bootswatch][1], plus the dashboard color, typography, radius and shadow traits of [Tabler][2], [Volt][3] and [AdminKit][4], into OKLCH seeds. Values are approximate perceptual conversions organized for these scenarios, not pixel-perfect reproductions.
 
-变量名对应 Bootstrap 6 的原生色彩角色：主题色使用 `*-base`、`*-fg`、`*-bg`、`*-border` 与 `*-contrast`；页面层级使用 `--bs-bg-*` 和 `--bs-fg-*`。每个色彩模式都应定义完整的背景、前景和主题角色，不能只替换主色。
+Variable names follow Bootstrap 6's native color roles: theme colors use `*-base`, `*-fg`, `*-bg`, `*-border` and `*-contrast`; page hierarchy uses `--bs-bg-*` and `--bs-fg-*`. Define complete background, foreground and theme roles for each color mode instead of replacing only the primary color.
 
-每次只选一套作为基线。将选中的 `:root` 变量块放在 Bootstrap 样式之后；不要把多个完整预设依次叠加。配色与形态可独立替换，但保留语义角色。所有文本、交互状态和色面组合仍须做对比度检查。
+Choose one preset as the baseline. Place its `:root` variables after Bootstrap styles; do not stack multiple complete presets. Color and form may be adjusted independently while preserving semantic roles. Check contrast for all text, interactive states and surface combinations.
 
-## 奢华杂志风
+## Luxury Editorial
 
-**Style DNA：** 黑墨、骨白与克制的黄铜色；标题用高对比衬线体，正文留出呼吸感。灵感来自 Lux 的近黑中性色、编辑式标题层次，以及 Volt 暖金色点缀。
+**Style DNA:** Ink black, bone white and a restrained brass accent. Use high-contrast serif headlines and give body copy room to breathe. The direction draws on Lux's near-black neutrals, editorial heading hierarchy and Volt's warm-gold accents.
 
-**必须保留：** 细边线、接近直角的微小圆角、标题与正文显著的字号差、少量金色作为引导而非大面积底色。
+**Preserve:** Fine borders, tiny near-square radii, strong headline-to-body size contrast and a small amount of gold for guidance rather than large background areas.
 
-**禁止出现：** 大面积金属渐变、玻璃质感、发光描边、紫蓝渐变，以及把每张内容卡片都做成浮起的厚重面板。
+**Avoid:** Large metallic gradients, glass surfaces, glowing outlines, purple-blue gradients and turning every content card into a heavy floating panel.
 
 ```css
 :root {
@@ -54,13 +54,13 @@
 }
 ```
 
-## 新粗野主义
+## Neo-Brutalism
 
-**Style DNA：** 来自 Brite 的酸橙主色与黑白硬对比；构图直接、轮廓可见、强调块像印刷色块。字体用厚重无衬线，短标题比说明文案更抢眼。
+**Style DNA:** A Brite-inspired acid-lime accent with stark black-and-white contrast. Keep composition direct, outlines visible and emphasis blocks poster-like. Use a heavy sans serif; short headlines should stand out more than explanatory copy.
 
-**必须保留：** 方正或近方正的边角、至少 2px 的深色边线、明确的实色投影、酸橙只用于少数焦点，以及黑字覆盖亮色块的可读性。
+**Preserve:** Square or nearly square corners, dark borders of at least 2px, crisp solid shadows, lime reserved for a few focal points and readable black text on bright blocks.
 
-**禁止出现：** 柔和毛玻璃、低对比灰线、渐变、紫蓝科技光、过度圆润的药丸形表面和没有信息职责的装饰卡片。
+**Avoid:** Soft frosted glass, low-contrast gray rules, gradients, purple-blue tech glow, overly rounded pill surfaces and decorative cards with no information purpose.
 
 ```css
 :root {
@@ -102,13 +102,13 @@
 }
 ```
 
-## 极简现代风
+## Minimal Modern
 
-**Style DNA：** 取 Zephyr 的鲜明蓝色、Inter 字体和克制的浅灰表面；依靠网格、留白、字号和细微层级区分信息，而不是堆叠装饰。
+**Style DNA:** Use Zephyr's vivid blue, Inter typography and restrained pale-gray surfaces. Distinguish information through grid, whitespace, type scale and subtle hierarchy rather than layered decoration.
 
-**必须保留：** 小到中等圆角、极细冷灰边界、低强度阴影、足够的留白，以及清晰的标题/正文/辅助信息字号阶梯。
+**Preserve:** Small-to-medium radii, fine cool-gray boundaries, low-intensity shadows, generous whitespace and a clear scale for headings, body copy and supporting information.
 
-**禁止出现：** 大面积玻璃效果、紫蓝渐变、霓虹发光、粗重描边、无功能的装饰图表和每个区块都使用不同强调色。
+**Avoid:** Large glass surfaces, purple-blue gradients, neon glow, heavy outlines, decorative charts with no function and a different accent color in every section.
 
 ```css
 :root {
@@ -150,13 +150,13 @@
 }
 ```
 
-## 温暖纸张风
+## Warm Paper
 
-**Style DNA：** 从 Journal 的珊瑚红主色、紧凑标题和 Clean Blog 的长文衬线正文延伸；背景像未漂白纸张，色彩柔暖但文本保持深色。
+**Style DNA:** Extend Journal's coral accent and compact headlines with Clean Blog's serif long-form body copy. Use an unbleached-paper background and warm colors while keeping text dark.
 
-**必须保留：** 纸白与深墨的阅读对比、温和而非发灰的分隔线、衬线正文、明确的段落节奏，以及少量珊瑚色作为链接或重点。
+**Preserve:** Readable paper-and-ink contrast, warm rather than ashen separators, serif body copy, deliberate paragraph rhythm and a small amount of coral for links or emphasis.
 
-**禁止出现：** 纯白冷光界面、荧光色、厚重阴影、毛玻璃、紫蓝渐变和为了复古感而降低正文对比度。
+**Avoid:** A cold pure-white interface, fluorescent colors, heavy shadows, frosted glass, purple-blue gradients and reducing body-text contrast for a vintage effect.
 
 ```css
 :root {
@@ -198,13 +198,13 @@
 }
 ```
 
-## 深邃暗黑风
+## Deep Dark
 
-**Style DNA：** 取 Lux 的近黑中性色与后台产品的精确分隔；深色层次以明度差建立，低饱和蓝灰只负责定位和交互。
+**Style DNA:** Combine Lux's near-black neutrals with the precise separators of a dashboard product. Build dark-surface hierarchy through lightness differences; use muted blue-gray only for orientation and interaction.
 
-**必须保留：** 深色模式、深色底上的浅色正文、比背景稍亮的分层表面、清楚可见的边界，以及至少一个足够显眼的焦点色。
+**Preserve:** Dark mode, light body text on dark surfaces, layered surfaces slightly brighter than the background, visible boundaries and at least one prominent focal color.
 
-**禁止出现：** 纯黑覆盖所有层级、低对比灰字、全屏渐变、荧光描边、玻璃叠层和用阴影替代结构分隔。
+**Avoid:** Using pure black for every layer, low-contrast gray text, full-screen gradients, fluorescent outlines, glass overlays and using shadows instead of structural separators.
 
 ```css
 :root {
@@ -246,13 +246,13 @@
 }
 ```
 
-## 清爽商务风
+## Clean Business
 
-**Style DNA：** 结合 Flatly 的深蓝灰与青绿强调色、Tabler 的高密度中性层级，以及 AdminKit 的清晰数据表面。整体优先传达稳定、清楚和可扫描。
+**Style DNA:** Combine Flatly's deep blue-gray and teal accent with Tabler's dense neutral hierarchy and AdminKit's clear data surfaces. Prioritize a stable, legible and scannable interface.
 
-**必须保留：** 中等圆角、轻而明确的边界、浅色工作区与白色内容面的区分、克制的阴影，以及在数据密集处保持紧凑但可读的字号。
+**Preserve:** Medium radii, light but distinct boundaries, separation between the pale workspace and white content surfaces, restrained shadows and compact but readable type in dense data regions.
 
-**禁止出现：** 大面积高饱和底色、渐变 KPI 卡、悬浮玻璃面板、过度装饰图表和把每个状态都染成不同鲜艳颜色。
+**Avoid:** Large saturated backgrounds, gradient KPI cards, floating glass panels, overdecorated charts and giving every state a different vivid color.
 
 ```css
 :root {
@@ -294,12 +294,12 @@
 }
 ```
 
-## 主题组合与校验
+## Theme composition and validation
 
-- 先选明暗模式，再选主色；暗色模式要分别定义正文、次级表面、边界、链接和焦点色，不能将浅色主题的浅背景直接覆盖成深色。
-- 形态变量可与配色独立调整；替换主色后仍需重新核验它与文字、链接、状态表达及图表颜色的关系。
-- 页面局部换肤只在对应区域根节点覆写所需的 `--bs-*` 变量，不污染全站语义色，也不通过新建一套组件颜色规则来绕过 Bootstrap 色彩系统。
-- 字体名仅作为候选；若项目没有加载相应字体，必须保留系统字体回退，不得让页面依赖未声明的远程字体。
+- Choose a light or dark mode first, then choose the primary color. In dark mode, define body text, secondary surfaces, borders, links and focus colors separately; do not merely replace a light theme's pale background with a dark one.
+- Adjust form variables independently from color. After changing the primary color, recheck its relationship to text, links, status messaging and chart colors.
+- For page-local theming, override only the needed `--bs-*` variables on the relevant region root. Do not contaminate global semantic colors or bypass Bootstrap's color system with a second component-color scheme.
+- Treat font names as candidates. If a font is not loaded by the project, keep system fallbacks and do not make the page depend on an undeclared remote font.
 
 [1]: https://github.com/thomaspark/bootswatch
 [2]: https://github.com/tabler/tabler

@@ -1,65 +1,65 @@
 ---
 name: bootstrap-design
-description: 为 Bootstrap 6 项目规划场景化网页视觉风格与版面骨架时使用，包括营销官网、SaaS 落地页、后台看板、博客、长文档和高个性品牌站；最终代码必须配合官方 bootstrap-component 与 bootstrap-color-system Skills。
+description: Use when planning a scenario-specific visual direction or page blueprint for a Bootstrap 6 marketing site, SaaS landing page, dashboard, blog, documentation site, or distinctive brand experience. Pair with the official bootstrap-component and bootstrap-color-system Skills before implementing final code.
 ---
 
-# Bootstrap 6 场景化设计
+# Bootstrap 6 Scenario Design
 
-本 Skill 负责把产品需求转化为可执行的 Style DNA 与 Layout Blueprint，不负责复制模板源码，也不负责发明 Bootstrap API。先判定页面职责，再读取相应参考规范。
+Turn a product brief into a practical Style DNA and Layout Blueprint. Do not copy template source or invent Bootstrap APIs. Identify the page's primary job first, then load the matching reference.
 
-## 路由
+## Route by page goal
 
-| 用户目标                                     | 必须读取                                                   |
-| -------------------------------------------- | ---------------------------------------------------------- |
-| 公司官网、营销页、产品介绍、获客或注册落地页 | [layout-landing.md][1] 与 [tokens-presets.md][2]           |
-| SaaS、管理系统、运营后台、数据看板           | [layout-dashboard.md][3] 与 [tokens-presets.md][2]         |
-| 博客、新闻、长文、帮助中心或阅读型文档       | [layout-editorial.md][4] 与 [tokens-presets.md][2]         |
-| 强品牌表达、编辑风、粗野主义或用户指定主题   | [tokens-presets.md][2]，并按页面主要任务再读取对应布局规范 |
+| Page goal                                                                         | Required references                                                       |
+| --------------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
+| Company site, marketing page, product overview, lead-generation or sign-up page   | [Landing layouts][1] and [token presets][2]                               |
+| SaaS, admin system, operations console or analytics dashboard                     | [Dashboard layouts][3] and [token presets][2]                             |
+| Blog, news, long-form article, help center or reading-focused documentation       | [Editorial layouts][4] and [token presets][2]                             |
+| Strong brand expression, editorial style, neo-brutalism or a user-specified theme | [Token presets][2], plus the layout reference for the page's primary task |
 
-目标横跨多类页面时，以主要任务确定骨架，其余页面作为次级分支；不要把营销页、后台和文章页拼成同一张通用模板。高个性只改变选定的色彩、字体、材质和节奏，不替代信息架构。
+When a request spans several page types, choose the main layout by its primary task and treat other needs as secondary sections. Do not combine a marketing page, dashboard and article into one generic template. A distinctive style changes color, type, material and rhythm; it does not replace information architecture.
 
-## 工作流程
+## Workflow
 
-1. 从需求中确定业务场景、主要受众、页面首要动作、内容密度、品牌性格及明暗模式要求。
-2. 按路由读取整份布局规范与配色预设，选定一个主风格。只有明确需要时才增加次级强调色；不要混搭互相冲突的表面材质。
-3. 先输出 Style DNA：情绪与品牌关键词、色彩角色、字体对比、圆角/边线/阴影、图像处理方式，以及明确的反同质化约束。
-4. 再输出 Layout Blueprint：从页面顶部到页尾逐段说明内容职责、主次层级、对齐关系、信息密度和窄屏时的重排意图。版面描述使用自然语言，不写 Bootstrap 类名。
-5. 标明待实现的组件语义和颜色角色，不在此阶段猜测标签、断点或 Bootstrap 类名。具体标签与响应式前缀交由 Bootstrap 6 官方 Skill 实现。
+1. Identify the scenario, audience, primary action, content density, brand character and light/dark mode requirements.
+2. Read the routed layout and token references. Select one main style; add a secondary accent only when the brief requires it. Do not combine conflicting surface treatments.
+3. Define the **Style DNA**: mood and brand keywords, color roles, typography contrast, radii, borders, shadows, image treatment and anti-generic constraints.
+4. Define the **Layout Blueprint** from top to bottom: each region's purpose, hierarchy, alignment, density and intended narrow-screen reflow. Describe layout in plain language, not Bootstrap class names.
+5. Identify semantic components and color roles without guessing markup, breakpoints or class names. Defer those implementation choices to Bootstrap 6's official Skills.
 
-## 实现约束
+## Implementation constraints
 
-- 最终代码阶段必须配合官方 `bootstrap-component` 与 `bootstrap-color-system` Skills：前者负责组件、标签与响应式实现，后者负责语义色、状态色和对比度核验。
-- 先读取并遵循这两个 Skill 的实际 API；若其中任一 Skill 不可用，只交付设计规范，不猜写最终 Bootstrap 代码。
-- 颜色只用 Bootstrap 6 的 `--bs-*` CSS 自定义属性表达；主题种子使用 `oklch()`。按需覆写 `:root`，组件局部换肤则将相同语义变量限制在对应区域。
-- 把页面结构、组件职责、色彩主题和明暗模式视为可组合的独立决策；不要因选择一种颜色而改变布局，不要用渐变、透明叠层或阴影代替主题模式。
-- 不复制来源模板的类名、脚本属性或源码；不输出任何旧版 Bootstrap 语法。布局一律用自然语言说明，具体标签与响应式前缀交由 Bootstrap 6 官方 Skill 实现。
-- 选择预设后仍需通过色彩 Skill 检查文字、控件、边线和状态提示的对比度；预设中的数值是设计种子，不是免检的无障碍结论。
+- For final code, pair with the official `bootstrap-component` and `bootstrap-color-system` Skills. The component Skill owns component markup and responsive implementation; the color-system Skill owns semantic colors, state colors and contrast review.
+- Read and follow those Skills' current APIs. If either is unavailable, deliver the design specification only; do not guess Bootstrap implementation details.
+- Express theme colors with Bootstrap 6 `--bs-*` custom properties and use `oklch()` seed colors. Put a page-wide preset at `:root`; scope component-level restyling to the relevant region.
+- Treat layout, component purpose, color theme and color mode as independent decisions. Do not use gradients, translucent overlays or shadows as substitutes for a coherent theme.
+- Never copy source-template class names, JavaScript attributes or source code. Do not emit legacy Bootstrap syntax. Describe layouts in plain language and leave tags and responsive prefixes to the official Bootstrap Skill.
+- Treat preset values as starting points, not accessibility guarantees. Verify text, controls, borders and status combinations with the official color-system Skill.
 
-## 推荐输出
+## Recommended output
 
 ```text
 Style DNA
-- 风格与情绪：
-- 色彩角色与预设：
-- 字体与字号对比：
-- 表面质感、圆角、边线与阴影：
-- 必须保留：
-- 禁止出现：
+- Style and mood:
+- Color roles and selected preset:
+- Typography and size contrast:
+- Surface, radius, border and shadow:
+- Details that must remain:
+- Patterns to avoid:
 
 Layout Blueprint
-1. 页面区域与职责
-2. 桌面端的主次关系
-3. 窄屏重排与内容优先级
-4. 交互组件清单（交由官方组件 Skill 实现）
-5. 色彩与对比度核验点（交由官方色彩 Skill 实现）
+1. Page regions and responsibilities
+2. Desktop hierarchy and alignment
+3. Narrow-screen reflow and content priority
+4. Semantic component inventory (implement with the official component Skill)
+5. Color and contrast checks (verify with the official color-system Skill)
 ```
 
-## 样板校准
+## Template calibration
 
-- 当前仓库提供 [场景模板集][5]，用于验证风格预设能否落实到真实页面；按目标预设选择对应模板，不把模板当成可直接复制的源码。
-- 在宽屏和窄屏浏览器预览中分别检查色彩角色、字体对比、圆角与边线重量、阴影、内容宽度和信息密度，并与对应来源的整体视觉特征逐项比较。
-- 若模板无法呈现预设声称的物理质感或版面节奏，先修正对应参考规范和模板，再把该风格视为已验证；修改后复查其它预设与 Bootstrap 6 语法边界。
-- 页面仅用于设计验证；不复制源模板源码、类名或 JavaScript 属性，不因追求像素复刻而改写 Bootstrap 6 的组件 API。
+- Use the repository's [scenario template gallery][5] to check whether a preset survives in a real page. Choose the closest matching template; do not treat it as source code to copy.
+- Preview at wide and narrow viewport sizes. Compare color roles, typography contrast, radius and border weight, shadows, content width and information density with the source-inspired design traits.
+- If a template fails to express its promised material or rhythm, update the matching reference and template together. Recheck other presets and Bootstrap 6 syntax after changes.
+- Templates exist to validate design choices. Do not copy source-template code, class names or JavaScript attributes, or distort Bootstrap 6 component APIs for pixel matching.
 
 [1]: ./references/layout-landing.md
 [2]: ./references/tokens-presets.md

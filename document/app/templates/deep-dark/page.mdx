@@ -53,7 +53,7 @@ export const transactions = [
         <aside className={styles.sidebar}>
             <a className={styles.brand} href="../"><span><Icon name="asterisk" /></span> OBSIDIAN</a>
             <p className={styles.navLabel}>WORKSPACE</p>
-            <nav className={styles.nav} aria-label="工作区导航">
+            <nav className={styles.nav} aria-label="Workspace navigation">
                 {[
                     { label: 'Overview', icon: 'grid-1x2-fill', active: true },
                     { label: 'Analytics', icon: 'graph-up' },
@@ -77,8 +77,8 @@ export const transactions = [
             <header className={styles.topbar}>
                 <div><span className={styles.breadcrumb}>WORKSPACE</span><span className={styles.slash}> / </span><strong>Overview</strong></div>
                 <div className={styles.topActions}>
-                    <Button variant="text" theme="secondary" icon aria-label="搜索"><Icon name="search" /></Button>
-                    <Button variant="text" theme="secondary" icon aria-label="通知"><Icon name="bell" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="Search"><Icon name="search" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="Notifications"><Icon name="bell" /></Button>
                     <span className={styles.avatar}>AM</span>
                 </div>
             </header>
@@ -130,7 +130,7 @@ export const transactions = [
                         <Card className={`${styles.panel} h-100`}>
                             <CardHeader className={styles.panelHeader}>
                                 <div><p className={styles.kicker}>ACQUISITION</p><h2 className="h5 mb-0">Traffic sources</h2></div>
-                                <Button variant="text" theme="secondary" icon aria-label="更多来源选项"><Icon name="three-dots" /></Button>
+                                <Button variant="text" theme="secondary" icon aria-label="More source options"><Icon name="three-dots" /></Button>
                             </CardHeader>
                             <CardBody className={styles.sources}>
                                 {[

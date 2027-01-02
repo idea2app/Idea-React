@@ -31,7 +31,7 @@ export const articles = [
     <Container>
         <header className={`${styles.header} py-4 border-bottom`}>
             <a className={styles.wordmark} href="../">THE SUNDAY<br />PAPER<span> · EST. 1998</span></a>
-            <nav className={styles.nav} aria-label="主导航">
+            <nav className={styles.nav} aria-label="Main navigation">
                 <a href="#stories">STORIES</a>
                 <a href="#dispatches">DISPATCHES</a>
                 <a href="#about">ABOUT</a>
@@ -50,7 +50,7 @@ export const articles = [
                         <p className="small fg-2 mb-0">WORDS BY ELEANOR REED <span>·</span> PHOTOGRAPHS BY TOM ASH</p>
                     </Col>
                     <Col lg={5}>
-                        <div className={styles.coverArt} role="img" aria-label="纸张风格插画：日落、窗户和夏日植物">
+                        <div className={styles.coverArt} role="img" aria-label="Paper-inspired illustration of a sunset, window and summer plants">
                             <span className={styles.window} />
                             <span className={styles.sun} />
                             <span className={styles.vase} />
@@ -72,7 +72,7 @@ export const articles = [
                                 <p className={styles.category}>{category} <span> / </span> {read}</p>
                                 <h3 className="h2 fw-normal">{title}</h3>
                                 <p className={`${styles.articleDate} small`}>{date}</p>
-                                <a href="#dispatches" aria-label={`阅读：${title}`}><Icon name="arrow-up-right" /></a>
+                                <a href="#dispatches" aria-label={`Read: ${title}`}><Icon name="arrow-up-right" /></a>
                             </article>
                         </Col>
                     ))}

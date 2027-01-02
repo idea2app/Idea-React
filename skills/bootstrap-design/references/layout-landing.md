@@ -1,40 +1,40 @@
-# 营销官网与落地页骨架
+# Marketing Site and Landing Page Blueprint
 
-本规范提炼自 [Start Bootstrap Agency][1] 的机构叙事顺序与 [Landing Page][2] 的线索转化结构。布局描述只表达内容区域和响应意图；具体标签与响应式前缀交由 Bootstrap 6 官方 Skill 实现。
+This blueprint distills the agency narrative of [Start Bootstrap Agency][1] and the lead-conversion structure of [Landing Page][2]. It describes page regions and responsive intent only; defer element choices and responsive prefixes to Bootstrap 6's official Skill.
 
-## 页面骨架
+## Page structure
 
-1. **导航带：** 品牌标识与少量锚点链接同处一条清晰的顶部区域。核心转化动作只出现一次且易于识别；长页面可在滚动时保持导航可达，但不得遮挡标题或内容。
-2. **首屏承诺：** 用一句明确的结果型主标题、简短解释和单一主行动作构成视觉焦点。营销页可使用宽幅品牌影像；产品落地页可采用桌面端文字与产品界面并列的非对称双栏。若目标是获客，将短表单放在标题附近并明确字段用途。
-3. **价值特性：** 以三项左右的核心能力形成同等权重的横向组列，每项包含一个辨识标记、短标题和一段说明。数量多时按任务分组，不把长功能清单挤进首屏。
-4. **产品证据：** 以图文交错的成组区块解释主要能力。桌面端可交替安排视觉和说明的先后位置；移动端先展示说明，再展示对应素材，保持每段完整且顺序可理解。
-5. **社会认同：** 在主张之后放客户标识、简短量化结果、案例摘要或可核实的引言。证据必须可追溯且与当前产品相关，不用装饰性头像墙替代真实证明。
-6. **详细方案或流程：** 对 Agency 式服务站点，介绍工作阶段、团队和项目样例；对 SaaS 页面，说明关键工作流、方案差异或集成方式。每个区块只回答一个决策问题。
-7. **最终转化：** 用与首屏相同的行动文案和清楚的利益说明收束页面。避免在页尾增加新的无关主张或第二套竞争色彩。
-8. **页尾：** 集中放次级导航、联系渠道、法律与版权信息。视觉权重低于主要内容，但文字可读、链接分组清晰。
+1. **Navigation:** Keep the brand and a small set of anchor links in a clear top region. Show the primary conversion action once and make it easy to recognize. On long pages, keep navigation reachable without obscuring headings or content.
+2. **Hero promise:** Make one outcome-focused headline, a short explanation and one primary action the visual focus. A marketing site may use a wide brand image; a product landing page may pair copy with a product interface in an asymmetric desktop split. For lead generation, place a short form near the headline and explain each field.
+3. **Value propositions:** Present about three equally weighted core capabilities in a horizontal group. Each gets a recognizable marker, a short title and a concise explanation. Group larger sets by task instead of crowding the hero with a feature list.
+4. **Product evidence:** Explain capabilities in grouped image-and-copy sections. On desktop, alternate the order of visuals and copy where useful. On narrow screens, put the explanation before its supporting media and preserve a logical reading order.
+5. **Social proof:** Follow the main claim with customer marks, concise measurable results, case summaries or verifiable quotations. Evidence must be attributable and relevant; decorative avatar walls are not proof.
+6. **Plans or process:** A service site can describe its phases, team and work samples. A SaaS page can explain key workflows, plan differences or integrations. Each region should answer one decision question.
+7. **Final conversion:** Close with the same action wording as the hero and a clear statement of value. Do not introduce an unrelated claim or competing visual theme at the bottom.
+8. **Footer:** Group secondary navigation, contact options, legal notices and credits. Keep the footer visually quieter than the main content while preserving readable text and clear link groups.
 
-## 版面节奏
+## Layout rhythm
 
-- 首屏只保留一个主标题层级、一个主行动和最多一个替代路径；标题行宽应控制在易扫读范围内。
-- 桌面端营销内容采用居中阅读容器；视觉作品、产品截图或对比展示可扩展到更宽的内容区域。长段说明不要随整屏宽度拉长。
-- 特性区适合三列等权起步；如果一项明显更重要，改用一宽一窄或主内容加侧边证据，不要强行平均。
-- 连续图文区块交替方向，但不机械交替每一种颜色或卡片形状；用留白和节奏建立分组。
-- 窄屏优先保持标题、解释、行动、素材的语义顺序；非核心导航收拢，横向组列自然堆叠，表单控件保持足够的触控面积。
-- 图像需在首屏前压缩并提供合适替代文本；装饰性图像不与主标题争夺对比度。
+- Keep the hero to one headline hierarchy, one primary action and at most one alternative path. Keep headline line length easy to scan.
+- Center marketing copy in a readable desktop container. Visual work, product screenshots or comparisons may use a wider region; long explanatory copy should not stretch across the viewport.
+- Start feature groups with three equal columns. If one item matters more, use an asymmetric split or a primary region with supporting evidence rather than forcing equal weight.
+- Alternate the direction of successive image-and-copy sections when useful, but do not mechanically alternate every color or card shape. Use whitespace and rhythm to group content.
+- On narrow screens, preserve the semantic order of headline, explanation, action and media. Collapse secondary navigation, stack horizontal groups naturally and keep form controls large enough to touch.
+- Compress images before the hero and give meaningful images appropriate alternative text. Decorative images must not compete with the headline's contrast.
 
-## 风格选择
+## Style direction
 
-- **创意机构：** 用作品本身承担视觉重量，强调服务、流程、案例、团队与联系之间的叙事连续性；颜色集中在一个醒目品牌色和中性底色。
-- **产品与 SaaS：** 首屏突出产品界面或工作流，让主张能够被具体视觉证据支撑；特性、用户证明、方案和转化形成连续论证。
-- **品牌官网：** 高个性主题只用于标题、影像调性、强调色和表面细节；导航、表单、阅读顺序仍保持熟悉与直接。
+- **Creative agency:** Let the work carry the visual weight. Connect services, process, case studies, team and contact into a coherent narrative; concentrate color in one recognizable brand accent and neutral surfaces.
+- **Product and SaaS:** Feature a product interface or workflow in the hero so visual evidence supports the promise. Let features, customer proof, plans and conversion form a continuous argument.
+- **Brand site:** Apply distinctive styling to headings, image treatment, accents and surfaces; keep navigation, forms and reading order familiar and direct.
 
-## 自检
+## Checklist
 
-- 五秒内是否能说清产品服务谁、解决什么问题、下一步做什么？
-- 主行动是否显著且全页一致？输入信息是否与用户承诺匹配？
-- 社会证明是否真实、具体并紧邻相应主张？
-- 颜色、圆角、边线和阴影是否遵循一个已选定的预设？
-- 窄屏是否保留必要内容与操作，而不是缩小桌面画布？
+- Can a visitor tell within five seconds who the product serves, what it solves and what to do next?
+- Is the primary action prominent and consistent? Do requested form fields match the stated value?
+- Is social proof concrete, genuine and adjacent to the claim it supports?
+- Do colors, radii, borders and shadows follow one selected preset?
+- Does the narrow layout prioritize essential content and actions instead of shrinking the desktop canvas?
 
 [1]: https://github.com/StartBootstrap/startbootstrap-agency
 [2]: https://github.com/StartBootstrap/startbootstrap-landing-page

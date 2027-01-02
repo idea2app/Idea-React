@@ -70,7 +70,7 @@ export const weeklySales = [31, 48, 42, 65, 54, 72, 63, 82, 70, 91, 75, 100];
         <aside className={styles.sidebar}>
             <a className={styles.brand} href="../"><span><Icon name="layers" /></span> meridian</a>
             <p className={styles.groupLabel}>OVERVIEW</p>
-            <nav className={styles.nav} aria-label="管理导航">
+            <nav className={styles.nav} aria-label="Management navigation">
                 {[
                     { label: 'Dashboard', icon: 'grid-1x2-fill', active: true },
                     { label: 'Orders', icon: 'bag' },
@@ -85,7 +85,7 @@ export const weeklySales = [31, 48, 42, 65, 54, 72, 63, 82, 70, 91, 75, 100];
                 ))}
             </nav>
             <p className={`${styles.groupLabel} mt-4`}>PREFERENCES</p>
-            <nav className={styles.nav} aria-label="偏好设置">
+            <nav className={styles.nav} aria-label="Preferences">
                 <a href="#settings"><Icon name="gear" /><span>Settings</span></a>
                 <a href="#help"><Icon name="question-circle" /><span>Help center</span></a>
             </nav>
@@ -104,10 +104,10 @@ export const weeklySales = [31, 48, 42, 65, 54, 72, 63, 82, 70, 91, 75, 100];
 
         <div className={styles.workspace} id="overview">
             <header className={styles.topbar}>
-                <FormControl type="search" aria-label="搜索" placeholder="Search orders, customers..." className={styles.search} />
+                <FormControl type="search" aria-label="Search" placeholder="Search orders, customers..." className={styles.search} />
                 <div className={styles.topActions}>
-                    <Button variant="text" theme="secondary" icon aria-label="帮助"><Icon name="question-circle" /></Button>
-                    <Button variant="text" theme="secondary" icon aria-label="通知"><Icon name="bell" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="Help"><Icon name="question-circle" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="Notifications"><Icon name="bell" /></Button>
                     <span className={styles.avatar}>OR</span>
                 </div>
             </header>
