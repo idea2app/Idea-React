@@ -1,6 +1,18 @@
 # Bootstrap 6 Color and Shape Presets
 
-These six presets translate the Lux, Journal, Brite, Zephyr and Flatly variables from [Bootswatch][1], plus the dashboard color, typography, radius and shadow traits of [Tabler][2], [Volt][3] and [AdminKit][4], into OKLCH seeds. Values are approximate perceptual conversions organized for these scenarios, not pixel-perfect reproductions.
+These six presets translate current source colors and visual traits into OKLCH seeds. Values are approximate perceptual conversions organized for these scenarios, not pixel-perfect reproductions.
+
+## Visual and source references
+
+| Sample            | Live preview            | Source                  |
+| ----------------- | ----------------------- | ----------------------- |
+| Bootswatch themes | [Bootswatch gallery][1] | [v6 source][2]          |
+| Tabler            | [Tabler 2.0 preview][3] | [v2-dev source][4]      |
+| CoreUI            | [CoreUI template][5]    | [Source repository][6]  |
+| AdminKit          | [AdminKit demo][7]      | [Source repository][8]  |
+| Volt              | [Volt demo][9]          | [Source repository][10] |
+
+Bootswatch v6's theme headers identify Bootstrap 6.0.0-alpha.2, and Tabler's v2-dev core package pins that version. CoreUI, AdminKit and Volt are Bootstrap 5 visual references; use their composition and material cues only. Do not copy their markup, selectors or JavaScript contracts into Bootstrap 6 work.
 
 Variable names follow Bootstrap 6's native color roles: theme colors use `*-base`, `*-fg`, `*-bg`, `*-border` and `*-contrast`; page hierarchy uses `--bs-bg-*` and `--bs-fg-*`. Define complete background, foreground and theme roles for each color mode instead of replacing only the primary color.
 
@@ -8,49 +20,49 @@ Choose one preset as the baseline. Place its `:root` variables after Bootstrap s
 
 ## Luxury Editorial
 
-**Style DNA:** Ink black, bone white and a restrained brass accent. Use high-contrast serif headlines and give body copy room to breathe. The direction draws on Lux's near-black neutrals, editorial heading hierarchy and Volt's warm-gold accents.
+**Style DNA:** Adapt Lux's near-black primary, brass-gold accent and cool neutral scale. Use a crisp sans-serif hierarchy with tracked uppercase headings, navigation and labels; let restrained linework carry the structure.
 
-**Preserve:** Fine borders, tiny near-square radii, strong headline-to-body size contrast and a small amount of gold for guidance rather than large background areas.
+**Preserve:** Near-square corners, small amounts of brass, strong heading-to-body size contrast and fine separators instead of boxing every surface. Lux disables rounded defaults and emphasizes uppercase type with generous tracking.
 
-**Avoid:** Large metallic gradients, glass surfaces, glowing outlines, purple-blue gradients and turning every content card into a heavy floating panel.
+**Avoid:** Replacing Lux's sans-serif hierarchy with an unrelated serif treatment, large metallic gradients, glass surfaces, glowing outlines, purple-blue gradients and heavy floating panels.
 
 ```css
 :root {
     color-scheme: light;
-    --bs-primary-base: oklch(66% 0.09 77);
-    --bs-primary-fg: oklch(43% 0.055 65);
-    --bs-primary-fg-emphasis: oklch(34% 0.05 65);
-    --bs-primary-bg: oklch(66% 0.09 77);
+    --bs-primary-base: oklch(21.8% 0 90);
+    --bs-primary-fg: oklch(21.8% 0 90);
+    --bs-primary-fg-emphasis: oklch(12% 0 0);
+    --bs-primary-bg: oklch(21.8% 0 90);
     --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 10%, var(--bs-bg-body));
     --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 20%, var(--bs-bg-body));
     --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
     --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
-    --bs-primary-contrast: oklch(18% 0.01 70);
-    --bs-secondary-base: oklch(54% 0.07 78);
-    --bs-secondary-fg: oklch(42% 0.055 70);
-    --bs-secondary-fg-emphasis: oklch(32% 0.045 70);
-    --bs-secondary-bg: oklch(54% 0.07 78);
+    --bs-primary-contrast: oklch(100% 0 0);
+    --bs-secondary-base: oklch(76.5% 0.148 91);
+    --bs-secondary-fg: oklch(45% 0.11 91);
+    --bs-secondary-fg-emphasis: oklch(35% 0.09 91);
+    --bs-secondary-bg: oklch(76.5% 0.148 91);
     --bs-secondary-bg-subtle: color-mix(in oklch, var(--bs-secondary-base) 9%, var(--bs-bg-body));
     --bs-secondary-bg-muted: color-mix(in oklch, var(--bs-secondary-base) 18%, var(--bs-bg-body));
     --bs-secondary-border: color-mix(in oklch, var(--bs-secondary-base) 45%, var(--bs-bg-body));
     --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-secondary-base) 50%, var(--bs-bg-body));
     --bs-secondary-contrast: oklch(18% 0.01 70);
-    --bs-bg-body: oklch(96% 0.018 83);
-    --bs-bg-1: oklch(99% 0.008 88);
-    --bs-bg-2: oklch(92% 0.022 82);
-    --bs-bg-3: oklch(88% 0.025 78);
-    --bs-fg-body: oklch(25% 0.012 70);
-    --bs-fg-1: oklch(34% 0.012 70);
-    --bs-fg-2: oklch(42% 0.018 70);
-    --bs-fg-3: oklch(48% 0.02 70);
-    --bs-border-color: oklch(85% 0.025 78);
-    --bs-link-color: oklch(43% 0.055 65);
-    --bs-link-hover-color: oklch(34% 0.05 65);
-    --bs-body-font-family: 'DM Sans', Arial, sans-serif;
-    --bs-radius-5: 0.125rem;
-    --bs-radius-7: 0.125rem;
+    --bs-bg-body: oklch(100% 0 0);
+    --bs-bg-1: oklch(100% 0 0);
+    --bs-bg-2: oklch(97.6% 0.002 248);
+    --bs-bg-3: oklch(95.5% 0.003 248);
+    --bs-fg-body: oklch(46.1% 0.007 240);
+    --bs-fg-1: oklch(21.8% 0 90);
+    --bs-fg-2: oklch(46.1% 0.007 240);
+    --bs-fg-3: oklch(65% 0.01 245);
+    --bs-border-color: oklch(83% 0.004 245);
+    --bs-link-color: oklch(45% 0.11 91);
+    --bs-link-hover-color: oklch(35% 0.09 91);
+    --bs-body-font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
+    --bs-radius-5: 0;
+    --bs-radius-7: 0;
     --bs-border-width: 1px;
-    --bs-box-shadow: 0 1px 2px oklch(25% 0.012 70 / 0.06);
+    --bs-box-shadow: 0 1px 2px oklch(22% 0 0 / 0.06);
 }
 ```
 
@@ -58,7 +70,7 @@ Choose one preset as the baseline. Place its `:root` variables after Bootstrap s
 
 **Style DNA:** A Brite-inspired acid-lime accent with stark black-and-white contrast. Keep composition direct, outlines visible and emphasis blocks poster-like. Use a heavy sans serif; short headlines should stand out more than explanatory copy.
 
-**Preserve:** Square or nearly square corners, dark borders of at least 2px, crisp solid shadows, lime reserved for a few focal points and readable black text on bright blocks.
+**Preserve:** Brite's modest 0.375rem corners, dark 2px outlines, crisp 3px offset shadows, lime reserved for a few focal points and readable black text on bright blocks.
 
 **Avoid:** Soft frosted glass, low-contrast gray rules, gradients, purple-blue tech glow, overly rounded pill surfaces and decorative cards with no information purpose.
 
@@ -95,10 +107,10 @@ Choose one preset as the baseline. Place its `:root` variables after Bootstrap s
     --bs-link-color: oklch(17.3% 0 90);
     --bs-link-hover-color: oklch(36% 0.13 130);
     --bs-body-font-family: Arial, sans-serif;
-    --bs-radius-5: 0;
-    --bs-radius-7: 0;
+    --bs-radius-5: 0.375rem;
+    --bs-radius-7: 0.375rem;
     --bs-border-width: 2px;
-    --bs-box-shadow: 4px 4px 0 oklch(17.3% 0 90);
+    --bs-box-shadow: 3px 3px 0 oklch(17.3% 0 90);
 }
 ```
 
@@ -146,7 +158,7 @@ Choose one preset as the baseline. Place its `:root` variables after Bootstrap s
     --bs-radius-5: 0.625rem;
     --bs-radius-7: 0.625rem;
     --bs-border-width: 1px;
-    --bs-box-shadow: 0 10px 30px oklch(28% 0.04 267 / 0.08);
+    --bs-box-shadow: 0 1px 3px oklch(0% 0 0 / 0.1), 0 1px 2px oklch(0% 0 0 / 0.06);
 }
 ```
 
@@ -301,7 +313,13 @@ Choose one preset as the baseline. Place its `:root` variables after Bootstrap s
 - For page-local theming, override only the needed `--bs-*` variables on the relevant region root. Do not contaminate global semantic colors or bypass Bootstrap's color system with a second component-color scheme.
 - Treat font names as candidates. If a font is not loaded by the project, keep system fallbacks and do not make the page depend on an undeclared remote font.
 
-[1]: https://github.com/thomaspark/bootswatch
-[2]: https://github.com/tabler/tabler
-[3]: https://github.com/themesberg/volt-bootstrap-5-dashboard
-[4]: https://github.com/adminkit/adminkit
+[1]: https://bootswatch.com/
+[2]: https://github.com/thomaspark/bootswatch/tree/v6
+[3]: https://tabler.io/admin-template/preview
+[4]: https://github.com/tabler/tabler/tree/v2-dev
+[5]: https://coreui.io/product/free-bootstrap-admin-template/
+[6]: https://github.com/coreui/coreui-free-bootstrap-admin-template
+[7]: https://demo.adminkit.io/
+[8]: https://github.com/adminkit/adminkit
+[9]: https://demo.themesberg.com/volt/
+[10]: https://github.com/themesberg/volt-bootstrap-5-dashboard

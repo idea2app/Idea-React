@@ -1,6 +1,15 @@
 # Dashboard and Data Console Blueprint
 
-This blueprint distills the dense, neutral interface and OKLCH variables of [Tabler][1], the metric cards and analytical tables of [AdminKit][2], and the grouped side navigation and top toolbar of [Volt][3]. It describes page responsibilities and arrangement, not component class names; defer elements and responsive prefixes to Bootstrap 6's official Skill.
+This blueprint distills the current [Tabler][1] dashboard and [source][2], the sidebar and data surfaces in [CoreUI][3] and its [source][4], the analytical tables and metric cards in [AdminKit][5] and its [source][6], and the grouped navigation in [Volt][7] and its [source][8]. Tabler's v2-dev core package pins Bootstrap 6.0.0-alpha.2; CoreUI, AdminKit and Volt are Bootstrap 5 visual references only. Borrow their information hierarchy, density and surface treatment, then use Bootstrap 6's official Skills for final markup, utilities and color roles.
+
+## Source-specific cues
+
+- **Tabler:** Compact but readable data density, neutral layers, restrained shadows, tabular values and light/dark surfaces.
+- **CoreUI:** A feature-rich application shell with grouped navigation, a global header, chart-led summaries and a clear separation between page controls and data.
+- **AdminKit:** Scannable analytics with a small set of headline metrics, a primary chart, supporting breakdowns and a detailed activity table. Its current source uses a 14px base font and supports light/dark appearance.
+- **Volt:** A conventional enterprise console with a grouped side menu, concise toolbar actions, compact metric cards and restrained accent colors.
+
+Keep the source samples as visual evidence, not implementation recipes. Their older markup, selectors and JavaScript behavior do not define Bootstrap 6 APIs.
 
 ## Application shell
 
@@ -39,6 +48,11 @@ This blueprint distills the dense, neutral interface and OKLCH variables of [Tab
 - Is local emphasis scoped? Are status colors paired with text or an icon?
 - Does the narrow layout prioritize tasks instead of squeezing panels into a miniature desktop?
 
-[1]: https://github.com/tabler/tabler
-[2]: https://github.com/adminkit/adminkit
-[3]: https://github.com/themesberg/volt-bootstrap-5-dashboard
+[1]: https://tabler.io/admin-template/preview
+[2]: https://github.com/tabler/tabler/tree/v2-dev
+[3]: https://coreui.io/product/free-bootstrap-admin-template/
+[4]: https://github.com/coreui/coreui-free-bootstrap-admin-template
+[5]: https://demo.adminkit.io/
+[6]: https://github.com/adminkit/adminkit
+[7]: https://demo.themesberg.com/volt/
+[8]: https://github.com/themesberg/volt-bootstrap-5-dashboard

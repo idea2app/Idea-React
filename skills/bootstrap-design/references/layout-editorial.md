@@ -1,6 +1,6 @@
 # Blog, Long-Form and Reading Documentation Blueprint
 
-This blueprint distills the article list and long-form reading container of [Clean Blog][1], along with the high-contrast headings and editorial type scale of [Bootswatch Journal][2]. It uses semantic layout descriptions, not legacy template classes; defer elements and responsive prefixes to Bootstrap 6's official Skill.
+This blueprint distills the photo masthead, article stream and narrow reading column of [Clean Blog][1] and its [source][2], along with the coral accent, Newsreader headings and News Cycle navigation in [Bootswatch Journal][3] and its [v6 source][4]. Clean Blog's selected source manifest uses Bootstrap 5.2.3; use it for visual and content structure only. Defer final markup and responsive utilities to Bootstrap 6's official Skills.
 
 ## Reading container and typography
 
@@ -11,10 +11,10 @@ This blueprint distills the article list and long-form reading container of [Cle
 
 ## Article list
 
-1. **Site navigation:** Build a light top bar from the brand, a few primary sections and search. Navigation should not outshine article titles.
-2. **Issue hero:** Use a wide thematic image with a title, subtitle and optional author details. Maintain title contrast over photography; do not rely on an overlay to rescue an unsuitable image.
-3. **Article stream:** Arrange titles, optional summaries and metadata such as author and date in a vertical sequence. Separate stories with whitespace or fine rules instead of giving each a heavy container.
-4. **Pagination and footer:** Put clear previous/next controls at the end of the list. Use the footer for secondary details such as credits, subscriptions and social links.
+1. **Site navigation:** Build a light top bar from the brand and a few primary sections. Navigation should not outshine article titles.
+2. **Photo masthead:** Use a wide thematic image with a title and optional subtitle. Maintain title contrast over photography; do not rely on an overlay to rescue an unsuitable image.
+3. **Article stream:** Keep titles, optional subtitles and author/date metadata in one centered, narrow column. Separate stories with whitespace or fine rules instead of giving each a heavy container.
+4. **Pagination and footer:** Put a clear next-page action after the list. Use the footer for secondary details such as credits, subscriptions and social links.
 
 ## Article detail
 
@@ -37,5 +37,7 @@ This blueprint distills the article list and long-form reading container of [Cle
 
 **Avoid:** Putting every paragraph in its own card, centering the whole article, excessively long lines, frosted-glass reading panels, purple-blue gradients, decorative illustrations in place of content hierarchy, and setting every heading at the same oversized scale.
 
-[1]: https://github.com/StartBootstrap/startbootstrap-clean-blog
-[2]: https://github.com/thomaspark/bootswatch
+[1]: https://startbootstrap.com/theme/clean-blog
+[2]: https://github.com/StartBootstrap/startbootstrap-clean-blog/tree/master
+[3]: https://bootswatch.com/
+[4]: https://github.com/thomaspark/bootswatch/tree/v6/dist/journal

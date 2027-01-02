@@ -1,44 +1,45 @@
 .page {
     color-scheme: light;
-    --bs-primary-base: oklch(66% 0.09 77);
-    --bs-primary-fg: oklch(43% 0.055 65);
-    --bs-primary-fg-emphasis: oklch(34% 0.05 65);
-    --bs-primary-bg: oklch(66% 0.09 77);
+    --bs-primary-base: oklch(21.8% 0 90);
+    --bs-primary-fg: oklch(21.8% 0 90);
+    --bs-primary-fg-emphasis: oklch(12% 0 0);
+    --bs-primary-bg: oklch(21.8% 0 90);
     --bs-primary-bg-subtle: color-mix(in oklch, var(--bs-primary-base) 10%, var(--bs-bg-body));
     --bs-primary-bg-muted: color-mix(in oklch, var(--bs-primary-base) 20%, var(--bs-bg-body));
     --bs-primary-border: color-mix(in oklch, var(--bs-primary-base) 42%, var(--bs-bg-body));
     --bs-primary-focus-ring: color-mix(in oklch, var(--bs-primary-base) 50%, var(--bs-bg-body));
-    --bs-primary-contrast: oklch(18% 0.01 70);
-    --bs-secondary-base: oklch(54% 0.07 78);
-    --bs-secondary-fg: oklch(42% 0.055 70);
-    --bs-secondary-fg-emphasis: oklch(32% 0.045 70);
-    --bs-secondary-bg: oklch(54% 0.07 78);
+    --bs-primary-contrast: oklch(100% 0 0);
+    --bs-secondary-base: oklch(76.5% 0.148 91);
+    --bs-secondary-fg: oklch(45% 0.11 91);
+    --bs-secondary-fg-emphasis: oklch(35% 0.09 91);
+    --bs-secondary-bg: oklch(76.5% 0.148 91);
     --bs-secondary-bg-subtle: color-mix(in oklch, var(--bs-secondary-base) 9%, var(--bs-bg-body));
     --bs-secondary-bg-muted: color-mix(in oklch, var(--bs-secondary-base) 18%, var(--bs-bg-body));
     --bs-secondary-border: color-mix(in oklch, var(--bs-secondary-base) 45%, var(--bs-bg-body));
     --bs-secondary-focus-ring: color-mix(in oklch, var(--bs-secondary-base) 50%, var(--bs-bg-body));
     --bs-secondary-contrast: oklch(18% 0.01 70);
-    --bs-bg-body: oklch(96% 0.018 83);
-    --bs-bg-1: oklch(99% 0.008 88);
-    --bs-bg-2: oklch(92% 0.022 82);
-    --bs-bg-3: oklch(88% 0.025 78);
-    --bs-fg-body: oklch(25% 0.012 70);
-    --bs-fg-1: oklch(34% 0.012 70);
-    --bs-fg-2: oklch(42% 0.018 70);
-    --bs-fg-3: oklch(48% 0.02 70);
-    --bs-border-color: oklch(85% 0.025 78);
-    --bs-link-color: oklch(44% 0.055 65);
-    --bs-link-hover-color: oklch(34% 0.05 65);
-    --bs-body-font-family: 'DM Sans', Arial, sans-serif;
-    --bs-radius-5: 0.125rem;
-    --bs-radius-7: 0.125rem;
+    --bs-bg-body: oklch(100% 0 0);
+    --bs-bg-1: oklch(100% 0 0);
+    --bs-bg-2: oklch(97.6% 0.002 248);
+    --bs-bg-3: oklch(95.5% 0.003 248);
+    --bs-fg-body: oklch(46.1% 0.007 240);
+    --bs-fg-1: oklch(21.8% 0 90);
+    --bs-fg-2: oklch(46.1% 0.007 240);
+    --bs-fg-3: oklch(65% 0.01 245);
+    --bs-border-color: oklch(83% 0.004 245);
+    --bs-link-color: oklch(45% 0.11 91);
+    --bs-link-hover-color: oklch(35% 0.09 91);
+    --bs-body-font-family: 'Nunito Sans', 'Segoe UI', sans-serif;
+    --bs-radius-5: 0;
+    --bs-radius-7: 0;
     --bs-border-width: 1px;
-    --bs-box-shadow: 0 1px 2px oklch(25% 0.012 70 / 0.06);
+    --bs-box-shadow: 0 1px 2px oklch(22% 0 0 / 0.06);
     background: var(--bs-bg-body);
 
     min-height: 100vh;
     color: var(--bs-fg-body);
     font-family: var(--bs-body-font-family);
+    letter-spacing: 0.02em;
 }
 
 .masthead,
@@ -52,13 +53,13 @@
 .wordmark {
     color: inherit;
     font-weight: 700;
-    font-size: 1.2rem;
-    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-size: 0.95rem;
+    font-family: var(--bs-body-font-family);
     letter-spacing: 0.12em;
     text-decoration: none;
 
     span {
-        color: var(--bs-primary-base);
+        color: var(--bs-secondary-base);
     }
 }
 
@@ -76,6 +77,13 @@
     }
 }
 
+.page :global(.btn) {
+    font-weight: 700;
+    font-family: var(--bs-body-font-family);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
 .eyebrow,
 .storyNumber,
 .footer {
@@ -88,7 +96,7 @@
     color: var(--bs-secondary-fg);
 
     span {
-        color: var(--bs-primary-base);
+        color: var(--bs-secondary-base);
     }
 }
 
@@ -97,13 +105,18 @@
 }
 
 .heroTitle {
-    line-height: 0.88;
-    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
-    letter-spacing: -0.055em;
+    color: var(--bs-fg-1);
+    font-weight: 700;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    line-height: 1.12;
+    font-family: var(--bs-body-font-family);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
 
     em {
         color: var(--bs-secondary-fg);
-        font-weight: 400;
+        font-style: normal;
+        font-weight: 700;
     }
 }
 
@@ -123,7 +136,7 @@
     top: 13%;
     left: 18%;
     border-radius: 50%;
-    background: oklch(71% 0.09 78);
+    background: var(--bs-secondary-base);
     aspect-ratio: 1;
     width: 49%;
 }
@@ -179,6 +192,13 @@
     border-radius: 0;
     background: transparent;
     min-height: 12rem;
+
+    h3 {
+        color: var(--bs-fg-1);
+        font-family: var(--bs-body-font-family);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
 }
 
 .quote {
@@ -187,9 +207,13 @@
 
 .quoteText {
     max-width: 48rem;
-    font-size: clamp(2rem, 5vw, 4rem);
-    line-height: 1;
-    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    color: var(--bs-fg-1);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+    line-height: 1.2;
+    font-family: var(--bs-body-font-family);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 .footer {

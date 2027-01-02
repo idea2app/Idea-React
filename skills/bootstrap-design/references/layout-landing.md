@@ -1,6 +1,6 @@
 # Marketing Site and Landing Page Blueprint
 
-This blueprint distills the agency narrative of [Start Bootstrap Agency][1] and the lead-conversion structure of [Landing Page][2]. It describes page regions and responsive intent only; defer element choices and responsive prefixes to Bootstrap 6's official Skill.
+This blueprint uses the [Start Bootstrap free gallery][1] to distinguish the studio narrative in [Agency][2] and its [source][3] from the lead-capture flow in [Landing Page][4] and its [source][5]. The selected source manifests use Bootstrap 5.2.3; treat them as composition and visual references only. Defer final elements, utilities and responsive implementation to Bootstrap 6's official Skills.
 
 ## Page structure
 
@@ -28,6 +28,12 @@ This blueprint distills the agency narrative of [Start Bootstrap Agency][1] and 
 - **Product and SaaS:** Feature a product interface or workflow in the hero so visual evidence supports the promise. Let features, customer proof, plans and conversion form a continuous argument.
 - **Brand site:** Apply distinctive styling to headings, image treatment, accents and surfaces; keep navigation, forms and reading order familiar and direct.
 
+## Source-specific patterns
+
+- **Agency:** Lead with a full-width studio statement and one action, then sequence services, a portfolio grid, a chronological story, team profiles and a contact close. Keep project imagery and captions as the primary proof.
+- **Landing Page:** Place a short signup action in the navigation, pair a single-purpose headline with an email form, then move through three benefits, alternating image-and-copy evidence, testimonials and a repeated signup close.
+- **Shared lesson:** These templates use strong section transitions and a clear single-page narrative. Keep the content order meaningful on narrow screens; do not copy source markup or its Bootstrap 5 implementation.
+
 ## Checklist
 
 - Can a visitor tell within five seconds who the product serves, what it solves and what to do next?
@@ -36,5 +42,8 @@ This blueprint distills the agency narrative of [Start Bootstrap Agency][1] and 
 - Do colors, radii, borders and shadows follow one selected preset?
 - Does the narrow layout prioritize essential content and actions instead of shrinking the desktop canvas?
 
-[1]: https://github.com/StartBootstrap/startbootstrap-agency
-[2]: https://github.com/StartBootstrap/startbootstrap-landing-page
+[1]: https://startbootstrap.com/themes?showPro=false
+[2]: https://startbootstrap.com/theme/agency
+[3]: https://github.com/StartBootstrap/startbootstrap-agency/tree/master
+[4]: https://startbootstrap.com/theme/landing-page
+[5]: https://github.com/StartBootstrap/startbootstrap-landing-page/tree/master
