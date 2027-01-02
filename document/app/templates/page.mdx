@@ -1,0 +1,106 @@
+import { Badge, Card, CardBody, CardText, CardTitle } from '../../../source/Base';
+import { Container, Row, Col } from '../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../component/Document/BaseLayout';
+import { site } from '../site';
+import styles from './style.module.less';
+
+export const designTemplates = [
+    {
+        slug: 'luxury-editorial',
+        title: 'Luxury editorial',
+        description:
+            'Lux-inspired black, brass accents, tracked uppercase type and near-square surfaces test a precise editorial identity.',
+        label: 'Editorial brand',
+        number: '01',
+        tone: 'luxury'
+    },
+    {
+        slug: 'neo-brutalist',
+        title: 'Neo-brutalism',
+        description:
+            'Brite-inspired acid lime, hard black edges, thick outlines and offset solid shadows test high-contrast expression.',
+        label: 'Creative agency',
+        number: '02',
+        tone: 'brutalist'
+    },
+    {
+        slug: 'minimal-modern',
+        title: 'Minimal modern',
+        description:
+            'Zephyr-inspired blue, Inter-like typography, cool-gray surfaces and quiet shadows test a minimal SaaS page.',
+        label: 'SaaS product',
+        number: '03',
+        tone: 'minimal'
+    },
+    {
+        slug: 'warm-paper',
+        title: 'Warm paper',
+        description:
+            'Journal-inspired coral and editorial type meet the narrow Clean Blog article stream and warm paper surfaces.',
+        label: 'Long-form reading',
+        number: '04',
+        tone: 'paper'
+    },
+    {
+        slug: 'deep-dark',
+        title: 'Deep dark',
+        description:
+            'Tabler v2-dev Bootstrap 6 dashboard cues: quiet layers, compact metrics and crisp separators test a dark console.',
+        label: 'Dark dashboard',
+        number: '05',
+        tone: 'dark'
+    },
+    {
+        slug: 'business-dashboard',
+        title: 'Clean business',
+        description:
+            'Flatly blue-gray, teal status accents and readable density test dashboard cues from CoreUI, AdminKit and Volt.',
+        label: 'Business dashboard',
+        number: '06',
+        tone: 'business'
+    }
+];
+
+<BaseLayout title="Bootstrap 6 design templates" className={styles.page}>
+    <Container className="py-5">
+        <a href={site.home} className="d-inline-flex align-items-center gap-2 mb-4 fw-semibold">
+            ← Idea React home
+        </a>
+        <header className={`${styles.intro} mb-5`}>
+            <Badge variant="outline" theme="primary" className="mb-3">Visual calibration set · Bootstrap 6</Badge>
+            <h1 className="display-3 fw-bold">One system.<br />Six distinct voices.</h1>
+            <p className={`${styles.lede} fs-xl fg-2`}>
+                These six scenario templates apply the design Skill's style seeds to real page structures. Compare each page's color, typography, density and silhouette with its source-inspired traits; the Skill references link each current demo and source branch.
+            </p>
+        </header>
+
+        <Row xs={1} md={2} lg={3} className="g-4">
+            {designTemplates.map(({ slug, title, description, label, number, tone }) => (
+                <Col key={slug}>
+                    <Card as="article" className={`${styles.templateCard} h-100`}>
+                        <a className={`${styles.preview} ${styles[tone]}`} href={`./${slug}/`} aria-label={`Open the ${title} template`}>
+                            <span className={styles.previewMark}>{number}</span>
+                            <span className={styles.previewTitle}>{title}</span>
+                            <span className={styles.previewLine} />
+                        </a>
+                        <CardBody>
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <Badge variant="subtle" theme="primary">{label}</Badge>
+                                <span className="small fg-2">{number} / 06</span>
+                            </div>
+                            <CardTitle as="h2" className="h4">{title}</CardTitle>
+                            <CardText className="fg-2">{description}</CardText>
+                            <a className="fw-semibold" href={`./${slug}/`}>View template <span aria-hidden="true">→</span></a>
+                        </CardBody>
+                    </Card>
+                </Col>
+            ))}
+        </Row>
+
+        <p className={`${styles.note} small fg-2 mt-5 mb-0`}>
+            Every page uses the project's Bootstrap 6 component wrappers and scoped OKLCH theme variables. Layout and breakpoints follow semantic intent; no upstream template source is copied.
+        </p>
+    </Container>
+
+</BaseLayout>

@@ -1,0 +1,149 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody } from '../../../../source/Base/Card';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+export const capabilities = [
+    {
+        icon: 'lightning-charge',
+        title: 'Move with clarity',
+        text: 'Keep every decision close to the work it changes.'
+    },
+    {
+        icon: 'diagram-3',
+        title: 'See the whole system',
+        text: 'Connect projects, people, and progress in one place.'
+    },
+    {
+        icon: 'shield-check',
+        title: 'Make space for focus',
+        text: 'Good defaults keep busywork from becoming the work.'
+    }
+];
+
+export const chartBars = [36, 48, 42, 61, 52, 72, 63, 84, 70, 94, 78, 100];
+
+<BaseLayout title="Northstar product page" className={styles.page}>
+    <Container>
+        <header className={`${styles.navbar} py-3`}>
+            <a className={styles.wordmark} href="../"><span className={styles.logo}><Icon name="compass" /></span> northstar</a>
+            <nav className={styles.links} aria-label="Main navigation">
+                <a href="#features">Product</a>
+                <a href="#preview">How it works</a>
+                <a href="#customers">Customers</a>
+                <Button variant="text" theme="secondary" href="#signin">Sign in</Button>
+                <Button variant="solid" theme="primary" href="#start">Get started <Icon name="arrow-up-right" /></Button>
+            </nav>
+        </header>
+
+        <div>
+            <section className={`${styles.hero} py-5 lg:py-6 text-center`} aria-labelledby="hero-title">
+                <Badge variant="subtle" theme="primary" className="mb-4"><Icon name="stars" /> A calmer way to ship</Badge>
+                <h1 id="hero-title" className={`${styles.title} display-2 fw-semibold mx-auto`}>
+                    Great work, without<br />the scattered work.
+                </h1>
+                <p className={`${styles.lede} fs-lg fg-2 mx-auto mt-4`}>
+                    A clear home for your plans, your people, and the work worth doing next.
+                </p>
+                <div className="d-flex flex-wrap justify-content-center gap-3 mt-4">
+                    <Button variant="solid" theme="primary" size="lg" href="#start">Start your free trial <Icon name="arrow-right" /></Button>
+                    <Button variant="outline" theme="secondary" size="lg" href="#preview">See how it works</Button>
+                </div>
+                <p className="small fg-2 mt-3">No credit card required · Set up in minutes</p>
+            </section>
+
+            <section id="preview" className={`${styles.productStage} mb-5`} aria-label="Product interface preview">
+                <div className={styles.appWindow}>
+                    <aside className={styles.appRail}>
+                        <span className={styles.appLogo}><Icon name="compass" /></span>
+                        <Icon name="grid" />
+                        <Icon name="kanban" />
+                        <Icon name="calendar3" />
+                        <Icon name="gear" />
+                    </aside>
+                    <div className={styles.appContent}>
+                        <div className={styles.appTopline}>
+                            <span>Workspace / Product launch</span>
+                            <span className={styles.avatarStack}><i>A</i><i>M</i><i>+2</i></span>
+                        </div>
+                        <div className={styles.appHeading}>
+                            <div>
+                                <p className="small fg-2 mb-1">MONDAY, JUNE 16</p>
+                                <h2 className="h4 mb-0">Product launch</h2>
+                            </div>
+                            <Badge variant="subtle" theme="success">On track</Badge>
+                        </div>
+                        <Row className="g-3">
+                            {[
+                                { label: 'Tasks complete', value: '28 / 36', change: '+6 this week' },
+                                { label: 'Days remaining', value: '12', change: 'Launch · Jun 28' },
+                                { label: 'Team momentum', value: 'Strong', change: 'Across 4 workstreams' }
+                            ].map(({ label, value, change }) => (
+                                <Col key={label} md={4}>
+                                    <Card className={styles.metric}>
+                                        <CardBody>
+                                            <p className="small fg-2 mb-2">{label}</p>
+                                            <p className={styles.metricValue}>{value}</p>
+                                            <small>{change}</small>
+                                        </CardBody>
+                                    </Card>
+                                </Col>
+                            ))}
+                        </Row>
+                        <div className={styles.chartPanel}>
+                            <div className="d-flex justify-content-between align-items-center mb-3">
+                                <strong className="small">Launch progress</strong>
+                                <span className="small fg-2">Last 12 weeks</span>
+                            </div>
+                            <div className={styles.chart}>
+                                {chartBars.map((height, index) => <span key={index} style={{ height: `${height}%` }} />)}
+                            </div>
+                            <div className={styles.chartLabels}><span>APR 01</span><span>MAY 01</span><span>JUN 01</span><span>JUN 16</span></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="features" className="py-5">
+                <div className="text-center mb-5">
+                    <p className={styles.kicker}>LESS NOISE. MORE MOMENTUM.</p>
+                    <h2 className="display-5 fw-semibold">A simpler way to do your best work.</h2>
+                </div>
+                <Row className="g-4">
+                    {capabilities.map(({ icon, title, text }) => (
+                        <Col key={title} md={4}>
+                            <article className={styles.feature}>
+                                <span className={styles.featureIcon}><Icon name={icon} /></span>
+                                <h3 className="h5 fw-semibold mt-4">{title}</h3>
+                                <p className="fg-2 mb-0">{text}</p>
+                            </article>
+                        </Col>
+                    ))}
+                </Row>
+            </section>
+
+            <section id="customers" className={`${styles.proof} my-5 py-5 text-center`}>
+                <p className="small fg-2 text-uppercase">TRUSTED BY THOUGHTFUL TEAMS</p>
+                <div className={styles.logos}><span>meridian</span><span>arcwell</span><span>form & field</span><span>commonroom</span></div>
+                <p className={`${styles.quote} fs-2xl mx-auto mt-5 mb-3`}>“The first tool that made our roadmap feel like a conversation.”</p>
+                <p className="small fg-2">MAYA CHEN · PRODUCT LEAD, MERIDIAN</p>
+            </section>
+
+            <section id="start" className={`${styles.cta} py-5 text-center`}>
+                <h2 className="display-5 fw-semibold">Make room for better work.</h2>
+                <p className="fg-2">Bring the next big thing into focus.</p>
+                <Button variant="solid" theme="primary" size="lg" href="#signin">Try Northstar free <Icon name="arrow-right" /></Button>
+            </section>
+        </div>
+
+        <footer id="signin" className={`${styles.footer} py-4 mt-5 border-top`}>
+            <span>northstar · A little more focus, every day.</span>
+            <a href="../">Design studies</a>
+        </footer>
+    </Container>
+
+</BaseLayout>

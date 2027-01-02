@@ -1,0 +1,93 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody } from '../../../../source/Base/Card';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+<BaseLayout title="The Forme Journal" className={styles.page}>
+    <Container>
+        <header className={`${styles.masthead} py-4 border-bottom`}>
+            <a className={styles.wordmark} href="../">FORME<span> / </span>JOURNAL</a>
+            <nav className={styles.nav} aria-label="Main navigation">
+                <a href="#objects">Objects</a>
+                <a href="#dispatch">Dispatches</a>
+                <a href="#about">About</a>
+                <Button variant="outline" theme="secondary" size="sm" href="#subscribe">Subscribe to the journal</Button>
+            </nav>
+        </header>
+
+        <div>
+            <section className={`${styles.hero} py-5 lg:py-6`} aria-labelledby="hero-title">
+                <Row className="g-5 align-items-center">
+                    <Col lg={7}>
+                        <p className={`${styles.eyebrow} mb-4`}>VOL. 08 <span>—</span> OBJECTS WITH INTENTION</p>
+                        <h1 id="hero-title" className={`${styles.heroTitle} display-1 fw-normal mb-4`}>
+                            Made to<br /><em>outlast</em><br />the moment.
+                        </h1>
+                        <p className={`${styles.heroCopy} fs-lg fg-2 mb-4`}>
+                            A journal of considered spaces, enduring objects, and the people who make them matter.
+                        </p>
+                        <a className={styles.textLink} href="#dispatch">Explore the issue <Icon name="arrow-down-right" /></a>
+                    </Col>
+                    <Col lg={5}>
+                        <div className={styles.stillLife} role="img" aria-label="Abstract still life with a brass sun, dark stone and paper">
+                            <span className={styles.sun} />
+                            <span className={styles.stone} />
+                            <span className={styles.paper} />
+                            <span className={styles.artLabel}>STUDY Nº 08<br />BRASS / STONE / PAPER</span>
+                        </div>
+                    </Col>
+                </Row>
+            </section>
+
+            <section id="objects" className={`${styles.issue} py-5 border-top`}>
+                <div className="d-flex justify-content-between align-items-baseline mb-4">
+                    <h2 className="h6 text-uppercase mb-0">In this issue</h2>
+                    <span className="small fg-2">WINTER / 2026</span>
+                </div>
+                <Row className="g-4">
+                    {[
+                        { number: '01', title: 'The quiet architecture of light', category: 'SPACES' },
+                        { number: '02', title: 'An object, kept for a lifetime', category: 'OBJECTS' },
+                        { number: '03', title: 'A studio shaped by the sea', category: 'PEOPLE' }
+                    ].map(({ number, title, category }) => (
+                        <Col key={number} md={4}>
+                            <Card className={`${styles.story} h-100`}>
+                                <CardBody className="p-0">
+                                    <p className={`${styles.storyNumber} mb-4`}>{number} <span> / </span>{category}</p>
+                                    <h3 className="h2 fw-normal">{title}</h3>
+                                    <a className={styles.textLink} href="#dispatch">Read the story <Icon name="arrow-up-right" /></a>
+                                </CardBody>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+            </section>
+
+            <section id="dispatch" className={`${styles.quote} py-5 border-top`}>
+                <Row className="g-4 align-items-end">
+                    <Col lg={8}>
+                        <Badge variant="outline" theme="secondary" className="mb-3">THE EDITOR'S NOTE</Badge>
+                        <blockquote className="mb-0">
+                            <p className={`${styles.quoteText} mb-3`}>“Good design leaves room for the life that happens around it.”</p>
+                            <footer className="small fg-2">ELENA VOSS <span>—</span> EDITOR IN CHIEF</footer>
+                        </blockquote>
+                    </Col>
+                    <Col lg={4} className="lg:text-end">
+                        <a id="subscribe" className={styles.textLink} href="#about">Receive the next issue <Icon name="arrow-up-right" /></a>
+                    </Col>
+                </Row>
+            </section>
+        </div>
+
+        <footer id="about" className={`${styles.footer} py-4 border-top`}>
+            <span>FORME JOURNAL © 2026</span>
+            <span>INDEPENDENT PUBLISHING · COPENHAGEN</span>
+            <a href="../">Back to design studies</a>
+        </footer>
+    </Container>
+
+</BaseLayout>

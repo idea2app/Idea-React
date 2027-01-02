@@ -1,0 +1,95 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody } from '../../../../source/Base/Card';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+<BaseLayout title="Common Ground Studio" className={styles.page}>
+    <Container>
+        <header className={`${styles.header} py-3`}>
+            <a className={styles.brand} href="../"><span className={styles.brandMark}>CG</span> COMMON GROUND</a>
+            <nav aria-label="Main navigation" className={styles.nav}>
+                <a href="#work">WORK</a>
+                <a href="#services">SERVICES</a>
+                <a href="#about">ABOUT</a>
+                <Button variant="solid" theme="primary" href="#contact">LET'S TALK <Icon name="arrow-up-right" /></Button>
+            </nav>
+        </header>
+
+        <div>
+            <section className={`${styles.hero} py-5`} aria-labelledby="hero-title">
+                <Row className="g-4 align-items-end">
+                    <Col lg={8}>
+                        <Badge variant="outline" theme="dark" className="mb-4">INDEPENDENT CREATIVE STUDIO · EST. 2014</Badge>
+                        <h1 id="hero-title" className={`${styles.title} display-1 fw-bold`}>
+                            MAKE<br /><span>GOOD</span><br />THINGS.
+                        </h1>
+                    </Col>
+                    <Col lg={4}>
+                        <div className={styles.heroAside}>
+                            <p className="fs-lg fw-semibold">We build brands with a point of view.</p>
+                            <p>Strategy, identity, and digital experiences for people making things better.</p>
+                            <a className={styles.arrowLink} href="#work">SEE WHAT WE MEAN <Icon name="arrow-down-right" /></a>
+                        </div>
+                    </Col>
+                </Row>
+                <div className={styles.stamp} aria-hidden="true">NO<br />FLUFF<br /><span>↘</span></div>
+            </section>
+
+            <section id="services" className={`${styles.services} py-4 border-top border-bottom`}>
+                <Row className="g-0">
+                    {[
+                        { number: '01', title: 'Brand systems', text: 'Identity with a spine.' },
+                        { number: '02', title: 'Digital products', text: 'Useful, not just pretty.' },
+                        { number: '03', title: 'Campaigns', text: 'Ideas people remember.' }
+                    ].map(({ number, title, text }) => (
+                        <Col key={number} md={4}>
+                            <Card className={`${styles.service} h-100`}>
+                                <CardBody>
+                                    <span className={styles.serviceNumber}>{number} / WHAT WE DO</span>
+                                    <h2 className="h3 fw-bold mt-4">{title}</h2>
+                                    <p className="mb-0">{text}</p>
+                                </CardBody>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+            </section>
+
+            <section id="work" className={`${styles.work} py-5`}>
+                <div className="d-flex justify-content-between align-items-end mb-4">
+                    <div>
+                        <p className={styles.serviceNumber}>SELECTED WORK / 2024—26</p>
+                        <h2 className="display-5 fw-bold mb-0">Proof, not promises.</h2>
+                    </div>
+                    <a className={styles.arrowLink} href="#contact">ALL PROJECTS <Icon name="arrow-up-right" /></a>
+                </div>
+                <Row className="g-4">
+                    <Col md={7}>
+                        <article className={`${styles.project} ${styles.projectWide}`}>
+                            <span className={styles.projectType}>IDENTITY / CULTURE</span>
+                            <h3>City, reimagined.</h3>
+                            <span className={styles.projectArrow}><Icon name="arrow-up-right" /></span>
+                        </article>
+                    </Col>
+                    <Col md={5}>
+                        <article className={`${styles.project} ${styles.projectTall}`}>
+                            <span className={styles.projectType}>DIGITAL / CLIMATE</span>
+                            <h3>A brighter kind<br />of energy.</h3>
+                            <span className={styles.projectArrow}><Icon name="arrow-up-right" /></span>
+                        </article>
+                    </Col>
+                </Row>
+            </section>
+        </div>
+
+        <footer id="contact" className={`${styles.footer} py-4 border-top`}>
+            <span>COMMON GROUND STUDIO © 2026</span>
+            <a href="mailto:hello@example.com">HAVE A GOOD ONE? SAY HELLO <Icon name="arrow-up-right" /></a>
+        </footer>
+    </Container>
+
+</BaseLayout>

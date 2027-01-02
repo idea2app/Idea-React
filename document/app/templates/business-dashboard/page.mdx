@@ -1,0 +1,202 @@
+import { Badge } from '../../../../source/Base/Badge';
+import { Button } from '../../../../source/Base/Button';
+import { Card, CardBody, CardHeader } from '../../../../source/Base/Card';
+import { FormControl } from '../../../../source/Form';
+import { Icon } from '../../../../source/Extension/Icon';
+import { Table } from '../../../../source/Content/Tables';
+import { Container, Col, Row } from '../../../../source/Layout/Grid';
+
+import { BaseLayout } from '../../../component/Document/BaseLayout';
+import styles from './style.module.less';
+
+export const businessMetrics = [
+    {
+        label: 'Gross revenue',
+        value: '$128,430',
+        delta: '+8.4%',
+        icon: 'cash-stack',
+        positive: true
+    },
+    { label: 'Open orders', value: '1,284', delta: '+3.2%', icon: 'cart3', positive: true },
+    { label: 'Avg. order value', value: '$96.40', delta: '+1.8%', icon: 'receipt', positive: true },
+    {
+        label: 'Refund rate',
+        value: '1.24%',
+        delta: '−0.3%',
+        icon: 'arrow-counterclockwise',
+        positive: false
+    }
+];
+
+export const orderRows = [
+    {
+        id: '#ORD-10482',
+        customer: 'Olivia Rhye',
+        product: 'Studio desk · Walnut',
+        date: 'Jun 16, 2026',
+        total: '$1,240.00',
+        status: 'Paid'
+    },
+    {
+        id: '#ORD-10481',
+        customer: 'Phoenix Baker',
+        product: 'Task chair · Moss',
+        date: 'Jun 16, 2026',
+        total: '$680.00',
+        status: 'Processing'
+    },
+    {
+        id: '#ORD-10480',
+        customer: 'Lana Steiner',
+        product: 'Pendant light · Brass',
+        date: 'Jun 15, 2026',
+        total: '$420.00',
+        status: 'Paid'
+    },
+    {
+        id: '#ORD-10479',
+        customer: 'Demi Wilkinson',
+        product: 'Oak side table',
+        date: 'Jun 15, 2026',
+        total: '$295.00',
+        status: 'Shipped'
+    }
+];
+
+export const weeklySales = [31, 48, 42, 65, 54, 72, 63, 82, 70, 91, 75, 100];
+
+<BaseLayout title="Meridian business dashboard" className={styles.page}>
+    <div className={styles.shell}>
+        <aside className={styles.sidebar}>
+            <a className={styles.brand} href="../"><span><Icon name="layers" /></span> meridian</a>
+            <p className={styles.groupLabel}>OVERVIEW</p>
+            <nav className={styles.nav} aria-label="Management navigation">
+                {[
+                    { label: 'Dashboard', icon: 'grid-1x2-fill', active: true },
+                    { label: 'Orders', icon: 'bag' },
+                    { label: 'Customers', icon: 'people' },
+                    { label: 'Products', icon: 'box-seam' },
+                    { label: 'Analytics', icon: 'bar-chart' }
+                ].map(({ label, icon, active }) => (
+                    <a key={label} className={active ? styles.active : ''} href="#overview" aria-current={active ? 'page' : undefined}>
+                        <Icon name={icon} /> <span>{label}</span>
+                        {label === 'Orders' && <Badge variant="subtle" theme="secondary">12</Badge>}
+                    </a>
+                ))}
+            </nav>
+            <p className={`${styles.groupLabel} mt-4`}>PREFERENCES</p>
+            <nav className={styles.nav} aria-label="Preferences">
+                <a href="#settings"><Icon name="gear" /><span>Settings</span></a>
+                <a href="#help"><Icon name="question-circle" /><span>Help center</span></a>
+            </nav>
+            <div className={styles.plan}>
+                <strong>Business plan</strong>
+                <p>2,840 of 5,000 monthly orders</p>
+                <span><i /></span>
+                <a href="#billing">Manage plan <Icon name="arrow-right" /></a>
+            </div>
+            <div className={styles.profile}>
+                <span className={styles.avatar}>OR</span>
+                <div><strong>Olivia Rhye</strong><small>olivia@meridian.co</small></div>
+                <Icon name="three-dots" />
+            </div>
+        </aside>
+
+        <div className={styles.workspace} id="overview">
+            <header className={styles.topbar}>
+                <FormControl type="search" aria-label="Search" placeholder="Search orders, customers..." className={styles.search} />
+                <div className={styles.topActions}>
+                    <Button variant="text" theme="secondary" icon aria-label="Help"><Icon name="question-circle" /></Button>
+                    <Button variant="text" theme="secondary" icon aria-label="Notifications"><Icon name="bell" /></Button>
+                    <span className={styles.avatar}>OR</span>
+                </div>
+            </header>
+
+            <Container fluid className="py-4 px-3 lg:px-4">
+                <div className={`${styles.heading} mb-4`}>
+                    <div><h1 className="h3 mb-1">Dashboard</h1><p className="fg-2 mb-0">Welcome back, Olivia. Here's your store at a glance.</p></div>
+                    <div className="d-flex gap-2">
+                        <Button variant="outline" theme="secondary"><Icon name="download" /> Export</Button>
+                        <Button variant="solid" theme="primary"><Icon name="plus" /> Add product</Button>
+                    </div>
+                </div>
+
+                <Row className="g-3 mb-4">
+                    {businessMetrics.map(({ label, value, delta, icon, positive }) => (
+                        <Col key={label} xs={6} xl={3}>
+                            <Card className={styles.metric}>
+                                <CardBody>
+                                    <div className="d-flex justify-content-between align-items-center">
+                                        <span className={styles.metricLabel}>{label}</span>
+                                        <Icon name={icon} className={styles.metricIcon} />
+                                    </div>
+                                    <strong className={styles.metricValue}>{value}</strong>
+                                    <div className="small"><Badge variant="subtle" theme={positive ? 'success' : 'secondary'}>{delta}</Badge><span className="fg-2 ms-2">vs last month</span></div>
+                                </CardBody>
+                            </Card>
+                        </Col>
+                    ))}
+                </Row>
+
+                <Row className="g-3 mb-4">
+                    <Col xl={8}>
+                        <Card className={styles.panel}>
+                            <CardHeader className={styles.panelHeader}>
+                                <div><h2 className="h5 mb-1">Sales overview</h2><p className="small fg-2 mb-0">Revenue across the last 12 weeks</p></div>
+                                <Button variant="outline" theme="secondary" size="sm">This quarter <Icon name="chevron-down" /></Button>
+                            </CardHeader>
+                            <CardBody>
+                                <div className={styles.chartHeading}><strong>$128,430.00</strong><Badge variant="subtle" theme="success"><Icon name="arrow-up-right" /> 8.4%</Badge></div>
+                                <div className={styles.chart}>
+                                    {weeklySales.map((height, index) => <span key={index} style={{ height: `${height}%` }} />)}
+                                </div>
+                                <div className={styles.chartLabels}><span>WEEK 1</span><span>WEEK 3</span><span>WEEK 6</span><span>WEEK 9</span><span>WEEK 12</span></div>
+                            </CardBody>
+                        </Card>
+                    </Col>
+                    <Col xl={4}>
+                        <Card className={`${styles.panel} h-100`}>
+                            <CardHeader className={styles.panelHeader}>
+                                <div><h2 className="h5 mb-1">Order fulfillment</h2><p className="small fg-2 mb-0">Current month</p></div>
+                                <Icon name="three-dots" />
+                            </CardHeader>
+                            <CardBody>
+                                <div className={styles.fulfillmentValue}>92.8<small>%</small></div>
+                                <p className="small fg-2">Orders delivered within the expected window</p>
+                                <div className={styles.fulfillmentTrack}><span /></div>
+                                <div className="d-flex justify-content-between small mt-2"><span>Target: 95%</span><span>On track</span></div>
+                                <hr />
+                                <div className={styles.miniStat}><span>Awaiting dispatch</span><strong>24</strong></div>
+                                <div className={styles.miniStat}><span>In transit</span><strong>86</strong></div>
+                                <div className={styles.miniStat}><span>Delivered this week</span><strong>312</strong></div>
+                            </CardBody>
+                        </Card>
+                    </Col>
+                </Row>
+
+                <Card className={styles.panel}>
+                    <CardHeader className={styles.panelHeader}>
+                        <div><h2 className="h5 mb-1">Recent orders</h2><p className="small fg-2 mb-0">Monitor and manage your latest sales</p></div>
+                        <a className={styles.viewAll} href="#orders">View all orders <Icon name="arrow-right" /></a>
+                    </CardHeader>
+                    <Table as="div" responsive small hover className={styles.table}>
+                        <thead><tr>{['ORDER', 'CUSTOMER', 'PRODUCT', 'DATE', 'TOTAL', 'STATUS'].map(label => <th key={label}>{label}</th>)}</tr></thead>
+                        <tbody>
+                            {orderRows.map(({ id, customer, product, date, total, status }) => (
+                                <tr key={id}>
+                                    <td className={styles.orderId}>{id}</td>
+                                    <td>{customer}</td>
+                                    <td>{product}</td>
+                                    <td>{date}</td>
+                                    <td>{total}</td>
+                                    <td><Badge variant="subtle" theme={status === 'Paid' ? 'success' : status === 'Processing' ? 'warning' : 'info'}>{status}</Badge></td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </Table>
+                </Card>
+            </Container>
+        </div>
+    </div>
+
+</BaseLayout>
