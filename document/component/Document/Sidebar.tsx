@@ -93,7 +93,7 @@ const forms: NavLink[] = [
 const gettingStarted: NavLink[] = [
     { label: 'Install', slug: 'install' },
     { label: 'Approach', slug: 'approach' },
-    { label: 'Using Bootstrap with AI', slug: 'ai' },
+    { label: 'Using Idea React with AI', slug: 'ai' },
     {
         label: 'Accessibility',
         slug: 'accessibility',

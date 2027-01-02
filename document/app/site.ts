@@ -9,6 +9,7 @@ export const site = {
     license,
     repository,
     community: `${repository}/discussions`,
+    home: `${nextConfig.basePath || ''}/`,
     logo: `${nextConfig.basePath || ''}/idea-react-logo.svg`,
     install: `npm i idea-react${version.includes('-') ? '@next' : ''}`,
     docs: `${nextConfig.basePath || ''}/getting-started/install/`,

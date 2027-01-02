@@ -3,7 +3,7 @@ import { site } from '../../site';
 
 <DocumentLayout active="ai" upstreamPath="getting-started/ai/">
 
-# Using Bootstrap with AI
+# Using Idea React with AI
 
 Use Bootstrap's machine-readable documentation and agent Skills alongside Idea React's
 scenario-based design guidance. This page adapts the upstream AI guide for designing and checking
@@ -35,12 +35,12 @@ product goal, and page purpose; the agent should load the matching reference and
 [template gallery][4] as a visual calibration set. The Skill lives at
 [`skills/bootstrap-design/SKILL.md`][5] and is available in this repository's source tree.
 
-| Skill                       | Role in the workflow                                                                                |
-| --------------------------- | --------------------------------------------------------------------------------------------------- |
-| [bootstrap-design][5]       | Select the page's Style DNA, layout blueprint, and matching template reference.                     |
-| [idea-react-components][8]  | Choose Idea React's public components and compose Bootstrap utilities on HTML and wrapper roots.    |
-| [bootstrap-component][6]    | Implement semantic components, markup, and responsive behavior using official Bootstrap 6 guidance. |
-| [bootstrap-color-system][7] | Apply color roles, theme variables, color modes, and contrast checks.                               |
+| Skill                       | Role in the workflow                                                                                | Install command                                                        |
+| --------------------------- | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| [bootstrap-design][5]       | Select the page's Style DNA, layout blueprint, and matching template reference.                     | `npx skills add idea2app/Idea-React --skill bootstrap-design`           |
+| [idea-react-components][8]  | Choose Idea React's public components and compose Bootstrap utilities on HTML and wrapper roots.    | `npx skills add idea2app/Idea-React --skill idea-react-components`      |
+| [bootstrap-component][6]    | Implement semantic components, markup, and responsive behavior using official Bootstrap 6 guidance. | `npx skills add twbs/bootstrap --skill bootstrap-component`             |
+| [bootstrap-color-system][7] | Apply color roles, theme variables, color modes, and contrast checks.                               | `npx skills add twbs/bootstrap --skill bootstrap-color-system`         |
 
 The design Skill does not replace the project's component API or Bootstrap's implementation
 guidance. For final code, use `idea-react-components` with the official component and color-system
